@@ -1,0 +1,20 @@
+{
+  "Name": "Blood Raw V",
+  "Author": "Woowz11 and PavkaLakar",
+  "Description": "Invite in my discord server: https://discord.gg/62a8f3H ",
+  "ModVersion": "0.1",
+  "GameVersion": "1.9.5",
+  "ThumbnailPath": "IconMod.png",
+  "EntryPoint": "Bloodraw.Bloodraw",
+  "Tags": [
+    "Fun",
+    "Realistic"
+  ],
+  "Scripts": [
+    "BestModEver.cs",
+    "Category Creator.cs"
+  ],
+  "Active": true,
+  "UGCIdentity": null,
+  "CreatorUGCIdentity": null
+}

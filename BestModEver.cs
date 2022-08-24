@@ -1,0 +1,1007 @@
+#region Usings
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.Events;
+//using NaughtyAttributes;
+#endregion
+
+namespace Bloodraw
+{
+    public class Bloodraw
+    {
+        private static string ModPrefix = " <color=#FF2100>-BR5";
+        public static void ModAPIRegister(string Item_name = "New Mod Item", string Description = "", string ID = "", string OriginalItem = "Brick", string Category = "Misc.", string Item_icon = "", Action<GameObject> AfterSpawn_ = null)
+        { ModAPI.Register(new Modification() { NameOverride = GetModItemNameResult(Item_name), DescriptionOverride = Description, NameToOrderByOverride = "BloodRawV_" + ID, OriginalItem = ModAPI.FindSpawnable(OriginalItem), CategoryOverride = ModAPI.FindCategory(Category), ThumbnailOverride = ModAPI.LoadSprite("sprites/icon/" + Item_icon + ".png"), AfterSpawn = AfterSpawn_ }); }
+
+        public static string GetModItemNameResult(string ItemName)
+        {
+            return "<color=#FFFFFF>"+ItemName + ModPrefix;
+        }
+
+        #region Mod Values
+        private static Material GlowingMetal;
+        #endregion
+
+        public static void StartMod()
+        {
+            GameObject MetalMaterialPrefab = UnityEngine.Object.Instantiate(ModAPI.FindSpawnable("Rod").Prefab);
+            GlowingMetal = MetalMaterialPrefab.GetComponent<SpriteRenderer>().sharedMaterial;
+            GlowingMetal.name = "GlowingMetal";
+            UnityEngine.Object.Destroy(MetalMaterialPrefab);
+
+            SpriteRenderer SR = GameObject.Find("Thumbnail Creator/Background").GetComponent<SpriteRenderer>();
+            SR.sprite = ModAPI.LoadSprite("sprites/thum.png",256f/35f);;
+        }
+
+        public static void Main()
+        {
+            StartMod();
+            CategoryCreator.Create(ModAPI.LoadSprite("sprites/icon/icon.png"));
+
+            /*
+             0_* = ??? ??? ????
+             0 = ???
+             1 = ?????
+             2 = ??? ???? ??
+             3 = ????? ????
+             4 = ????
+             5 = ??????? ????
+             6 = ?????
+             7 = ?????
+             */
+
+            ModAPIRegister(
+                "Metal barrel",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "4_barrel",/*???*/
+                "Plastic Barrel",/*???*/
+                "Blood Raw 5",/*?????*/
+                "barrelition",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/metalicbarel.png");
+                var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
+                var prop = ModAPI.FindPhysicalProperties("Flammable metal");
+                prop.Flammability = 0f;
+                prop.Burnrate = 0f;
+                phys.Properties = prop;
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "Atom Bomb",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "6_atombomb",/*???*/
+                "Atom Bomb",/*???*/
+                "Blood Raw 5",/*?????*/
+                "atumiusbombus",/*???*/
+                (Instance) =>
+            {
+                UnityEngine.Object.Destroy(Instance.GetOrAddComponent<RandomSpriteBehaviour>());
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/atomicbomb.png");
+            });
+
+            ModAPIRegister(
+                "Pipes Atom Bomb",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",/*????*/
+                "6_atombomb_pipes",/*???*/
+                "Atom Bomb",/*???*/
+                "Blood Raw 5",/*?????*/
+                "radiationeyebomb",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/greenbrick.png");
+                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                {
+                        ModAPI.LoadSprite("sprites/greenbrick.png"),
+                        ModAPI.LoadSprite("sprites/dragobrick.png"),
+
+               };
+            });
+
+            ModAPIRegister(
+                "Knife",/*???? ????*/
+                "From <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[old Blood Eye 2]",/*????*/
+                "2_knife",/*???*/
+                "Knife",/*???*/
+                "Blood Raw 5",/*?????*/
+                "knifaknuf",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/knife.png");
+                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                {
+                        ModAPI.LoadSprite("sprites/knife.png"),
+                        ModAPI.LoadSprite("sprites/knife0.png"),
+
+               };
+            });
+
+            ModAPIRegister(
+                "Fat Knife",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "2_knife_zfat",/*???*/
+                "Knife",/*???*/
+                "Blood Raw 5",/*?????*/
+                "fartknife",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/fatknife.png");
+            });
+
+            ModAPIRegister(
+                "Human",/*???? ????*/
+                "From <color=yellow>[Blood Eye 1]",/*????*/
+                "0_old_human",/*???*/
+                "Human",/*???*/
+                "Blood Raw 5",/*?????*/
+                "homosapien",/*???*/
+                (Instance) =>
+            {
+                var skin = ModAPI.LoadTexture("sprites/mujik.png");
+                var flesh = ModAPI.LoadTexture("sprites/FleshBody.png");
+                var bone = ModAPI.LoadTexture("sprites/Skeleton.png");
+
+                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+            ModAPIRegister(
+                "Stick",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "3_stick",/*???*/
+                "Stick",/*???*/
+                "Blood Raw 5",/*?????*/
+                "Stickstuk",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/stick.png");
+            });
+
+            ModAPIRegister(
+                "Rod",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "3_stick_metal",/*???*/
+                "Rod",/*???*/
+                "Blood Raw 5",/*?????*/
+                "rod",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/rod.png");
+            });
+
+            ModAPIRegister(
+                "Fire Extinguisher",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",/*????*/
+                "5_fireextinguisher",/*???*/
+                "Fire Extinguisher",/*???*/
+                "Blood Raw 5",/*?????*/
+                "firextutler",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Fire extinguisher2.png");
+                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 {
+                        ModAPI.LoadSprite("sprites/Fire extinguisher.png"),
+                        ModAPI.LoadSprite("sprites/Fire extinguisher1.png"),
+                        ModAPI.LoadSprite("sprites/Fire extinguisher2.png"),
+
+                 };
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+               "Plastic Barrel",/*???? ????*/
+               "From <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",/*????*/
+               "4_barrel_plastic",/*???*/
+               "Plastic Barrel",/*???*/
+               "Blood Raw 5",/*?????*/
+               "barrelitionplastition",/*???*/
+               (Instance) =>
+           {
+               Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/plasticbarrel.png");
+               Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+              {
+                        ModAPI.LoadSprite("sprites/plasticbarrel.png"),
+                        ModAPI.LoadSprite("sprites/barselona.png"),
+
+                };
+           });
+
+            ModAPIRegister(
+                "M249 <color=#545454>(G1 Submachine Gun)</color>",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "1_hardguns_m249",/*???*/
+                "G1 Submachine Gun",/*???*/
+                "Blood Raw 5",/*?????*/
+                "vectorm249g1",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Vector.png");
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "Glock 20",/*???? ????*/
+                "From <color=yellow>[Blood Eye 1]",/*????*/
+                "1_pistols_glock20",/*???*/
+                "9mm Pistol",/*???*/
+                "Blood Raw 5",/*?????*/
+                "gleck",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/gleck.png");
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "Glock 17",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "1_pistols_glock17",/*???*/
+                "9mm Pistol",/*???*/
+                "Blood Raw 5",/*?????*/
+                "xcvzbhdghjhjyg",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/glop.png");
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                 "Dart Empty Syringe",/*???? ????*/
+                 "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                 "5_syringe_dart",/*???*/
+                 "Empty Syringe",/*???*/
+                 "Blood Raw 5",/*?????*/
+                 "drugs",/*???*/
+                 (Instance) =>
+             {
+                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/emptysyringe.png");
+                 UnityEngine.Object.Destroy(Instance.GetOrAddComponent<EmptySyringe>());
+                 EmptySyringe ES = Instance.GetOrAddComponent<EmptySyringe>();
+                 ES.CanToggleInfinite = false;
+                 ES.Finite = true;
+             });
+
+            ModAPIRegister(
+                 "Large Hammer",/*???? ????*/
+                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",/*????*/
+                 "2_hammer_large_old",/*???*/
+                 "Hammer",/*???*/
+                 "Blood Raw 5",/*?????*/
+                 "stukstuk",/*???*/
+                 (Instance) =>
+             {
+                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/hammer.png");
+                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+              {
+                        ModAPI.LoadSprite("sprites/hammer.png"),
+                        ModAPI.LoadSprite("sprites/LargeHammer.png"),
+
+              };
+                 var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
+                 var prop = ModAPI.FindPhysicalProperties("Metal");
+                 prop.Conducting = false;
+                 prop.Flammability = 0f;
+                 prop.Burnrate = 0f;
+                 phys.Properties = prop;
+             });
+
+            ModAPIRegister(
+                "Flat Human",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "0_old_human_zzzveryold",/*???*/
+                "Human",/*???*/
+                "Blood Raw 5",/*?????*/
+                "homosapien3",/*???*/
+                (Instance) =>
+            {
+                 var skin = ModAPI.LoadTexture("sprites/flatskin.png");
+                 var flesh = ModAPI.LoadTexture("sprites/Meat.png");
+                 var bone = ModAPI.LoadTexture("sprites/Skeletron.png");
+
+                 var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                 person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+            ModAPIRegister(
+                "Human With Hairs",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 2]",/*????*/
+                "0_human_hairs",/*???*/
+                "Human",/*???*/
+                "Blood Raw 5",/*?????*/
+                "homosapien2",/*???*/
+                (Instance) =>
+            {
+        var skin = ModAPI.LoadTexture("sprites/Man.png");
+        var flesh = ModAPI.LoadTexture("sprites/Longpig.png");
+        var bone = ModAPI.LoadTexture("sprites/Skinton.png");
+
+        var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+        person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+           ModAPIRegister(
+                "Android S-356",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "01_old_android",/*???*/
+                "Android",/*???*/
+                "Blood Raw 5",/*?????*/
+                "animatronik",/*???*/
+                (Instance) =>
+            {
+                    var skin = ModAPI.LoadTexture("sprites/metalman.png");
+                    var flesh = ModAPI.LoadTexture("sprites/lsd.png");
+                    var bone = ModAPI.LoadTexture("sprites/endoskeleton.png");
+
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+           ModAPIRegister(
+                "M16",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",/*????*/
+                "1_automat_m16",/*???*/
+                "Assault Rifle",/*???*/
+                "Blood Raw 5",/*?????*/
+                "m16",/*???*/
+                (Instance) =>
+            {
+           Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/m16a2.png");
+           Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+             {
+                        ModAPI.LoadSprite("sprites/m16a2.png"),
+                        ModAPI.LoadSprite("sprites/m16.png"),
+
+              };
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "Gorse",/*???? ????*/
+                "<b>Skin</b> From <color=yellow>[Blood eye retexture || unrealized mod]</color>\n<b>Meat & Skeleton</b> Drawn by <color=green>Woowz11",/*????*/
+                "02_gorse",/*???*/
+                "Gorse",/*???*/
+                "Blood Raw 5",/*?????*/
+                "genadiygorin",/*???*/
+                (Instance) =>
+            {
+                    var skin = ModAPI.LoadTexture("sprites/gorse.png");
+                    var flesh = ModAPI.LoadTexture("sprites/gorsemeat.png");
+                    var bone = ModAPI.LoadTexture("sprites/gorseskeleton.png");
+
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+            ModAPIRegister(
+                "Baseball Bat",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Old Blood Eye 2]\n</color>And from<color=yellow> [Blood Eye 2]",/*????*/
+                "2_baseball",/*???*/
+                "Baseball Bat",/*???*/
+                "Blood Raw 5",/*?????*/
+                "batman",/*???*/
+                (Instance) =>
+            {
+                  Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/baseball.png");
+                  Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                    {
+                        ModAPI.LoadSprite("sprites/baseball.png"),
+                        ModAPI.LoadSprite("sprites/bat.png"),
+                        ModAPI.LoadSprite("sprites/blita.png"),
+                        ModAPI.LoadSprite("sprites/wodk.png"),
+
+                     };
+            });
+
+             ModAPIRegister(
+                "Anchor",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",/*????*/
+                "4_anchor",/*???*/
+                "Anchor",/*???*/
+                "Blood Raw 5",/*?????*/
+                "yacor",/*???*/
+                (Instance) =>
+            {
+                  BloodEye.Make_new_collider(Instance,ModAPI.LoadSprite("sprites/anchor.png"),ModAPI.LoadSprite("sprites/redepicanchor.png", 10f));
+                  Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 {
+                        ModAPI.LoadSprite("sprites/anchor.png"),
+                        ModAPI.LoadSprite("sprites/bluehernya.png"),
+
+                 };
+            });
+
+           ModAPIRegister(
+                "Balloon",/*???? ????*/
+                "From<color=yellow> [Blood Eye 2]",/*????*/
+                "4_balloon",/*???*/
+                "Balloon",/*???*/
+                "Blood Raw 5",/*?????*/
+                "balonpropan",/*???*/
+                (Instance) =>
+            {
+                  Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/balonpttr.png");
+                  Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                      {
+                        ModAPI.LoadSprite("sprites/balonbluden.png"),
+                        ModAPI.LoadSprite("sprites/balonbrick.png"),
+                        ModAPI.LoadSprite("sprites/balonface.png"),
+                        ModAPI.LoadSprite("sprites/balongold.png"),
+                        ModAPI.LoadSprite("sprites/balonpttr.png"),
+                        ModAPI.LoadSprite("sprites/balonwhite.png"),
+
+                      };
+            });
+
+               ModAPIRegister(
+                "Metal Balloon",/*???? ????*/
+                "From<color=yellow> [Blood Eye 2]",/*????*/
+                "4_balloon_metal",/*???*/
+                "Balloon",/*???*/
+                "Blood Raw 5",/*?????*/
+                "cyberpank",/*???*/
+                (Instance) =>
+            {
+                  Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/baloncyber.png");
+                  UnityEngine.Object.Destroy(Instance.GetOrAddComponent<RandomSpriteBehaviour>());
+                  UnityEngine.Object.Destroy(Instance.GetOrAddComponent<BalloonBehaviour>());
+                  var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
+                  var prop = ModAPI.FindPhysicalProperties("Metal");
+                  phys.Properties = prop;
+                  Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                  Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "AK-47",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",/*????*/
+                "1_automat_ak47",/*???*/
+                "AK-47",/*???*/
+                "Blood Raw 5",/*?????*/
+                "ak47",/*???*/
+                (Instance) =>
+            {
+               Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/AK47_2.png");
+               Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 {
+                        ModAPI.LoadSprite("sprites/AK47.png"),
+                        ModAPI.LoadSprite("sprites/AK47_1.png"),
+                        ModAPI.LoadSprite("sprites/AK47_2.png"),
+
+                  };
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+             ModAPIRegister(
+                "Crystal",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]\n</color>And from <color=yellow>[Alpha Blood Eye 1]",/*????*/
+                "2_zzz_crystal",/*???*/
+                "Crystal",/*???*/
+                "Blood Raw 5",/*?????*/
+                "crystal",/*???*/
+                (Instance) =>
+            {
+                   Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/cristal.png");
+                   Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                     {
+                        ModAPI.LoadSprite("sprites/cristal.png"),
+                        ModAPI.LoadSprite("sprites/cristaldragolite.png"),
+                        ModAPI.LoadSprite("sprites/cristalic.png"),
+                        ModAPI.LoadSprite("sprites/greenolite.png"),
+
+                     };
+            });
+
+            ModAPIRegister(
+                "Scientist",/*???? ????*/
+                "Drawn by <color=red>PavkaLakar",/*????*/
+                "0_0human_scientist",/*???*/
+                "Human",/*???*/
+                "Blood Raw 5",/*?????*/
+                "sfi",/*???*/
+                (Instance) =>
+            {
+              var skin = ModAPI.LoadTexture("sprites/Scientist.png");
+              var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+              var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+             var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+             person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+             ModAPIRegister(
+                "Builder",/*???? ????*/
+                "Drawn by <color=red>Woowz11",/*????*/
+                "0_0human_builder",/*???*/
+                "Human",/*???*/
+                "Blood Raw 5",/*?????*/
+                "constructorGelo",/*???*/
+                (Instance) =>
+            {
+              var skin = ModAPI.LoadTexture("sprites/go_make_new_peoples.png");
+              var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+              var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+             var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+             person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+           ModAPIRegister(
+                "Shotgun",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",/*????*/
+                "1_shotgun",/*???*/
+                "Shotgun",/*???*/
+                "Blood Raw 5",/*?????*/
+                "shotgun",/*???*/
+                (Instance) =>
+            {
+                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/shotgun.png");
+                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                {
+                        ModAPI.LoadSprite("sprites/shotgun.png"),
+                        ModAPI.LoadSprite("sprites/shotgun_old.png"),
+
+                 };
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "PavkaLakar <color=#545454>(Author)</color>",/*???? ????*/
+                "Drawn by <color=red>PavkaLakar",/*????*/
+                "0_0human_author_pavkalakar",/*???*/
+                "Human",/*???*/
+                "Blood Raw 5",/*?????*/
+                "pavel",/*???*/
+                (Instance) =>
+            {
+              var skin = ModAPI.LoadTexture("sprites/PavkaLakar.png");
+              var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+              var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+             var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+             person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+             ModAPIRegister(
+                "Truck Driver",/*???? ????*/
+                "Drawn by <color=red>Woowz11 <color=yellow>[Blood Eye 1]",/*????*/
+                "0_0human_truckdriver",/*???*/
+                "Human",/*???*/
+                "Blood Raw 5",/*?????*/
+                "vanya",/*???*/
+                (Instance) =>
+            {
+              var skin = ModAPI.LoadTexture("sprites/dyadya vanya.png");
+              var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+              var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+             var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+             person.SetBodyTextures(skin, flesh, bone, 1);
+            });
+
+            ModAPIRegister(
+                "Desert Eagle",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",/*????*/
+                "1_pistols_deserteagle",/*???*/
+                "Handcannon",/*???*/
+                "Blood Raw 5",/*?????*/
+                "dig",/*???*/
+                (Instance) =>
+            {
+                   Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/deagle.png");
+                  Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 {
+                        ModAPI.LoadSprite("sprites/deagle.png"),
+                        ModAPI.LoadSprite("sprites/dragodig.png"),
+
+                  };
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "MP5A3",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",/*????*/
+                "1_automat_mp5a3",/*???*/
+                "Submachine Gun",/*???*/
+                "Blood Raw 5",/*?????*/
+                "mp4",/*???*/
+                (Instance) =>
+            {
+                  Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/mp4.png");
+                  Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 {
+                        ModAPI.LoadSprite("sprites/mp3.png"),
+                        ModAPI.LoadSprite("sprites/mp4.png"),
+
+                };
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "M1 Garand",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",/*????*/
+                "1_rifle_garand",/*???*/
+                "Rifle",/*???*/
+                "Blood Raw 5",/*?????*/
+                "m1",/*???*/
+                (Instance) =>
+            {
+                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/M1Garand.png");
+                     Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                      {
+                        ModAPI.LoadSprite("sprites/M1Garand.png"),
+                        ModAPI.LoadSprite("sprites/MGarand.png"),
+
+                     };
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+             ModAPIRegister(
+                "PPSH",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",/*????*/
+                "1_automat_ppsh",/*???*/
+                "Soviet Submachine Gun",/*???*/
+                "Blood Raw 5",/*?????*/
+                "ppsh",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/PPSH_2.png");
+                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                  {
+                        ModAPI.LoadSprite("sprites/PPSH_2.png"),
+                        ModAPI.LoadSprite("sprites/PPSH.png"),
+                        ModAPI.LoadSprite("sprites/PPSH_1.png"),
+
+                 };
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+            ModAPIRegister(
+                "Revolver",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "1_pistols_revolver",/*???*/
+                "Revolver",/*???*/
+                "Blood Raw 5",/*?????*/
+                "revolution",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Revolver.png");
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+          ModAPIRegister(
+                "Rust Knife",/*???? ????*/
+                "From <color=yellow>[Blood Eye 2]",/*????*/
+                "2_knife_rust",/*???*/
+                "Knife",/*???*/
+                "Blood Raw 5",/*?????*/
+                "rustgame",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/rust.png");
+            });
+
+           ModAPIRegister(
+                "Dynamite",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",/*????*/
+                "6_dynamite",/*???*/
+                "Dynamite",/*???*/
+                "Blood Raw 5",/*?????*/
+                "png",/*???*/
+                (Instance) =>
+            {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/dynamite.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                     {
+                        ModAPI.LoadSprite("sprites/creeper.png"),
+                        ModAPI.LoadSprite("sprites/dynamite.png"),
+                        ModAPI.LoadSprite("sprites/jopa.png"),
+
+                    };
+            });
+
+           ModAPIRegister(
+                "Crystal Thrower",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]\n</color>And from <color=yellow>[Alpha Blood Eye 1]",/*????*/
+                "1_zzz_scherbenwerfer",/*???*/
+                "Scherbenwerfer",/*???*/
+                "Blood Raw 5",/*?????*/
+                "shish",/*???*/
+                (Instance) =>
+            {
+                  Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/scyberscherbenwerfer2077.png");
+                  Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 {
+                        ModAPI.LoadSprite("sprites/scyberscherbenwerfer2077.png"),
+                        ModAPI.LoadSprite("sprites/scherbewerfer.png"),
+                        ModAPI.LoadSprite("sprites/shit.png"),
+                        ModAPI.LoadSprite("sprites/natural_scherbewerfer.png"),
+
+                 };
+                  Instance.GetOrAddComponent<ProjectileLauncherBehaviour>().projectileAsset = ModAPI.FindSpawnable(GetModItemNameResult("Crystal"));
+                 BloodEye.Replace_ProjectileLauncherBehaviour(Instance.GetOrAddComponent<ProjectileLauncherBehaviour>());
+                Instance.GetOrAddComponent<BloodEye_ProjectileLauncherBehaviour>().ProjectileRandomSpritesIdLauncher = true;
+
+                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+            });
+
+           ModAPIRegister(
+                "Battery",/*???? ????*/
+                "From <color=yellow>[Old Blood Eye 1]",/*????*/
+                "5_electricity_battery",/*???*/
+                "Battery",/*???*/
+                "Blood Raw 5",/*?????*/
+                "battery",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/durasel.png");
+                Material NewBatteryMaterial = UnityEngine.Object.Instantiate(Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial);
+                NewBatteryMaterial.SetTexture("_Mask", ModAPI.LoadTexture("sprites/duragizerMask.png"));
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = NewBatteryMaterial;
+                var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
+                var prop = ModAPI.FindPhysicalProperties("Plastic");
+                phys.Properties = prop;
+            });
+
+            ModAPIRegister(
+                "Old Battery",/*???? ????*/
+                "From <color=yellow>[Blood Eye 2]",/*????*/
+                "5_electricity_batteryold",/*???*/
+                "Battery",/*???*/
+                "Blood Raw 5",/*?????*/
+                "batteryold",/*???*/
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/battery.png");
+                Material NewBatteryMaterial = UnityEngine.Object.Instantiate(Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial);
+                NewBatteryMaterial.SetTexture("_Mask", ModAPI.LoadTexture("sprites/batteryMask.png"));
+                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = NewBatteryMaterial;
+                GeneratorBehaviour GB = Instance.GetOrAddComponent<GeneratorBehaviour>();
+                GB.TargetCharge = 2.5F;
+            });
+
+        }
+
+
+        #region ProjectileLauncherBehaviour
+        public class BloodEye_ProjectileLauncherBehaviour : MonoBehaviour, Messages.IUse
+        {
+            #region BloodEyeValues
+            public bool ProjectileRandomSpritesIdLauncher = false;
+            #endregion
+
+
+            [SkipSerialisation]
+            public event EventHandler<GameObject> OnLaunch;
+            private void Awake()
+            {
+                this.rb = base.GetComponent<Rigidbody2D>();
+                this.phys = base.GetComponent<PhysicalBehaviour>();
+            }
+            public void Use(ActivationPropagation activation)
+            {
+                if (base.enabled)
+                {
+                    this.automaticTimer = 0f;
+                    this.Launch();
+                }
+            }
+            private void Update()
+            {
+                if (this.phys.IsBeingUsedContinuously() && this.IsAutomatic)
+                {
+                    this.automaticTimer += Time.deltaTime;
+                }
+            }
+            private void FixedUpdate()
+            {
+                if (this.IsAutomatic && this.automaticTimer > this.AutomaticInterval)
+                {
+                    this.automaticTimer = 0f;
+                    this.Launch();
+                }
+            }
+            public void Launch()
+            {
+                base.StartCoroutine(this.LaunchRoutine());
+            }
+            private IEnumerator LaunchRoutine()
+            {
+                yield return new WaitForFixedUpdate();
+                Quaternion rotation = (base.transform.lossyScale.x < 0f) ? (Quaternion.Euler(0f, 0f, 180f) * base.transform.rotation) : base.transform.rotation;
+                GameObject gameObject;
+                PhysicalBehaviour component;
+                if (this.projectileAsset)
+                {
+                    gameObject = UnityEngine.Object.Instantiate<GameObject>(this.projectileAsset.Prefab, this.GetBarrelPosition(), rotation);
+                    component = gameObject.GetComponent<PhysicalBehaviour>();
+                    component.SpawnSpawnParticles = false;
+                    gameObject.AddComponent<AudioSourceTimeScaleBehaviour>();
+                    gameObject.AddComponent<TexturePackApplier>();
+                    gameObject.AddComponent<SerialiseInstructions>().OriginalSpawnableAsset = this.projectileAsset;
+                    gameObject.name = this.projectileAsset.name;
+                    CatalogBehaviour.PerformMod(this.projectileAsset, gameObject);
+
+                    if (ProjectileRandomSpritesIdLauncher)
+                    {
+                        gameObject.GetComponent<RandomSpriteBehaviour>().chosenIndex = this.gameObject.GetComponent<RandomSpriteBehaviour>().chosenIndex;
+                        gameObject.GetComponent<RandomSpriteBehaviour>().SetSpriteToIndex();
+                    }
+                }
+                else
+                {
+                    gameObject = UnityEngine.Object.Instantiate<GameObject>(this.projectilePrefab, this.GetBarrelPosition(), rotation);
+                    component = gameObject.GetComponent<PhysicalBehaviour>();
+                }
+                if (this.ShouldPutProjectileInOtherLayer)
+                {
+                    gameObject.layer = this.LayerToPutProjectileOn;
+                }
+                EventHandler<GameObject> onLaunch = this.OnLaunch;
+                if (onLaunch != null)
+                {
+                    onLaunch(this, gameObject);
+                }
+                if (component)
+                {
+                    if (component.SimulateTemperature && this.phys && this.phys.SimulateTemperature)
+                    {
+                        component.Temperature = this.phys.Temperature;
+                    }
+                    this.phys.GetComponentsInChildren<Collider2D>(BloodEye_ProjectileLauncherBehaviour.bufferA);
+                    component.GetComponentsInChildren<Collider2D>(BloodEye_ProjectileLauncherBehaviour.bufferB);
+                    foreach (Collider2D a in BloodEye_ProjectileLauncherBehaviour.bufferA)
+                    {
+                        foreach (Collider2D b in BloodEye_ProjectileLauncherBehaviour.bufferB)
+                        {
+                            IgnoreCollisionStackController.RequestIgnoreCollision(a, b);
+                        }
+                    }
+                    component.rigidbody.AddForce(gameObject.transform.right * this.projectileLaunchStrength, ForceMode2D.Impulse);
+                }
+                this.rb.AddForce(-this.projectileLaunchStrength * this.recoilMultiplier * gameObject.transform.right, ForceMode2D.Impulse);
+                if (this.RemoveLaunchedObjectsWithMe)
+                {
+                    this.linkedObjects.Add(gameObject);
+                }
+                AudioClip audioClip = this.launchSound ? this.launchSound : ((this.LaunchClips != null) ? this.LaunchClips.PickRandom<AudioClip>() : null);
+                if (audioClip)
+                {
+                    if (this.launchAudioSource)
+                    {
+                        this.launchAudioSource.PlayOneShot(audioClip);
+                    }
+                    else
+                    {
+                        this.phys.PlayClipOnce(audioClip);
+                    }
+                }
+                CameraShakeBehaviour.main.Shake(this.ScreenShake, base.transform.position, 1f);
+                if (this.muzzleFlashPrefab)
+                {
+                    if (this.muzzleFlashPrefab.CompareTag("Poolable"))
+                    {
+                        GameObject gameObject2 = PoolGenerator.Instance.RequestPrefab(this.muzzleFlashPrefab, this.GetBarrelPosition());
+                        if (gameObject2)
+                        {
+                            gameObject2.transform.right = this.GetBarrelDirection();
+                        }
+                    }
+                    else
+                    {
+                        UnityEngine.Object.Instantiate<GameObject>(this.muzzleFlashPrefab, this.GetBarrelPosition(), base.transform.rotation).transform.right = this.GetBarrelDirection();
+                    }
+                }
+                yield break;
+            }
+            public Vector2 GetBarrelPosition()
+            {
+                return base.transform.TransformPoint(this.barrelPosition);
+            }
+            public Vector2 GetBarrelDirection()
+            {
+                return base.transform.TransformDirection(this.barrelDirection) * base.transform.localScale.x;
+            }
+            private void OnDestroy()
+            {
+                foreach (UnityEngine.Object obj in this.linkedObjects)
+                {
+                    UnityEngine.Object.Destroy(obj);
+                }
+            }
+            public Vector2 barrelPosition;
+            public Vector2 barrelDirection;
+            [SkipSerialisation]
+            public GameObject projectilePrefab;
+            [SkipSerialisation]
+            public GameObject muzzleFlashPrefab;
+            [SkipSerialisation]
+            public SpawnableAsset projectileAsset;
+            public bool IsAutomatic;
+            public float AutomaticInterval;
+            public float projectileLaunchStrength;
+            public float recoilMultiplier = 1f;
+            [SkipSerialisation]
+            public AudioClip launchSound;
+            [SkipSerialisation]
+            public AudioClip[] LaunchClips;
+            [SkipSerialisation]
+            public AudioSource launchAudioSource;
+            public float ScreenShake;
+            public bool ShouldPutProjectileInOtherLayer;
+            public int LayerToPutProjectileOn = -1;
+            public bool RemoveLaunchedObjectsWithMe;
+            private readonly HashSet<UnityEngine.Object> linkedObjects = new HashSet<UnityEngine.Object>();
+            private Rigidbody2D rb;
+            private PhysicalBehaviour phys;
+            private float automaticTimer;
+            private static readonly List<Collider2D> bufferA = new List<Collider2D>(8);
+            private static readonly List<Collider2D> bufferB = new List<Collider2D>(8);
+        }
+        #endregion
+
+        public struct BloodEye
+        {
+            public static void Make_new_collider(GameObject GO, Sprite orig, Sprite Collider)
+            {
+                  GO.GetComponent<SpriteRenderer>().sprite = Collider;
+                  foreach (var OneCollider in GO.GetComponents<Collider2D>())
+                  {
+                        UnityEngine.Object.Destroy(OneCollider);
+                  }
+                  GO.FixColliders();
+                  GO.GetComponent<SpriteRenderer>().sprite = orig;
+            }
+            public static void Replace_ProjectileLauncherBehaviour(ProjectileLauncherBehaviour PLB)
+            {
+                GameObject Instance = PLB.gameObject;
+                BloodEye_ProjectileLauncherBehaviour B_PLB = Instance.GetOrAddComponent<BloodEye_ProjectileLauncherBehaviour>();
+                B_PLB.barrelDirection = PLB.barrelDirection;
+                B_PLB.AutomaticInterval = PLB.AutomaticInterval;
+                B_PLB.barrelPosition = PLB.barrelPosition;
+                B_PLB.IsAutomatic = PLB.IsAutomatic;
+                B_PLB.launchAudioSource = PLB.launchAudioSource;
+                B_PLB.LaunchClips = PLB.LaunchClips;
+                B_PLB.launchSound = PLB.launchSound;
+                B_PLB.LayerToPutProjectileOn = PLB.LayerToPutProjectileOn;
+                B_PLB.muzzleFlashPrefab = PLB.muzzleFlashPrefab;
+                B_PLB.projectileAsset = PLB.projectileAsset;
+                B_PLB.projectileLaunchStrength = PLB.projectileLaunchStrength;
+                B_PLB.projectilePrefab = PLB.projectilePrefab;
+                B_PLB.recoilMultiplier = PLB.recoilMultiplier;
+                B_PLB.RemoveLaunchedObjectsWithMe = PLB.RemoveLaunchedObjectsWithMe;
+                B_PLB.ScreenShake = PLB.ScreenShake;
+                B_PLB.ShouldPutProjectileInOtherLayer = PLB.ShouldPutProjectileInOtherLayer;
+                UnityEngine.Object.Destroy(PLB);
+            }
+        }
+    }
+
+}
