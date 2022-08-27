@@ -912,6 +912,35 @@ namespace Bloodraw
                 BloodEye.Make_BloodEye_People(Instance,"skin1");
             });
 
+            /*ModAPIRegister(
+                 "Floodlight",
+                 "From <color=yellow>[Old Blood Eye 1]",
+                 "5_electricity_floodlight",
+                 "Floodlight",
+                 "Blood Raw 5",
+                 "battery",
+                 (Instance) =>
+             {
+                 Material NewFloodlightMaterial = UnityEngine.Object.Instantiate(Instance.GetComponent<SpriteRenderer>().sharedMaterial);
+                 NewFloodlightMaterial.SetTexture("_GlowMask", ModAPI.LoadTexture("sprites/singleLightMask.png"));      
+                 Instance.GetComponent<SpriteRenderer>().sharedMaterial = NewFloodlightMaterial;
+                 Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/singleLight.png");
+                 //BloodEye.Replace_DamagableMachineryBehaviour(Instance.GetComponent<DamagableMachineryBehaviour>());
+                 UnityEngine.Object.Destroy(Instance.GetComponent<DamagableMachineryBehaviour>());
+             });*/
+
+            ModAPIRegister(
+                "Rust Sharp Rod",
+                "From <color=yellow>[Blood Eye 2]",
+                "2_rustsharprod",
+                "Sword",
+                "Blood Raw 5",
+                "fartknife",
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/newSword.png");
+                Instance.GetComponent<BoxCollider2D>().size = Instance.GetComponent<BoxCollider2D>().size - new Vector2(0,0.1f);
+            });
         }
 
         public class BloodEye_CopyFix : MonoBehaviour { }
