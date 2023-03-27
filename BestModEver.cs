@@ -188,6 +188,20 @@ namespace Bloodraw
             });
 
             ModAPIRegister(
+                "Yellow Atom Bomb",
+                "From <color=yellow>[Old Blood Eye 1]",
+                "6_y_atombomb",
+                "Atom Bomb",
+                "Blood Raw 5",
+                "atumiusbombus",
+                (Instance) =>
+            {
+                UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
+                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/yellowawfulbob.png");
+                UnityEngine.Object.Destroy(Instance.GetComponent<FlaskBehaviour>());
+            });
+
+            ModAPIRegister(
                 "Pipes Atom Bomb",
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                 "6_atombomb_pipes",
@@ -289,9 +303,9 @@ namespace Bloodraw
                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Fire extinguisher2.png");
                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
                  {
-                        ModAPI.LoadSprite("sprites/Fire extinguisher.png"),
-                        ModAPI.LoadSprite("sprites/Fire extinguisher1.png"),
-                        ModAPI.LoadSprite("sprites/Fire extinguisher2.png"),
+                        ModAPI.LoadSprite("sprites/Fire_extinguisher.png"),
+                        ModAPI.LoadSprite("sprites/Fire_extinguisher1.png"),
+                        ModAPI.LoadSprite("sprites/Fire_extinguisher2.png"),
 
                  };
                 Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
@@ -902,7 +916,7 @@ namespace Bloodraw
 
            ModAPIRegister(
                 "Test <color=#545454>(Author)</color>",
-                "Drawn by <color=red>PavkaLakar",
+                "Test Object",
                 "0_0_human",
                 "Human",
                 "Blood Raw 5",
@@ -935,12 +949,98 @@ namespace Bloodraw
                 "2_rustsharprod",
                 "Sword",
                 "Blood Raw 5",
-                "fartknife",
+                "Makereal",
                 (Instance) =>
             {
                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/newSword.png");
-                Instance.GetComponent<BoxCollider2D>().size = Instance.GetComponent<BoxCollider2D>().size - new Vector2(0,0.1f);
+               BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/newSword.png"), ModAPI.LoadSprite("sprites/rectangularcollision.png"));
             });
+
+            /*ModAPIRegister(
+                "Picsis",
+                "Drawn by <color=red>PavkaLakar",
+                "0_0picsis",
+                "",
+                "Blood Raw 5",
+                "debug",
+                (Instance) =>
+            {
+                var skin = ModAPI.LoadTexture("sprites/picsis.png");
+                var flesh = ModAPI.LoadTexture("sprites/picsismeat.png");
+                var bone = ModAPI.LoadTexture("sprites/picsisskeleton.png");
+
+                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                person.SetBodyTextures(skin, flesh, bone, 1);
+            });*/
+
+            ModAPIRegister(
+                 "Bowling Ball",
+                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
+                 "3_Ball",
+                 "Bowling Ball",
+                 "Blood Raw 5",
+                 "abebe",
+                 (Instance) =>
+             {
+                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Balls1.png");
+                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 {
+                        ModAPI.LoadSprite("sprites/Balls1.png"),
+                        ModAPI.LoadSprite("sprites/Balls2.png"),
+                        ModAPI.LoadSprite("sprites/Balls3.png"),
+                        ModAPI.LoadSprite("sprites/Balls4.png"),
+                        ModAPI.LoadSprite("sprites/Balls6.png"),
+                        ModAPI.LoadSprite("sprites/Balls7.png"),
+                        ModAPI.LoadSprite("sprites/Balls9.png"),
+
+                     };
+             });
+
+            ModAPIRegister(
+                 "Metal Hammer",
+                 "From <color=yellow>[Old Blood Eye 2]",
+                 "2_hammer_metal",
+                 "Hammer",
+                 "Blood Raw 5",
+                 "stukstuk",
+                 (Instance) =>
+             {
+                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/metaliciohameruso.png");
+                 var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
+                 var prop = ModAPI.FindPhysicalProperties("Metal");
+                 prop.Conducting = false;
+                 prop.Flammability = 0f;
+                 prop.Burnrate = 0f;
+                 phys.Properties = prop;
+                 Instance.AddComponent<GlowingHotMetalBehaviour>();
+                 Instance.GetComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+             });
+
+            ModAPIRegister(
+                "Text Display",
+                "From <color=yellow>[Old Blood Eye 1]",
+                "5_monitor",
+                "Text Display",
+                "Blood Raw 5",
+                "monitorkypitvnerekhtebesplatno",
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/monitorASIS.png");
+            });
+
+                    ModAPIRegister(
+                "Text Display",
+                "From <color=yellow>[Old Blood Eye 1]",
+                "5_monitor",
+                "Text Display",
+                "Blood Raw 5",
+                "monitorkypitvnerekhtebesplatno",
+                (Instance) =>
+            {
+                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/monitorASIS.png");
+            });
+
         }
 
         public class BloodEye_CopyFix : MonoBehaviour { }

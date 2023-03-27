@@ -2,8 +2,8 @@
   "Name": "Blood Raw V",
   "Author": "Woowz11 and PavkaLakar",
   "Description": "Invite in my discord server:  https://discord.gg/DgAD5YwEbh ",
-  "ModVersion": "Alpha 1.3",
-  "GameVersion": "1.25",
+  "ModVersion": "Alpha 1.5",
+  "GameVersion": "1.26.6",
   "ThumbnailPath": "IconMod.png",
   "EntryPoint": "Bloodraw.Bloodraw",
   "Tags": [
