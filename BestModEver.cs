@@ -60,25 +60,48 @@ namespace Bloodraw
             Instance.GetComponent<BoxCollider2D>().size = Instance.GetComponent<BoxCollider2D>().size - new Vector2(0, 0.075f);
         }
 
-        public static void ModAPIRegister_AlredyLiquid(string LiquidID, string Author, string iconPacket, string iconSyringe, string ExtraID = "", bool SyringeFinity = true)
+        public static void Register_Instance_Bottle(GameObject Instance, string LiquidID = "Empty")
         {
-            Create_Liquid_Package_And_Syringe(LiquidID, Liquid.GetLiquid(LiquidID), Author, iconPacket, iconSyringe, ExtraID, SyringeFinity);
+            UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
+            UnityEngine.Object.Destroy(Instance.GetComponent<VaseBehaviour>());
+            Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/botlana_outline.png");
+            Instance.AddComponent<CreateOutline_BloodEye>().AfterOutlineTexture = ModAPI.LoadSprite("sprites/botlana.png");
+            BloodEye.Replace_LiquidSpreadAoEBehaviour(Instance.GetComponent<LiquidSpreadAoEBehaviour>());
+
+            if (LiquidID == "Empty")
+            {
+                Instance.GetComponent<FlaskBehaviour>().NewlySpawned = false;
+            }
+            else
+            {
+                Instance.GetComponent<FlaskBehaviour>().StartLiquid.LiquidID = LiquidID;
+                Instance.GetComponent<FlaskBehaviour>().Capacity = 2.8f;
+                Instance.GetComponent<FlaskBehaviour>().StartLiquid.Amount = 0f;//(UnityEngine.Random.Range(5, 9) / 10);
+                Instance.GetComponent<BloodContainer>().AddLiquid(Liquid.GetLiquid(LiquidID),UnityEngine.Random.Range(15,28)/10);
+
+            }
+
         }
 
-        public static void ModAPIRegister_AddNewLiquid(string LiquidID, Liquid LiquidScript, string Author, string iconPacket, string iconSyringe, string ExtraID = "", bool SyringeFinity = true)
+        public static void ModAPIRegister_AlredyLiquid(string LiquidID, string Author, string iconPacket, string iconSyringe, string iconBottle, string ExtraID = "", bool SyringeFinity = true)
+        {
+            Create_Liquid_Package_And_Syringe(LiquidID, Liquid.GetLiquid(LiquidID), Author, iconPacket, iconSyringe, iconBottle, ExtraID, SyringeFinity);
+        }
+
+        public static void ModAPIRegister_AddNewLiquid(string LiquidID, Liquid LiquidScript, string Author, string iconPacket, string iconSyringe, string iconBottle, string ExtraID = "", bool SyringeFinity = true)
         {
             Liquid.Register(LiquidID, LiquidScript);
-            ModAPIRegister_AlredyLiquid(LiquidID, Author, iconPacket, iconSyringe, ExtraID, SyringeFinity);
+            ModAPIRegister_AlredyLiquid(LiquidID, Author, iconPacket, iconSyringe, iconBottle, ExtraID, SyringeFinity);
         }
 
-        public static void Create_Liquid_Package_And_Syringe(string LiquidID, Liquid LiquidNew, string Author, string iconPacket, string iconSyringe, string ExtraID = "", bool SyringeFinity = true)
+        public static void Create_Liquid_Package_And_Syringe(string LiquidID, Liquid LiquidNew, string Author, string iconPacket, string iconSyringe, string iconBottle, string ExtraID = "", bool SyringeFinity = true)
         {
             ModAPIRegister(
                  "Package with " + LiquidNew.GetDisplayName(),
                  "Idea by " + Author + "</color>",
                   "8_" + ExtraID + LiquidID,
                   "Blood Flask",
-                  "Blood Raw 5",
+                  "Old Blood Eye",
                   iconPacket,
                   (Instance) =>
             {
@@ -90,11 +113,23 @@ namespace Bloodraw
                 "Idea by " + Author + "</color>",
                 "8_" + ExtraID + LiquidID + "_s",
                 "Empty Syringe",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 iconSyringe,
                 (Instance) =>
             {
                 Register_Instance_Syringe(Instance, LiquidID, SyringeFinity);
+            });
+
+            ModAPIRegister(
+                "Bottle with " + LiquidNew.GetDisplayName(),
+                "Idea by " + Author + "</color>",
+                "8_" + ExtraID + LiquidID + "_b",
+                "Bottle",
+                "Old Blood Eye",
+                iconBottle,
+                (Instance) =>
+            {
+                Register_Instance_Bottle(Instance, LiquidID);
             });
         }
 
@@ -133,7 +168,8 @@ namespace Bloodraw
         public static void Main()
         {
             StartMod();
-            CategoryCreator.Create(ModAPI.LoadSprite("sprites/icon/icon.png"));
+            CategoryCreator.Create(ModAPI.LoadSprite("sprites/icon/icon.png"), "Old Blood Eye", "", false);
+            CategoryCreator.Create(ModAPI.LoadSprite("sprites/icon/icon_new.png"), "Blood Raw 5", "", true);
 
             /*
              0_* = new
@@ -153,7 +189,7 @@ namespace Bloodraw
                 "Idea by <color=green>Woowz11</color>",
                 "8_1AAA_Base_Empty",
                 "Flask",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "blood_packet",
                 (Instance) =>
             {
@@ -164,24 +200,36 @@ namespace Bloodraw
                  "Idea by <color=green>Woowz11</color>",
                  "8_1AAA_Base_Empty_s",
                  "Empty Syringe",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "drugs_real",
                  (Instance) =>
              {
                  Register_Instance_Syringe(Instance);
              });
-            ModAPIRegister_AddNewLiquid("BLRAW_WATER", new BloodEye_L_Water(), "<color=green>Woowz11", "water", "drugs_water", "AAA_Base_");
-            ModAPIRegister_AddNewLiquid("BLRAW_NITROGEN_LIQUID", new BloodEye_L_Nitrogen(), "<color=green>Woowz11", "gas", "liquid", "", false);
-            ModAPIRegister_AddNewLiquid("BLRAW_SALINE", new BloodEye_L_Saline(), "<color=red>PavkaLakar", "salmon", "fsih");
-            ModAPIRegister_AlredyLiquid("BLOOD", "<color=white>Original Game", "blody", "NO_MY_BLOOD", "", false);
-            ModAPIRegister_AddNewLiquid("BLRAW_ZOMBIE_LIQUID", new BloodEye_L_Zombie(), "<color=green>Woowz11", "z", "z_eto_kotorie_tipo_za_rosiu_znak_voprosa", "", false);
+
+            ModAPIRegister(
+                "Empty Bottle",
+                "Idea by <color=green>Woowz11</color>",
+                "8_1AAA_Base_Empty_b",
+                "Bottle",
+                "Old Blood Eye",
+                "debug",
+                (Instance) =>
+            {
+                Register_Instance_Bottle(Instance);
+            });
+            ModAPIRegister_AddNewLiquid("BLRAW_WATER", new BloodEye_L_Water(), "<color=green>Woowz11", "water", "drugs_water", "debug", "AAA_Base_");
+            ModAPIRegister_AddNewLiquid("BLRAW_NITROGEN_LIQUID", new BloodEye_L_Nitrogen(), "<color=green>Woowz11", "gas", "liquid", "debug", "", false);
+            ModAPIRegister_AddNewLiquid("BLRAW_SALINE", new BloodEye_L_Saline(), "<color=red>PavkaLakar", "salmon", "fsih", "debug");
+            ModAPIRegister_AlredyLiquid("BLOOD", "<color=white>Original Game", "blody", "NO_MY_BLOOD", "debug", "", false);
+            ModAPIRegister_AddNewLiquid("BLRAW_ZOMBIE_LIQUID", new BloodEye_L_Zombie(), "<color=green>Woowz11", "z", "z_eto_kotorie_tipo_za_rosiu_znak_voprosa", "debug", "", false);
 
             ModAPIRegister(
                 "Metal barrel",
                 "From <color=yellow>[Old Blood Eye 1]",
                 "4_barrel",
                 "Plastic Barrel",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "barrelition",
                 (Instance) =>
             {
@@ -202,7 +250,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "6_zatombomb",
                 "Atom Bomb",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "atumiusbombus",
                 (Instance) =>
             {
@@ -216,7 +264,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "6_zatombomb_yellow",
                 "Atom Bomb",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "sus",
                 (Instance) =>
             {
@@ -230,7 +278,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                 "6_zatombomb_pipes",
                 "Atom Bomb",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "radiationeyebomb",
                 (Instance) =>
             {
@@ -248,7 +296,7 @@ namespace Bloodraw
                 "From <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[old Blood Eye 2]",
                 "2_knife",
                 "Knife",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "knifaknuf",
                 (Instance) =>
             {
@@ -266,7 +314,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "2_knife_zfat",
                 "Knife",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "fartknife",
                 (Instance) =>
             {
@@ -278,7 +326,7 @@ namespace Bloodraw
                 "From <color=yellow>[Blood Eye 1]",
                 "0_old_human",
                 "Human",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "homosapien",
                 (Instance) =>
             {
@@ -297,7 +345,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                 "3_stick",
                 "Stick",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "Stickstuk",
                 (Instance) =>
             {
@@ -314,7 +362,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "3_stick_metal",
                 "Rod",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "rod",
                 (Instance) =>
             {
@@ -326,7 +374,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                 "5_fireextinguisher",
                 "Fire Extinguisher",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "firextutler",
                 (Instance) =>
             {
@@ -347,7 +395,7 @@ namespace Bloodraw
                "From <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                "4_barrel_plastic",
                "Plastic Barrel",
-               "Blood Raw 5",
+               "Old Blood Eye",
                "barrelitionplastition",
                (Instance) =>
            {
@@ -367,7 +415,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]\n</color>And from <color=yellow>[Half-Life Texture Pack]",
                 "1_hardguns_m249",
                 "G1 Submachine Gun",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "vectorm249g1",
                 (Instance) =>
             {
@@ -388,7 +436,7 @@ namespace Bloodraw
                 "From <color=yellow>[Blood Eye 1]",
                 "1_pistols_glock20",
                 "9mm Pistol",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "gleck",
                 (Instance) =>
             {
@@ -402,7 +450,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "1_pistols_glock17",
                 "9mm Pistol",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "xcvzbhdghjhjyg",
                 (Instance) =>
             {
@@ -416,7 +464,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]",
                  "5_syringe_dart",
                  "Empty Syringe",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "drugs",
                  (Instance) =>
              {
@@ -433,7 +481,7 @@ namespace Bloodraw
                  "Drawn by <color=green>Woowz11",
                  "5_jar",
                  "Flask",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "jar",
                  (Instance) =>
              {
@@ -452,7 +500,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                  "2_hammer_large_old",
                  "Hammer",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "stukstuk",
                  (Instance) =>
              {
@@ -476,7 +524,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "0_old_human_zzzveryold",
                 "Human",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "homosapien3",
                 (Instance) =>
             {
@@ -495,7 +543,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 2]",
                 "0_human_hairs",
                 "Human",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "homosapien2",
                 (Instance) =>
             {
@@ -514,7 +562,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]",
                  "01_old_android",
                  "Android",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "animatronik",
                  (Instance) =>
              {
@@ -533,7 +581,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                  "1_automat_m16",
                  "Assault Rifle",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "m16",
                  (Instance) =>
              {
@@ -553,7 +601,7 @@ namespace Bloodraw
                 "<b>Skin</b> From <color=yellow>[Blood eye retexture || unrealized mod]</color>\n<b>Meat & Skeleton</b> Drawn by <color=green>Woowz11",
                 "02_gorse",
                 "Gorse",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "genadiygorin",
                 (Instance) =>
             {
@@ -571,7 +619,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Old Blood Eye 2]\n</color>And from<color=yellow> [Blood Eye 2]",
                 "2_baseball",
                 "Baseball Bat",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "batman",
                 (Instance) =>
             {
@@ -591,7 +639,7 @@ namespace Bloodraw
                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                "4_anchor",
                "Anchor",
-               "Blood Raw 5",
+               "Old Blood Eye",
                "yacor",
                (Instance) =>
            {
@@ -609,7 +657,7 @@ namespace Bloodraw
                  "From<color=yellow> [Blood Eye 2]",
                  "4_balloon",
                  "Balloon",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "balonpropan",
                  (Instance) =>
              {
@@ -631,7 +679,7 @@ namespace Bloodraw
              "From<color=yellow> [Blood Eye 2]",
              "4_balloon_metal",
              "Balloon",
-             "Blood Raw 5",
+             "Old Blood Eye",
              "cyberpank",
              (Instance) =>
          {
@@ -651,7 +699,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                 "1_automat_ak47",
                 "AK-47",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "ak47",
                 (Instance) =>
             {
@@ -672,7 +720,7 @@ namespace Bloodraw
                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]\n</color>And from <color=yellow>[Alpha Blood Eye 1]",
                "2_zzz_crystal",
                "Crystal",
-               "Blood Raw 5",
+               "Old Blood Eye",
                "crystal",
                (Instance) =>
            {
@@ -692,7 +740,7 @@ namespace Bloodraw
                 "Drawn by <color=red>PavkaLakar",
                 "0_0human_scientist",
                 "Human",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "sfi",
                 (Instance) =>
             {
@@ -711,7 +759,7 @@ namespace Bloodraw
                "Drawn by <color=green>Woowz11",
                "0_0human_builder",
                "Human",
-               "Blood Raw 5",
+               "Old Blood Eye",
                "constructorGelo",
                (Instance) =>
            {
@@ -730,8 +778,8 @@ namespace Bloodraw
                 "Drawn by <color=green>Woowz11",
                 "0_0human_1",
                 "Human",
-                "Blood Raw 5",
-                "debug",
+                "Old Blood Eye",
+                "bog",
                 (Instance) =>
             {
                 var skin = ModAPI.LoadTexture("sprites/Man_new_world.png");
@@ -765,7 +813,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                  "1_shotgun",
                  "Shotgun",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "shotgun",
                  (Instance) =>
              {
@@ -786,7 +834,7 @@ namespace Bloodraw
                 "Drawn by <color=red>PavkaLakar",
                 "0_0human_author_pavkalakar",
                 "Human",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "pavel",
                 (Instance) =>
             {
@@ -814,7 +862,7 @@ namespace Bloodraw
                "Drawn by <color=green>Woowz11 <color=yellow>[Blood Eye 1]",
                "0_0human_truckdriver",
                "Human",
-               "Blood Raw 5",
+               "Old Blood Eye",
                "vanya",
                (Instance) =>
            {
@@ -833,7 +881,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                 "1_pistols_deserteagle",
                 "Handcannon",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "dig",
                 (Instance) =>
             {
@@ -855,7 +903,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                 "1_automat_mp5a3",
                 "Submachine Gun",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "mp4",
                 (Instance) =>
             {
@@ -875,7 +923,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                 "1_rifle_garand",
                 "Rifle",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "m1",
                 (Instance) =>
             {
@@ -895,7 +943,7 @@ namespace Bloodraw
                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                "1_automat_ppsh",
                "Soviet Submachine Gun",
-               "Blood Raw 5",
+               "Old Blood Eye",
                "ppsh",
                (Instance) =>
            {
@@ -916,7 +964,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "1_pistols_revolver",
                 "Revolver",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "revolution",
                 (Instance) =>
             {
@@ -930,7 +978,7 @@ namespace Bloodraw
                   "From <color=yellow>[Blood Eye 2]",
                   "2_knife_rust",
                   "Knife",
-                  "Blood Raw 5",
+                  "Old Blood Eye",
                   "rustgame",
                   (Instance) =>
               {
@@ -942,7 +990,7 @@ namespace Bloodraw
                  "From <color=yellow>[Half-Life Texture Pack]",
                  "2_1knife_hunter",
                  "Knife",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "erherhsrknyerljgvsleiiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbsernserseh",
                  (Instance) =>
              {
@@ -954,7 +1002,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                  "6_dynamite",
                  "Dynamite",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "png",
                  (Instance) =>
              {
@@ -973,7 +1021,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]\n</color>And from <color=yellow>[Alpha Blood Eye 1]",
                  "1_zzz_scherbenwerfer",
                  "Scherbenwerfer",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "shish",
                  (Instance) =>
              {
@@ -999,7 +1047,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]",
                  "5_electricity_battery",
                  "Battery",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "battery",
                  (Instance) =>
              {
@@ -1018,7 +1066,7 @@ namespace Bloodraw
                 "From <color=yellow>[Blood Eye 2]",
                 "5_electricity_batteryold",
                 "Battery",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "batteryold",
                 (Instance) =>
             {
@@ -1036,7 +1084,7 @@ namespace Bloodraw
                  "Test Object",
                  "0_0_human",
                  "Human",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "debug",
                  (Instance) =>
              {
@@ -1048,7 +1096,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]",
                  "5_electricity_floodlight",
                  "Floodlight",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "battery",
                  (Instance) =>
              {
@@ -1065,7 +1113,7 @@ namespace Bloodraw
                 "From <color=yellow>[Blood Eye 2]",
                 "2_rustsharprod",
                 "Sword",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "Makereal",
                 (Instance) =>
             {
@@ -1077,7 +1125,7 @@ namespace Bloodraw
                 "Drawn by <color=red>PavkaLakar",
                 "0_0picsis",
                 "",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "debug",
                 (Instance) =>
             {
@@ -1095,7 +1143,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                  "3_Ball",
                  "Bowling Ball",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "abebe",
                  (Instance) =>
              {
@@ -1118,7 +1166,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]",
                 "3_1Ball",
                 "Bowling Ball",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "bols",
                 (Instance) =>
             {
@@ -1154,7 +1202,7 @@ namespace Bloodraw
                  "From <color=yellow>[Old Blood Eye 2]",
                  "2_hammer_metal",
                  "Hammer",
-                 "Blood Raw 5",
+                 "Old Blood Eye",
                  "metal_gear",
                  (Instance) =>
              {
@@ -1176,7 +1224,7 @@ namespace Bloodraw
                 "From <color=yellow>[Blood Eye 4]",
                 "3_z_kettle_elec",
                 "Rod",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "tea",
                 (Instance) =>
             {
@@ -1194,7 +1242,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "5_monitor",
                 "Text Display",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "monitorkypitvnerekhtebesplatno",
                 (Instance) =>
             {
@@ -1207,7 +1255,7 @@ namespace Bloodraw
                 "Drawn by <color=green>Woowz11",
                 "0_0human_author_1woowz11",
                 "Human",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "world_of_war_craft",
                 (Instance) =>
             {
@@ -1234,7 +1282,7 @@ namespace Bloodraw
                 "From <color=yellow>[Old Blood Eye 1]",
                 "6_grenate_hand",
                 "Stielhandgranate",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "germany",
                 (Instance) =>
             {
@@ -1246,7 +1294,7 @@ namespace Bloodraw
                 "Drawn by <color=green>Woowz11",
                 "0_0human_monster_0zombie",
                 "Human",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "gavaiskaya_pizza",
              (Instance) =>
             {
@@ -1272,7 +1320,7 @@ namespace Bloodraw
                 "Drawn by <color=green>Woowz11",
                 "0_0human_monster_0zombie_long",
                 "Human",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "mamaaaaaaaaa",
              (Instance) =>
             {
@@ -1289,6 +1337,13 @@ namespace Bloodraw
                     person.Limbs[i].gameObject.GetComponent<LimbBehaviour>().BloodLiquidType = "BLRAW_ZOMBIE_LIQUID";
                     person.Limbs[i].gameObject.GetComponent<SkinMaterialHandler>().RottenProgress = 0.25f;
                 }
+
+                Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
+                Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
+                {
+                            ModAPI.LoadTexture("sprites/zombie.png"),
+                            ModAPI.LoadTexture("sprites/zombie2.png"),
+                };
                 BloodEye.SetHumanNewNeck(Instance);
 
             });
@@ -1298,7 +1353,7 @@ namespace Bloodraw
                 "Drawn by <color=green>Woowz11 <color=yellow>[Blood Eye 3]",
                 "2_z_mop",
                 "Baseball Bat",
-                "Blood Raw 5",
+                "Old Blood Eye",
                 "swep",
                 (Instance) =>
             {
@@ -1311,6 +1366,71 @@ namespace Bloodraw
         }
 
         public class BloodEye_CopyFix : MonoBehaviour { }
+
+        #region LiquidSpreadAoEBehaviour
+        public class BloodEye_LiquidSpreadAoEBehaviour : MonoBehaviour
+        {
+            private void Start()
+            {
+                this.Spread();
+            }
+            public GameObject col;
+
+            void OnCollision(Collision collision)
+            {
+                col = collision.gameObject;
+            }
+
+            public void Spread()
+            {
+                if (this.SpreadOnStart)
+                {
+                    if (col != null)
+                    {
+                        Collider2D collider2D;
+                        if (col.TryGetComponent<Collider2D>(out collider2D))
+                        {
+                            float amount = this.LiquidContainer.TotalLiquidAmount * this.AmountMultiplier / 3;
+
+                            BloodContainer bloodContainer = null;
+                            LimbBehaviour limbBehaviour = null;
+                            if (collider2D.TryGetComponent<BloodContainer>(out bloodContainer) && (!this.LimbsOnly || collider2D.TryGetComponent<LimbBehaviour>(out limbBehaviour)))
+                            {
+                                Debug.Log(""+limbBehaviour.RoughClassification);
+                                if (!this.LimbsOnly || (limbBehaviour.RoughClassification == LimbBehaviour.BodyPart.Head))
+                                {
+                                    foreach (KeyValuePair<Liquid, BloodContainer.RefFloat> keyValuePair in this.LiquidContainer.LiquidDistribution)
+                                    {
+                                        bloodContainer.AddLiquid(keyValuePair.Key, amount);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            [SkipSerialisation]
+            public BloodContainer LiquidContainer;
+
+            [SkipSerialisation]
+            public float AmountMultiplier = 1f;
+
+            [SkipSerialisation]
+            public bool LimbsOnly;
+
+            [SkipSerialisation]
+            public bool SpreadOnStart;
+
+            [SkipSerialisation]
+            public float Range = 1f;
+
+            [SkipSerialisation]
+            public LayerMask Mask;
+
+            private static readonly Collider2D[] results = new Collider2D[64];
+        }
+        #endregion
 
         #region DamagableMachineryBehaviour
         public class BloodEye_DamagableMachineryBehaviour : MonoBehaviour, Messages.IShot, Messages.ISlice, Messages.IOnFragmentHit, Messages.IBreak, Messages.IStabbed, Messages.IRepair
@@ -1974,6 +2094,18 @@ namespace Bloodraw
                 GO.FixColliders();
                 GO.GetComponent<SpriteRenderer>().sprite = orig;
             }
+            public static void Replace_LiquidSpreadAoEBehaviour(LiquidSpreadAoEBehaviour LSB)
+            {
+                GameObject Instance = LSB.gameObject;
+                BloodEye_LiquidSpreadAoEBehaviour B_LSB = Instance.GetOrAddComponent<BloodEye_LiquidSpreadAoEBehaviour>();
+                B_LSB.LiquidContainer = LSB.LiquidContainer;
+                B_LSB.AmountMultiplier = LSB.AmountMultiplier;
+                B_LSB.LimbsOnly = LSB.LimbsOnly;
+                B_LSB.SpreadOnStart = LSB.SpreadOnStart;
+                B_LSB.Range = LSB.Range;
+                B_LSB.Mask = LSB.Mask;
+                UnityEngine.Object.Destroy(LSB);
+            }
             public static void Replace_DamagableMachineryBehaviour(DamagableMachineryBehaviour DMB)
             {
                 GameObject Instance = DMB.gameObject;
@@ -2089,84 +2221,76 @@ namespace Bloodraw
 
             public override void OnUpdate(BloodContainer container)
             {
-                bool next = true;
                 CirculationBehaviour circulationBehaviour = container as CirculationBehaviour;
                 if (circulationBehaviour != null)
                 {
                     var limb = circulationBehaviour.Limb;
                     if (limb.SpeciesIdentity == "Human")
                     {
-                        /*if (limb.name == "Head")
+                        if (limb.Person.Braindead == false)
                         {
-                            if (limb.ConnectedLimbs[0].IsDismembered = true) { next = false; }
-                        }
-                        if (next)
-                        {*/
-                            if (limb.Person.Braindead == false)
+                            limb.IsZombie = true;
+                            limb.Health = limb.InitialHealth;
+                            limb.Numbness = 0f;
+                            float amount = circulationBehaviour.GetAmount(Liquid.GetLiquid(ID));
+                            if (amount < 0.1f)
                             {
-                                limb.IsZombie = true;
-                                limb.Health = limb.InitialHealth;
-                                limb.Numbness = 0f;
-                                float amount = circulationBehaviour.GetAmount(Liquid.GetLiquid(ID));
-                                if (amount < 0.1f)
-                                {
-                                    circulationBehaviour.AddLiquid(Liquid.GetLiquid(ID), 1f - amount);
-                                }
-                                circulationBehaviour.BloodFlow = 1f;
-                                circulationBehaviour.BleedingRate = 0f;
-
-                                if (limb.RoughClassification == LimbBehaviour.BodyPart.Head)
-                                {
-
-
-                                    if (UnityEngine.Random.Range(0, 100) < 98)
-                                    {
-                                        limb.Person.ShockLevel = 0f;
-                                    }
-                                    else
-                                    {
-                                        limb.Person.ShockLevel = 0.25f;
-                                    }
-                                    if (UnityEngine.Random.Range(0, 100) < 98)
-                                    {
-                                        limb.Person.Consciousness = 1f;
-                                    }
-                                    else
-                                    {
-                                        limb.Person.Consciousness = 0.5f;
-                                    }
-                                    if (UnityEngine.Random.Range(0, 100) < 98)
-                                    {
-                                        limb.Person.AdrenalineLevel = 1f;
-                                    }
-                                    else
-                                    {
-                                        limb.Person.AdrenalineLevel = 0f;
-                                    }
-                                    if (UnityEngine.Random.Range(0, 100) < 98)
-                                    {
-                                        limb.Person.PainLevel = 0f;
-                                    }
-                                    else
-                                    {
-                                        limb.Person.PainLevel = 0.5f;
-                                    }
-
-
-                                }
-                                limb.RegenerationSpeed = 1f;
-                                circulationBehaviour.StabWoundCount = 0;
-                                if (limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress > 0.25f)
-                                {
-                                    limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress = 0.25f;
-                                }
-                                PhysicalBehaviour p = container.gameObject.GetComponent<PhysicalBehaviour>();
-                                if (p.Temperature < 42f)
-                                {
-                                    p.Temperature = p.Temperature + 1f;
-                                }
+                                circulationBehaviour.AddLiquid(Liquid.GetLiquid(ID), 1f - amount);
                             }
-                        //}
+                            circulationBehaviour.BloodFlow = 1f;
+                            circulationBehaviour.BleedingRate = 0f;
+
+                            if (limb.RoughClassification == LimbBehaviour.BodyPart.Head)
+                            {
+
+
+                                if (UnityEngine.Random.Range(0, 100) < 90)
+                                {
+                                    limb.Person.ShockLevel = 0f;
+                                }
+                                else
+                                {
+                                    limb.Person.ShockLevel = 0.25f;
+                                }
+                                if (UnityEngine.Random.Range(0, 100) < 90)
+                                {
+                                    limb.Person.Consciousness = 1f;
+                                }
+                                else
+                                {
+                                    limb.Person.Consciousness = 0.5f;
+                                }
+                                if (UnityEngine.Random.Range(0, 100) < 90)
+                                {
+                                    limb.Person.AdrenalineLevel = 1f;
+                                }
+                                else
+                                {
+                                    limb.Person.AdrenalineLevel = 0f;
+                                }
+                                if (UnityEngine.Random.Range(0, 100) < 90)
+                                {
+                                    limb.Person.PainLevel = 0f;
+                                }
+                                else
+                                {
+                                    limb.Person.PainLevel = 0.5f;
+                                }
+
+
+                            }
+                            limb.RegenerationSpeed = 1f;
+                            circulationBehaviour.StabWoundCount = 0;
+                            if (limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress > 0.25f)
+                            {
+                                limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress -= 0.1f;
+                            }
+                            PhysicalBehaviour p = container.gameObject.GetComponent<PhysicalBehaviour>();
+                            if (p.Temperature < 42f)
+                            {
+                                p.Temperature = p.Temperature + 10f;
+                            }
+                        }
                     }
                 }
             }
