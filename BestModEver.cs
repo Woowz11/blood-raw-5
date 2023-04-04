@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
-//using NaughtyAttributes;
 #endregion
 
 namespace Bloodraw
@@ -15,7 +14,25 @@ namespace Bloodraw
         private static string ModPrefix = " <color=#FF2100>-BR5</color>";
 
         public static void ModAPIRegister(string Item_name = "New Mod Item", string Description = "", string ID = "", string OriginalItem = "Brick", string Category = "Misc.", string Item_icon = "", Action<GameObject> AfterSpawn_ = null)
-        { ModAPI.Register(new Modification() { NameOverride = GetModItemNameResult(Item_name), DescriptionOverride = Description + "</color><alpha=#00>\n\n\n", NameToOrderByOverride = "BloodRawV_" + ID, OriginalItem = ModAPI.FindSpawnable(OriginalItem), CategoryOverride = ModAPI.FindCategory(Category), ThumbnailOverride = LoadSprite_ITEM_ICON("sprites/icon/" + Item_icon + ".png"), AfterSpawn = AfterSpawn_ }); }
+        {
+            ModAPI.Register(new Modification()
+            {
+                NameOverride = GetModItemNameResult(Item_name),
+                DescriptionOverride = Description + "</color><alpha=#00>\n\n\n",
+                NameToOrderByOverride = "BloodRawV_" + ID,
+                OriginalItem = ModAPI.FindSpawnable(OriginalItem),
+                CategoryOverride = ModAPI.FindCategory(Category),
+                ThumbnailOverride = LoadSprite_ITEM_ICON("sprites/icon/" + Item_icon + ".png"),
+                AfterSpawn = (Instance) =>
+                {
+                    AfterSpawn_?.Invoke(Instance);
+                    Instance.GetOrAddComponent<BloodEye_Tag>();
+                }
+            });
+        }
+
+
+
 
         public static Sprite LoadSprite_ITEM_ICON(string path)
         {
@@ -30,55 +47,69 @@ namespace Bloodraw
 
         public static void Register_Instance_Jar(GameObject Instance, string LiquidID = "Empty")
         {
-            if (LiquidID != "Empty")
+            if (Instance.GetComponent<BloodEye_Tag>() == null)
             {
-                GameObject.Destroy(Instance.transform.Find("liquid").gameObject.GetComponent<SortingLayerChild>());
-                Instance.GetComponent<FlaskBehaviour>().StartLiquid.LiquidID = LiquidID;
+                if (LiquidID != "Empty")
+                {
+                    GameObject.Destroy(Instance.transform.Find("liquid").gameObject.GetComponent<SortingLayerChild>());
+                    Instance.GetComponent<FlaskBehaviour>().StartLiquid.LiquidID = LiquidID;
+                }
+                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/packet_outline.png");
+                Instance.AddComponent<CreateOutline_BloodEye>().AfterOutlineTexture = ModAPI.LoadSprite("sprites/packet.png");
+                Instance.GetComponent<SpriteRenderer>().sortingOrder = 2;
+                var phys = Instance.GetComponent<PhysicalBehaviour>();
+                var prop = ModAPI.FindPhysicalProperties("Plastic");
+                phys.Properties = prop;
+                BloodEye.AddLiquidContainerLeakingBehaviour(Instance, PointLiquidTransferBehaviourSaved);
             }
-            Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/packet_outline.png");
-            Instance.AddComponent<CreateOutline_BloodEye>().AfterOutlineTexture = ModAPI.LoadSprite("sprites/packet.png");
-            Instance.GetComponent<SpriteRenderer>().sortingOrder = 2;
-            var phys = Instance.GetComponent<PhysicalBehaviour>();
-            var prop = ModAPI.FindPhysicalProperties("Plastic");
-            phys.Properties = prop;
         }
         public static void Register_Instance_Syringe(GameObject Instance, string LiquidID = "Empty", bool Finite = true)
         {
-            Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/a.png");
-            UnityEngine.Object.Destroy(Instance.GetComponent<EmptySyringe>());
-            if (LiquidID != "Empty")
+            if (Instance.GetComponent<BloodEye_Tag>() == null)
             {
-                Instance.AddComponent<BloodEye_Syringe>().L_ID = LiquidID;
-                Instance.GetComponent<BloodEye_Syringe>().Finite = Finite;
+                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/a.png");
+                UnityEngine.Object.Destroy(Instance.GetComponent<EmptySyringe>());
+                if (LiquidID != "Empty")
+                {
+                    Instance.AddComponent<BloodEye_Syringe>().L_ID = LiquidID;
+                    Instance.GetComponent<BloodEye_Syringe>().Finite = Finite;
+                }
+                else
+                {
+                    EmptySyringe ES = Instance.AddComponent<EmptySyringe>();
+                    ES.CanToggleInfinite = false;
+                    ES.Finite = true;
+                }
+                Instance.GetComponent<BoxCollider2D>().size = Instance.GetComponent<BoxCollider2D>().size - new Vector2(0, 0.075f);
             }
-            else
-            {
-                EmptySyringe ES = Instance.AddComponent<EmptySyringe>();
-                ES.CanToggleInfinite = false;
-                ES.Finite = true;
-            }
-            Instance.GetComponent<BoxCollider2D>().size = Instance.GetComponent<BoxCollider2D>().size - new Vector2(0, 0.075f);
         }
 
         public static void Register_Instance_Bottle(GameObject Instance, string LiquidID = "Empty")
         {
-            UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
-            UnityEngine.Object.Destroy(Instance.GetComponent<VaseBehaviour>());
-            Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/botlana_outline.png");
-            Instance.AddComponent<CreateOutline_BloodEye>().AfterOutlineTexture = ModAPI.LoadSprite("sprites/botlana.png");
-            BloodEye.Replace_LiquidSpreadAoEBehaviour(Instance.GetComponent<LiquidSpreadAoEBehaviour>());
-
-            if (LiquidID == "Empty")
+            if (Instance.GetComponent<BloodEye_Tag>() == null)
             {
-                Instance.GetComponent<FlaskBehaviour>().NewlySpawned = false;
-            }
-            else
-            {
-                Instance.GetComponent<FlaskBehaviour>().StartLiquid.LiquidID = LiquidID;
-                Instance.GetComponent<FlaskBehaviour>().Capacity = 2.8f;
-                Instance.GetComponent<FlaskBehaviour>().StartLiquid.Amount = 0f;//(UnityEngine.Random.Range(5, 9) / 10);
-                Instance.GetComponent<BloodContainer>().AddLiquid(Liquid.GetLiquid(LiquidID),UnityEngine.Random.Range(15,28)/10);
+                UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
+                UnityEngine.Object.Destroy(Instance.GetComponent<VaseBehaviour>());
+                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/botlana_outline.png");
+                Instance.AddComponent<CreateOutline_BloodEye>().AfterOutlineTexture = ModAPI.LoadSprite("sprites/botlana.png");
+                BloodEye.Replace_PointLiquidTransferBehaviour(Instance.GetComponent<PointLiquidTransferBehaviour>());
+                var phys = Instance.GetComponent<PhysicalBehaviour>();
+                var prop = ModAPI.FindPhysicalProperties("Plastic");
+                phys.Properties = prop;
+                BloodEye.AddLiquidContainerLeakingBehaviour(Instance, PointLiquidTransferBehaviourSaved);
 
+                if (LiquidID == "Empty")
+                {
+                    Instance.GetComponent<FlaskBehaviour>().NewlySpawned = false;
+                }
+                else
+                {
+                    Instance.GetComponent<FlaskBehaviour>().StartLiquid.LiquidID = LiquidID;
+                    Instance.GetComponent<FlaskBehaviour>().Capacity = 2.8f;
+                    Instance.GetComponent<FlaskBehaviour>().StartLiquid.Amount = 0f;
+                    Instance.GetComponent<BloodContainer>().AddLiquid(Liquid.GetLiquid(LiquidID), 2);
+
+                }
             }
 
         }
@@ -151,18 +182,22 @@ namespace Bloodraw
 
             SpriteRenderer SR = GameObject.Find("Thumbnail Creator/Background").GetComponent<SpriteRenderer>();
             SR.sprite = ModAPI.LoadSprite("sprites/thum.png", 256f / 35f); ;
-        }
 
+            GameObject FlowLiquid = UnityEngine.Object.Instantiate(ModAPI.FindSpawnable("Liquid Canister").Prefab);
+            PointLiquidTransferBehaviourSaved = UnityEngine.Object.Instantiate(FlowLiquid.GetComponent<LiquidContainerLeakingBehaviour>());
+            UnityEngine.Object.Destroy(FlowLiquid);
+        }
+        public static LiquidContainerLeakingBehaviour PointLiquidTransferBehaviourSaved;
         public static bool LoadedCopyObject(GameObject Instance)
         {
-            bool b = false;
+            /*bool b = false;
             BloodEye_CopyFix CopyFix = Instance.GetComponent<BloodEye_CopyFix>();
             if (CopyFix != null) { b = true; }
             else
             {
                 Instance.AddComponent<BloodEye_CopyFix>();
-            }
-            return b;
+            }*/
+            return false;//b;
         }
 
         public static void Main()
@@ -213,16 +248,20 @@ namespace Bloodraw
                 "8_1AAA_Base_Empty_b",
                 "Bottle",
                 "Old Blood Eye",
-                "debug",
+                "drink_beer",
                 (Instance) =>
             {
                 Register_Instance_Bottle(Instance);
             });
-            ModAPIRegister_AddNewLiquid("BLRAW_WATER", new BloodEye_L_Water(), "<color=green>Woowz11", "water", "drugs_water", "debug", "AAA_Base_");
-            ModAPIRegister_AddNewLiquid("BLRAW_NITROGEN_LIQUID", new BloodEye_L_Nitrogen(), "<color=green>Woowz11", "gas", "liquid", "debug", "", false);
-            ModAPIRegister_AddNewLiquid("BLRAW_SALINE", new BloodEye_L_Saline(), "<color=red>PavkaLakar", "salmon", "fsih", "debug");
-            ModAPIRegister_AlredyLiquid("BLOOD", "<color=white>Original Game", "blody", "NO_MY_BLOOD", "debug", "", false);
-            ModAPIRegister_AddNewLiquid("BLRAW_ZOMBIE_LIQUID", new BloodEye_L_Zombie(), "<color=green>Woowz11", "z", "z_eto_kotorie_tipo_za_rosiu_znak_voprosa", "debug", "", false);
+            ModAPIRegister_AddNewLiquid("BLRAW_WATER", new BloodEye_L_Water(), "<color=green>Woowz11", "water", "drugs_water", "1", "AAA_Base_");
+            ModAPIRegister_AddNewLiquid("BLRAW_NITROGEN_LIQUID", new BloodEye_L_Nitrogen(), "<color=green>Woowz11", "gas", "liquid", "2", "", false);
+            ModAPIRegister_AddNewLiquid("BLRAW_SALINE", new BloodEye_L_Saline(), "<color=red>PavkaLakar", "salmon", "fsih", "3");
+            ModAPIRegister_AlredyLiquid("BLOOD", "<color=white>Original Game", "blody", "NO_MY_BLOOD", "bobo", "", false);
+            ModAPIRegister_AddNewLiquid("BLRAW_ZOMBIE_LIQUID", new BloodEye_L_Zombie(), "<color=green>Woowz11", "z", "z_eto_kotorie_tipo_za_rosiu_znak_voprosa", "4", "", false);
+            ModAPIRegister_AddNewLiquid("BLRAW_HEROIN", new BloodEye_Heroine(), "<color=green>Woowz11", "debug", "6_", "6", "drug");
+            ModAPIRegister_AddNewLiquid("BLRAW_METHAMPHETAMINE", new BloodEye_METHAMPHETAMINE(), "<color=green>Woowz11", "debug", "7_", "7", "drug");
+            ModAPIRegister_AddNewLiquid("BLRAW_DESOMORPHINE", new BloodEye_DESOMORPHINE(), "<color=green>Woowz11", "debug", "5_", "5", "drug");
+            ModAPIRegister_AddNewLiquid("BLRAW_METHCATHINONE", new BloodEye_METHCATHINONE(), "<color=green>Woowz11", "debug", "8_", "8", "drug");
 
             ModAPIRegister(
                 "Metal barrel",
@@ -233,16 +272,20 @@ namespace Bloodraw
                 "barrelition",
                 (Instance) =>
             {
-                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/metalicbarel.png");
-                var phys = Instance.GetComponent<PhysicalBehaviour>();
-                var prop = ModAPI.FindPhysicalProperties("Flammable metal");
-                prop.Flammability = 0f;
-                prop.Burnrate = 0f;
-                phys.Properties = prop;
-                Instance.AddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
-                FlaskBehaviour Container = Instance.AddComponent<FlaskBehaviour>();
-                Container.Capacity = 50;
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/metalicbarel.png");
+                    var phys = Instance.GetComponent<PhysicalBehaviour>();
+                    var prop = ModAPI.FindPhysicalProperties("Flammable metal");
+                    prop.Flammability = 0f;
+                    prop.Burnrate = 0f;
+                    phys.Properties = prop;
+                    Instance.AddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FlaskBehaviour Container = Instance.AddComponent<FlaskBehaviour>();
+                    Container.Capacity = 50;
+                    BloodEye.AddLiquidContainerLeakingBehaviour(Instance, PointLiquidTransferBehaviourSaved);
+                }
             });
 
             ModAPIRegister(
@@ -254,9 +297,12 @@ namespace Bloodraw
                 "atumiusbombus",
                 (Instance) =>
             {
-                UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
-                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/atomicbomb.png");
-                UnityEngine.Object.Destroy(Instance.GetComponent<FlaskBehaviour>());
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
+                    Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/atomicbomb.png");
+                    UnityEngine.Object.Destroy(Instance.GetComponent<FlaskBehaviour>());
+                }
             });
 
             ModAPIRegister(
@@ -268,9 +314,12 @@ namespace Bloodraw
                 "sus",
                 (Instance) =>
             {
-                UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
-                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/yellowawfulbob.png");
-                UnityEngine.Object.Destroy(Instance.GetComponent<FlaskBehaviour>());
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
+                    Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/yellowawfulbob.png");
+                    UnityEngine.Object.Destroy(Instance.GetComponent<FlaskBehaviour>());
+                }
             });
 
             ModAPIRegister(
@@ -282,13 +331,22 @@ namespace Bloodraw
                 "radiationeyebomb",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/greenbrick.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/greenbrick.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                    {
                         ModAPI.LoadSprite("sprites/greenbrick.png"),
                         ModAPI.LoadSprite("sprites/dragobrick.png"),
 
-               };
+                   };
+                    FlaskBehaviour Container = Instance.AddComponent<FlaskBehaviour>();
+                    Container.Capacity = 45;
+                    Instance.GetComponent<FlaskBehaviour>().StartLiquid.LiquidID = "TRITIUM";
+                    Instance.GetComponent<FlaskBehaviour>().StartLiquid.Amount = 1f;
+                    Instance.GetComponent<BloodContainer>().AddLiquid(Liquid.GetLiquid("TRITIUM"), 200);
+                    BloodEye.AddLiquidContainerLeakingBehaviour(Instance, PointLiquidTransferBehaviourSaved);
+                }
             });
 
             ModAPIRegister(
@@ -300,13 +358,16 @@ namespace Bloodraw
                 "knifaknuf",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/knife.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/knife.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                    {
                         ModAPI.LoadSprite("sprites/knife.png"),
                         ModAPI.LoadSprite("sprites/knife0.png"),
 
-               };
+                   };
+                }
             });
 
             ModAPIRegister(
@@ -318,7 +379,10 @@ namespace Bloodraw
                 "fartknife",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/fatknife.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/fatknife.png");
+                }
             });
 
             ModAPIRegister(
@@ -330,14 +394,34 @@ namespace Bloodraw
                 "homosapien",
                 (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/mujik.png");
-                var flesh = ModAPI.LoadTexture("sprites/FleshBody.png");
-                var bone = ModAPI.LoadTexture("sprites/Skeleton.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    var skin = ModAPI.LoadTexture("sprites/mujik.png");
+                    var flesh = ModAPI.LoadTexture("sprites/FleshBody.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skeleton.png");
 
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
 
-                person.SetBodyTextures(skin, flesh, bone, 1);
-                BloodEye.SetHumanNewNeck(Instance);
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+
+                    Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
+                    {
+                            ModAPI.LoadTexture("sprites/mujik.png"),
+                            ModAPI.LoadTexture("sprites/pSkin.png"),
+                    };
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_m = new Texture2D[]
+        {
+                            ModAPI.LoadTexture("sprites/FleshBody.png"),
+                            ModAPI.LoadTexture("sprites/peopleMEAT.png"),
+        };
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_s = new Texture2D[]
+        {
+                            ModAPI.LoadTexture("sprites/Skeleton.png"),
+                            ModAPI.LoadTexture("sprites/peopleSKELETON.png"),
+        };
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
             });
 
             ModAPIRegister(
@@ -349,12 +433,15 @@ namespace Bloodraw
                 "Stickstuk",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/stick.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                 {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/stick.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                     {
                         ModAPI.LoadSprite("sprites/stick.png"),
                         ModAPI.LoadSprite("sprites/stick_omg.png"),
-                 };
+                     };
+                }
             });
 
             ModAPIRegister(
@@ -366,7 +453,10 @@ namespace Bloodraw
                 "rod",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/rod.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/rod.png");
+                }
             });
 
             ModAPIRegister(
@@ -378,16 +468,19 @@ namespace Bloodraw
                 "firextutler",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Fire extinguisher2.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                 {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/fe_outline.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                     {
                         ModAPI.LoadSprite("sprites/Fire_extinguisher.png"),
                         ModAPI.LoadSprite("sprites/Fire_extinguisher1.png"),
                         ModAPI.LoadSprite("sprites/Fire_extinguisher2.png"),
 
-                 };
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                     };
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                }
             });
 
             ModAPIRegister(
@@ -399,19 +492,27 @@ namespace Bloodraw
                "barrelitionplastition",
                (Instance) =>
            {
-               Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/plasticbarrel.png");
-               Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-              {
+               if (Instance.GetComponent<BloodEye_Tag>() == null)
+               {
+                   Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/plasticbarrel.png");
+                   Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                  {
                         ModAPI.LoadSprite("sprites/plasticbarrel.png"),
                         ModAPI.LoadSprite("sprites/barselona.png"),
 
-               };
-               FlaskBehaviour Container = Instance.AddComponent<FlaskBehaviour>();
-               Container.Capacity = 50;
+                   };
+                   FlaskBehaviour Container = Instance.AddComponent<FlaskBehaviour>();
+                   Container.Capacity = 50;
+                   BloodEye.AddLiquidContainerLeakingBehaviour(Instance, PointLiquidTransferBehaviourSaved);
+                   if (UnityEngine.Random.Range(0, 100) > 50)
+                   {
+                       Instance.GetComponent<BloodContainer>().AddLiquid(Liquid.GetLiquid(BLRAW_WATER), 50);
+                   }
+               }
            });
 
             ModAPIRegister(
-                "M249 <color=#545454>(G1 Submachine Gun)</color>",
+                "M249",
                 "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]\n</color>And from <color=yellow>[Half-Life Texture Pack]",
                 "1_hardguns_m249",
                 "G1 Submachine Gun",
@@ -419,16 +520,25 @@ namespace Bloodraw
                 "vectorm249g1",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Vector.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Vector.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                    {
                         ModAPI.LoadSprite("sprites/Vector.png"),
                         ModAPI.LoadSprite("sprites/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.png"),
                         ModAPI.LoadSprite("sprites/vector_half_life.png"),
 
-                };
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    };
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.05f;
+                    fab.Cartridge = ModAPI.FindCartridge("5.56x45mm");
+                    fab.AutomaticFireInterval = 0.08f;
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                }
             });
 
             ModAPIRegister(
@@ -440,9 +550,18 @@ namespace Bloodraw
                 "gleck",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/gleck.png");
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/gleck.png");
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.05f;
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                    fab.Automatic = true;
+                    fab.AutomaticFireInterval = 1;
+                }
             });
 
             ModAPIRegister(
@@ -454,9 +573,18 @@ namespace Bloodraw
                 "xcvzbhdghjhjyg",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/glop.png");
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/glop.png");
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.05f;
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                    fab.Automatic = true;
+                    fab.AutomaticFireInterval = 0.2f;
+                }
             });
 
             ModAPIRegister(
@@ -468,12 +596,15 @@ namespace Bloodraw
                  "drugs",
                  (Instance) =>
              {
-                 Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/emptysyringe.png");
-                 UnityEngine.Object.Destroy(Instance.GetComponent<EmptySyringe>());
-                 EmptySyringe ES = Instance.AddComponent<EmptySyringe>();
-                 ES.CanToggleInfinite = false;
-                 ES.Finite = true;
-                 Instance.GetComponent<BoxCollider2D>().size = Instance.GetComponent<BoxCollider2D>().size - new Vector2(0, 0.075f);
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/emptysyringe.png");
+                     UnityEngine.Object.Destroy(Instance.GetComponent<EmptySyringe>());
+                     EmptySyringe ES = Instance.AddComponent<EmptySyringe>();
+                     ES.CanToggleInfinite = false;
+                     ES.Finite = true;
+                     Instance.GetComponent<BoxCollider2D>().size = Instance.GetComponent<BoxCollider2D>().size - new Vector2(0, 0.075f);
+                 }
              });
 
             ModAPIRegister(
@@ -485,14 +616,17 @@ namespace Bloodraw
                  "jar",
                  (Instance) =>
              {
-                 Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/jar_outline.png");
-                 Instance.AddComponent<CreateOutline_BloodEye>().AfterOutlineTexture = ModAPI.LoadSprite("sprites/jar.png");
-                 Instance.GetComponent<SpriteRenderer>().sortingOrder = 2;
-                 var phys = Instance.GetComponent<PhysicalBehaviour>();
-                 var prop = ModAPI.FindPhysicalProperties("Glass");
-                 phys.Properties = prop;
-                 FlaskBehaviour Container = Instance.GetComponent<FlaskBehaviour>();
-                 Container.Capacity = 14;
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/jar_outline.png");
+                     Instance.AddComponent<CreateOutline_BloodEye>().AfterOutlineTexture = ModAPI.LoadSprite("sprites/jar.png");
+                     Instance.GetComponent<SpriteRenderer>().sortingOrder = 2;
+                     var phys = Instance.GetComponent<PhysicalBehaviour>();
+                     var prop = ModAPI.FindPhysicalProperties("Glass");
+                     phys.Properties = prop;
+                     FlaskBehaviour Container = Instance.GetComponent<FlaskBehaviour>();
+                     Container.Capacity = 14;
+                 }
              });
 
             ModAPIRegister(
@@ -504,19 +638,22 @@ namespace Bloodraw
                  "stukstuk",
                  (Instance) =>
              {
-                 BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/hammer.png"), ModAPI.LoadSprite("sprites/ham_col.png", 10f));
-                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-              {
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/hammer.png"), ModAPI.LoadSprite("sprites/ham_col.png", 10f));
+                     Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                  {
                         ModAPI.LoadSprite("sprites/hammer.png"),
                         ModAPI.LoadSprite("sprites/LargeHammer.png"),
 
-              };
-                 var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
-                 var prop = ModAPI.FindPhysicalProperties("Metal");
-                 prop.Conducting = false;
-                 prop.Flammability = 0f;
-                 prop.Burnrate = 0f;
-                 phys.Properties = prop;
+                  };
+                     var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
+                     var prop = ModAPI.FindPhysicalProperties("Metal");
+                     prop.Conducting = false;
+                     prop.Flammability = 0f;
+                     prop.Burnrate = 0f;
+                     phys.Properties = prop;
+                 }
              });
 
             ModAPIRegister(
@@ -528,14 +665,17 @@ namespace Bloodraw
                 "homosapien3",
                 (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/flatskin.png");
-                var flesh = ModAPI.LoadTexture("sprites/Meat.png");
-                var bone = ModAPI.LoadTexture("sprites/Skeletron.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    var skin = ModAPI.LoadTexture("sprites/flatskin.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Meat.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skeletron.png");
 
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
 
-                person.SetBodyTextures(skin, flesh, bone, 1);
-                BloodEye.SetHumanNewNeck(Instance);
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
             });
 
             ModAPIRegister(
@@ -547,14 +687,17 @@ namespace Bloodraw
                 "homosapien2",
                 (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/Man.png");
-                var flesh = ModAPI.LoadTexture("sprites/Longpig.png");
-                var bone = ModAPI.LoadTexture("sprites/Skinton.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    var skin = ModAPI.LoadTexture("sprites/Man.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Longpig.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skinton.png");
 
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
 
-                person.SetBodyTextures(skin, flesh, bone, 1);
-                BloodEye.SetHumanNewNeck(Instance);
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
             });
 
             ModAPIRegister(
@@ -566,18 +709,21 @@ namespace Bloodraw
                  "animatronik",
                  (Instance) =>
              {
-                 var skin = ModAPI.LoadTexture("sprites/metalman.png");
-                 var flesh = ModAPI.LoadTexture("sprites/lsd.png");
-                 var bone = ModAPI.LoadTexture("sprites/endoskeleton.png");
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     var skin = ModAPI.LoadTexture("sprites/metalman.png");
+                     var flesh = ModAPI.LoadTexture("sprites/lsd.png");
+                     var bone = ModAPI.LoadTexture("sprites/endoskeleton.png");
 
-                 var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                     var person = Instance.GetOrAddComponent<PersonBehaviour>();
 
-                 person.SetBodyTextures(skin, flesh, bone, 1);
-                 BloodEye.SetHumanNewNeck(Instance);
+                     person.SetBodyTextures(skin, flesh, bone, 1);
+                     BloodEye.SetHumanNewNeck(Instance);
+                 }
              });
 
             ModAPIRegister(
-                 "M16",
+                 "AR15",
                  "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]",
                  "1_automat_m16",
                  "Assault Rifle",
@@ -585,15 +731,23 @@ namespace Bloodraw
                  "m16",
                  (Instance) =>
              {
-                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/m16a2.png");
-                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                  {
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/m16a2.png");
+                     Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                      {
                         ModAPI.LoadSprite("sprites/m16a2.png"),
                         ModAPI.LoadSprite("sprites/m16.png"),
 
-               };
-                 Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                 Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                   };
+                     Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                     Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                     FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                     fab.FireDelay = 0.05f;
+                     fab.AutomaticFireInterval = 0.35f;
+                     Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                     Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                 }
              });
 
             ModAPIRegister(
@@ -605,13 +759,16 @@ namespace Bloodraw
                 "genadiygorin",
                 (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/gorse.png");
-                var flesh = ModAPI.LoadTexture("sprites/gorsemeat.png");
-                var bone = ModAPI.LoadTexture("sprites/gorseskeleton.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    var skin = ModAPI.LoadTexture("sprites/gorse.png");
+                    var flesh = ModAPI.LoadTexture("sprites/gorsemeat.png");
+                    var bone = ModAPI.LoadTexture("sprites/gorseskeleton.png");
 
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
 
-                person.SetBodyTextures(skin, flesh, bone, 1);
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+                }
             });
 
             ModAPIRegister(
@@ -623,15 +780,38 @@ namespace Bloodraw
                 "batman",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/baseball.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                  {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/baseball.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                      {
                         ModAPI.LoadSprite("sprites/baseball.png"),
                         ModAPI.LoadSprite("sprites/bat.png"),
                         ModAPI.LoadSprite("sprites/blita.png"),
                         ModAPI.LoadSprite("sprites/wodk.png"),
 
-                   };
+                       };
+                }
+            });
+
+            ModAPIRegister(
+                "Metal Baseball Bat",
+                "From <color=yellow>[Blood Eye 3]",
+                "2_baseball_m",
+                "Baseball Bat",
+                "Old Blood Eye",
+                "debug",
+                (Instance) =>
+            {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/baseballiron.png");
+                    var phys = Instance.GetComponent<PhysicalBehaviour>();
+                    var prop = ModAPI.FindPhysicalProperties("Metal");
+                    phys.Properties = prop;
+                }
             });
 
             ModAPIRegister(
@@ -643,13 +823,16 @@ namespace Bloodraw
                "yacor",
                (Instance) =>
            {
-               BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/anchor.png"), ModAPI.LoadSprite("sprites/redepicanchor.png", 10f));
-               Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+               if (Instance.GetComponent<BloodEye_Tag>() == null)
                {
+                   BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/anchor.png"), ModAPI.LoadSprite("sprites/redepicanchor.png", 10f));
+                   Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                   {
                         ModAPI.LoadSprite("sprites/anchor.png"),
                         ModAPI.LoadSprite("sprites/bluehernya.png"),
 
-                };
+                    };
+               }
            });
 
             ModAPIRegister(
@@ -661,9 +844,11 @@ namespace Bloodraw
                  "balonpropan",
                  (Instance) =>
              {
-                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/balonpttr.png");
-                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                    {
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/balonpttr.png");
+                     Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                        {
                         ModAPI.LoadSprite("sprites/balonbluden.png"),
                         ModAPI.LoadSprite("sprites/balonbrick.png"),
                         ModAPI.LoadSprite("sprites/balonface.png"),
@@ -671,28 +856,50 @@ namespace Bloodraw
                         ModAPI.LoadSprite("sprites/balonpttr.png"),
                         ModAPI.LoadSprite("sprites/balonwhite.png"),
 
-                       };
+                           };
+                 }
              });
 
             ModAPIRegister(
-             "Metal Balloon",
-             "From<color=yellow> [Blood Eye 2]",
-             "4_balloon_metal",
-             "Balloon",
-             "Old Blood Eye",
-             "cyberpank",
-             (Instance) =>
-         {
-             Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/baloncyber.png");
-             UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
-             UnityEngine.Object.Destroy(Instance.GetComponent<BalloonBehaviour>());
-             var phys = Instance.GetComponent<PhysicalBehaviour>();
-             var prop = ModAPI.FindPhysicalProperties("Metal");
-             phys.Properties = prop;
-             Instance.AddComponent<GlowingHotMetalBehaviour>();
-             Instance.GetComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
-             Instance.GetComponent<Rigidbody2D>().gravityScale = -5;
-         });
+                "Metal Balloon",
+                "From<color=yellow> [Blood Eye 2]",
+                "4_balloon_metal",
+                "Balloon",
+                "Old Blood Eye",
+                "cyberpank",
+                (Instance) =>
+            {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/baloncyber.png");
+                    UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
+                    UnityEngine.Object.Destroy(Instance.GetComponent<BalloonBehaviour>());
+                    var phys = Instance.GetComponent<PhysicalBehaviour>();
+                    var prop = ModAPI.FindPhysicalProperties("Metal");
+                    phys.Properties = prop;
+                    Instance.AddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    Instance.GetComponent<Rigidbody2D>().gravityScale = -5;
+                }
+                if (Instance.transform.Find(Instance.name + "_glow") == null)
+                {
+                    var childObject = new GameObject(Instance.name + "_glow");
+                    childObject.transform.SetParent(Instance.transform);
+                    childObject.transform.localPosition = Vector2.zero;
+                    childObject.transform.localScale = Vector2.one;
+                    SpriteRenderer childSprite = childObject.GetOrAddComponent<SpriteRenderer>();
+                    childSprite.sprite = ModAPI.LoadSprite("sprites/baloncyber_glow.png");
+                    childSprite.sharedMaterial = ModAPI.FindMaterial("VeryBright");
+                    childSprite.sortingOrder = Instance.GetComponent<SpriteRenderer>().sortingOrder + 1;
+                }
+                else
+                {
+                    Instance.transform.Find(Instance.name + "_glow").localScale = Instance.transform.localScale;
+                    Instance.transform.Find(Instance.name + "_glow").position = Instance.transform.position;
+                }
+
+
+            });
 
             ModAPIRegister(
                 "AK-47",
@@ -703,16 +910,23 @@ namespace Bloodraw
                 "ak47",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/AK47_2.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                  {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/AK47_2.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                      {
                         ModAPI.LoadSprite("sprites/AK47.png"),
                         ModAPI.LoadSprite("sprites/AK47_1.png"),
                         ModAPI.LoadSprite("sprites/AK47_2.png"),
 
-                   };
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                       };
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.05f;
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                }
             });
 
             ModAPIRegister(
@@ -724,15 +938,18 @@ namespace Bloodraw
                "crystal",
                (Instance) =>
            {
-               Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/cristal.png");
-               Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                  {
+               if (Instance.GetComponent<BloodEye_Tag>() == null)
+               {
+                   Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/cristal.png");
+                   Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                      {
                         ModAPI.LoadSprite("sprites/cristal.png"),
                         ModAPI.LoadSprite("sprites/cristaldragolite.png"),
                         ModAPI.LoadSprite("sprites/cristalic.png"),
                         ModAPI.LoadSprite("sprites/greenolite.png"),
 
-                    };
+                        };
+               }
            });
 
             ModAPIRegister(
@@ -744,14 +961,17 @@ namespace Bloodraw
                 "sfi",
                 (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/Scientist.png");
-                var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
-                var bone = ModAPI.LoadTexture("sprites/Skala.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    var skin = ModAPI.LoadTexture("sprites/Scientist.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skala.png");
 
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
 
-                person.SetBodyTextures(skin, flesh, bone, 1);
-                BloodEye.SetHumanNewNeck(Instance);
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
             });
 
             ModAPIRegister(
@@ -763,14 +983,17 @@ namespace Bloodraw
                "constructorGelo",
                (Instance) =>
            {
-               var skin = ModAPI.LoadTexture("sprites/go_make_new_peoples.png");
-               var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
-               var bone = ModAPI.LoadTexture("sprites/Skala.png");
+               if (Instance.GetComponent<BloodEye_Tag>() == null)
+               {
+                   var skin = ModAPI.LoadTexture("sprites/go_make_new_peoples.png");
+                   var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                   var bone = ModAPI.LoadTexture("sprites/Skala.png");
 
-               var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                   var person = Instance.GetOrAddComponent<PersonBehaviour>();
 
-               person.SetBodyTextures(skin, flesh, bone, 1);
-               BloodEye.SetHumanNewNeck(Instance);
+                   person.SetBodyTextures(skin, flesh, bone, 1);
+                   BloodEye.SetHumanNewNeck(Instance);
+               }
            });
 
             ModAPIRegister(
@@ -782,29 +1005,24 @@ namespace Bloodraw
                 "bog",
                 (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/Man_new_world.png");
-                var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
-                var bone = ModAPI.LoadTexture("sprites/Skala.png");
-
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
-
-                person.SetBodyTextures(skin, flesh, bone, 1);
-
-                Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
-                Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
-                            ModAPI.LoadTexture("sprites/Man_new_world.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world2.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world3.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world4.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world5.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world6.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world7.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world8.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world9.png"),
-                            ModAPI.LoadTexture("sprites/Man_new_world10.png"),
-                };
-                BloodEye.SetHumanNewNeck(Instance);
+                    var skin = ModAPI.LoadTexture("sprites/Man_new_world.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+                    BloodEye_RandomTexturesEntity_BLOODEYE x = null;
+                    if (!Instance.TryGetComponent<BloodEye_RandomTexturesEntity_BLOODEYE>(out x))
+                    {
+                        x = Instance.GetOrAddComponent<BloodEye_RandomTexturesEntity_BLOODEYE>();
+                        x.sprite = BloodEye.GetRandomSkinSprite(false);
+                    }
+
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
 
             });
 
@@ -817,16 +1035,26 @@ namespace Bloodraw
                  "shotgun",
                  (Instance) =>
              {
-                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/shotgun.png");
-                 BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/shotgun.png"), ModAPI.LoadSprite("sprites/shotgun_col.png", 10));
-                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-               {
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/shotgun.png");
+                     BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/shotgun.png"), ModAPI.LoadSprite("sprites/shotgun_col.png", 10));
+                     Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                   {
                         ModAPI.LoadSprite("sprites/shotgun.png"),
                         ModAPI.LoadSprite("sprites/shotgun_old.png"),
 
-                  };
-                 Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                 Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                      };
+                     Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                     Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                     FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                     fab.FireDelay = 0.05f;
+                     fab.InitialInaccuracy = 0.5f;
+                     Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                     Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                     fab.Automatic = true;
+                     fab.AutomaticFireInterval = 1;
+                 }
              });
 
             ModAPIRegister(
@@ -838,23 +1066,38 @@ namespace Bloodraw
                 "pavel",
                 (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/PavkaLakar.png");
-                var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
-                var bone = ModAPI.LoadTexture("sprites/Skala.png");
-
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
-                person.SetBodyTextures(skin, flesh, bone, 1);
-
-
-                Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
-                Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
+                    var skin = ModAPI.LoadTexture("sprites/PavkaLakar.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+
+
+                    Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
+                    {
                             ModAPI.LoadTexture("sprites/PavkaLakar.png"),
                             ModAPI.LoadTexture("sprites/PavkaLakar_v_golubom_navernoe_gay.png"),
                             ModAPI.LoadTexture("sprites/pavka_moryak.png"),
-                };
-                BloodEye.SetHumanHeight(Instance, 1.81f);
-                BloodEye.SetHumanNewNeck(Instance);
+                    };
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_m = new Texture2D[]
+        {
+                            ModAPI.LoadTexture("sprites/Tomato.png"),
+                            ModAPI.LoadTexture("sprites/Tomato.png"),
+                            ModAPI.LoadTexture("sprites/Tomato.png"),
+        };
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_s = new Texture2D[]
+        {
+                            ModAPI.LoadTexture("sprites/Skala.png"),
+                            ModAPI.LoadTexture("sprites/Skala.png"),
+                            ModAPI.LoadTexture("sprites/Skala.png"),
+        };
+                    BloodEye.SetHumanHeight(Instance, 1.81f);
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
             });
 
             ModAPIRegister(
@@ -866,14 +1109,17 @@ namespace Bloodraw
                "vanya",
                (Instance) =>
            {
-               var skin = ModAPI.LoadTexture("sprites/dyadya vanya.png");
-               var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
-               var bone = ModAPI.LoadTexture("sprites/Skala.png");
+               if (Instance.GetComponent<BloodEye_Tag>() == null)
+               {
+                   var skin = ModAPI.LoadTexture("sprites/dyadya vanya.png");
+                   var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                   var bone = ModAPI.LoadTexture("sprites/Skala.png");
 
-               var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                   var person = Instance.GetOrAddComponent<PersonBehaviour>();
 
-               person.SetBodyTextures(skin, flesh, bone, 1);
-               BloodEye.SetHumanNewNeck(Instance);
+                   person.SetBodyTextures(skin, flesh, bone, 1);
+                   BloodEye.SetHumanNewNeck(Instance);
+               }
            });
 
             ModAPIRegister(
@@ -885,17 +1131,26 @@ namespace Bloodraw
                 "dig",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/deagle.png");
-                GameObject.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
-                Instance.AddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-               {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/deagle.png");
+                    GameObject.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
+                    Instance.AddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                   {
                         ModAPI.LoadSprite("sprites/deagle.png"),
                         ModAPI.LoadSprite("sprites/dragodig.png"),
                         ModAPI.LoadSprite("sprites/greendick.png"),
 
-                };
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    };
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.05f;
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                    fab.Automatic = true;
+                    fab.AutomaticFireInterval = 1;
+                }
             });
 
             ModAPIRegister(
@@ -907,15 +1162,22 @@ namespace Bloodraw
                 "mp4",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/mp4.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-               {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/mp4.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                   {
                         ModAPI.LoadSprite("sprites/mp3.png"),
                         ModAPI.LoadSprite("sprites/mp4.png"),
 
-              };
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                  };
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.05f;
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                }
             });
 
             ModAPIRegister(
@@ -927,15 +1189,24 @@ namespace Bloodraw
                 "m1",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/M1Garand.png");
-                Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                 {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/M1Garand.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                     {
                         ModAPI.LoadSprite("sprites/M1Garand.png"),
                         ModAPI.LoadSprite("sprites/MGarand.png"),
 
-                };
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    };
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.05f;
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                    fab.Automatic = true;
+                    fab.AutomaticFireInterval = 2;
+                }
             });
 
             ModAPIRegister(
@@ -947,16 +1218,23 @@ namespace Bloodraw
                "ppsh",
                (Instance) =>
            {
-               Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/PPSH_2.png");
-               Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-                 {
+               if (Instance.GetComponent<BloodEye_Tag>() == null)
+               {
+                   Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/PPSH_2.png");
+                   Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                     {
                         ModAPI.LoadSprite("sprites/PPSH_2.png"),
                         ModAPI.LoadSprite("sprites/PPSH.png"),
                         ModAPI.LoadSprite("sprites/PPSH_1.png"),
 
-                };
-               Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-               Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    };
+                   Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                   Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                   FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                   fab.FireDelay = 0.05f;
+                   Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                   Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+               }
            });
 
             ModAPIRegister(
@@ -968,9 +1246,18 @@ namespace Bloodraw
                 "revolution",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Revolver.png");
-                Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Revolver.png");
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.15f;
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                    fab.Automatic = true;
+                    fab.AutomaticFireInterval = 1;
+                }
             });
 
             ModAPIRegister(
@@ -982,7 +1269,10 @@ namespace Bloodraw
                   "rustgame",
                   (Instance) =>
               {
-                  Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/rust.png");
+                  if (Instance.GetComponent<BloodEye_Tag>() == null)
+                  {
+                      Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/rust.png");
+                  }
               });
 
             ModAPIRegister(
@@ -994,7 +1284,10 @@ namespace Bloodraw
                  "erherhsrknyerljgvsleiiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbsernserseh",
                  (Instance) =>
              {
-                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/epic_knife.png");
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/epic_knife.png");
+                 }
              });
 
             ModAPIRegister(
@@ -1006,14 +1299,17 @@ namespace Bloodraw
                  "png",
                  (Instance) =>
              {
-                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/dynamite.png");
-                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
                  {
+                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/dynamite.png");
+                     Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                     {
                         ModAPI.LoadSprite("sprites/creeper.png"),
                         ModAPI.LoadSprite("sprites/dynamite.png"),
                         ModAPI.LoadSprite("sprites/jopa.png"),
 
-                     };
+                         };
+                 }
              });
 
             ModAPIRegister(
@@ -1025,21 +1321,24 @@ namespace Bloodraw
                  "shish",
                  (Instance) =>
              {
-                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/scyberscherbenwerfer2077.png");
-                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
-               {
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/scyberscherbenwerfer2077.png");
+                     Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                   {
                         ModAPI.LoadSprite("sprites/scyberscherbenwerfer2077.png"),
                         ModAPI.LoadSprite("sprites/scherbewerfer.png"),
                         ModAPI.LoadSprite("sprites/shit.png"),
                         ModAPI.LoadSprite("sprites/natural_scherbewerfer.png"),
 
-                  };
-                 Instance.GetOrAddComponent<ProjectileLauncherBehaviour>().projectileAsset = ModAPI.FindSpawnable(GetModItemNameResult("Crystal"));
-                 BloodEye.Replace_ProjectileLauncherBehaviour(Instance.GetOrAddComponent<ProjectileLauncherBehaviour>());
-                 Instance.GetOrAddComponent<BloodEye_ProjectileLauncherBehaviour>().ProjectileRandomSpritesIdLauncher = true;
+                      };
+                     Instance.GetOrAddComponent<ProjectileLauncherBehaviour>().projectileAsset = ModAPI.FindSpawnable(GetModItemNameResult("Crystal"));
+                     BloodEye.Replace_ProjectileLauncherBehaviour(Instance.GetOrAddComponent<ProjectileLauncherBehaviour>());
+                     Instance.GetOrAddComponent<BloodEye_ProjectileLauncherBehaviour>().ProjectileRandomSpritesIdLauncher = true;
 
-                 Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
-                 Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                     Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                     Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                 }
              });
 
             ModAPIRegister(
@@ -1051,14 +1350,17 @@ namespace Bloodraw
                  "battery",
                  (Instance) =>
              {
-                 Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/durasel.png");
-                 Material NewBatteryMaterial = UnityEngine.Object.Instantiate(Instance.GetComponent<SpriteRenderer>().sharedMaterial);
-                 NewBatteryMaterial.SetTexture("_Mask", ModAPI.LoadTexture("sprites/duragizerMask.png"));
-                 Instance.GetComponent<SpriteRenderer>().sharedMaterial = NewBatteryMaterial;
-                 var phys = Instance.GetComponent<PhysicalBehaviour>();
-                 var prop = ModAPI.FindPhysicalProperties("Plastic");
-                 phys.Properties = prop;
-                 BloodEye.Replace_DamagableMachineryBehaviour(Instance.GetComponent<DamagableMachineryBehaviour>());
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/durasel.png");
+                     Material NewBatteryMaterial = UnityEngine.Object.Instantiate(Instance.GetComponent<SpriteRenderer>().sharedMaterial);
+                     NewBatteryMaterial.SetTexture("_Mask", ModAPI.LoadTexture("sprites/duragizerMask.png"));
+                     Instance.GetComponent<SpriteRenderer>().sharedMaterial = NewBatteryMaterial;
+                     var phys = Instance.GetComponent<PhysicalBehaviour>();
+                     var prop = ModAPI.FindPhysicalProperties("Plastic");
+                     phys.Properties = prop;
+                     BloodEye.Replace_DamagableMachineryBehaviour(Instance.GetComponent<DamagableMachineryBehaviour>());
+                 }
              });
 
             ModAPIRegister(
@@ -1070,13 +1372,16 @@ namespace Bloodraw
                 "batteryold",
                 (Instance) =>
             {
-                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/battery.png");
-                Material NewBatteryMaterial = UnityEngine.Object.Instantiate(Instance.GetComponent<SpriteRenderer>().sharedMaterial);
-                NewBatteryMaterial.SetTexture("_Mask", ModAPI.LoadTexture("sprites/batteryMask.png"));
-                Instance.GetComponent<SpriteRenderer>().sharedMaterial = NewBatteryMaterial;
-                GeneratorBehaviour GB = Instance.GetComponent<GeneratorBehaviour>();
-                GB.TargetCharge = 2.5F;
-                BloodEye.Replace_DamagableMachineryBehaviour(Instance.GetComponent<DamagableMachineryBehaviour>());
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/battery.png");
+                    Material NewBatteryMaterial = UnityEngine.Object.Instantiate(Instance.GetComponent<SpriteRenderer>().sharedMaterial);
+                    NewBatteryMaterial.SetTexture("_Mask", ModAPI.LoadTexture("sprites/batteryMask.png"));
+                    Instance.GetComponent<SpriteRenderer>().sharedMaterial = NewBatteryMaterial;
+                    GeneratorBehaviour GB = Instance.GetComponent<GeneratorBehaviour>();
+                    GB.TargetCharge = 2.5F;
+                    BloodEye.Replace_DamagableMachineryBehaviour(Instance.GetComponent<DamagableMachineryBehaviour>());
+                }
             });
 
             /*ModAPIRegister(
@@ -1117,7 +1422,10 @@ namespace Bloodraw
                 "Makereal",
                 (Instance) =>
             {
-                BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/newSword.png"), ModAPI.LoadSprite("sprites/rectangularcollision.png"));
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/newSword.png"), ModAPI.LoadSprite("sprites/rectangularcollision.png"));
+                }
             });
 
             /*ModAPIRegister(
@@ -1147,9 +1455,11 @@ namespace Bloodraw
                  "abebe",
                  (Instance) =>
              {
-                 Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Balls1.png");
-                 Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
                  {
+                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Balls1.png");
+                     Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                     {
                         ModAPI.LoadSprite("sprites/Balls1.png"),
                         ModAPI.LoadSprite("sprites/Balls2.png"),
                         ModAPI.LoadSprite("sprites/Balls3.png"),
@@ -1158,7 +1468,8 @@ namespace Bloodraw
                         ModAPI.LoadSprite("sprites/Balls7.png"),
                         ModAPI.LoadSprite("sprites/Balls9.png"),
 
-                  };
+                      };
+                 }
              });
 
             ModAPIRegister(
@@ -1170,10 +1481,12 @@ namespace Bloodraw
                 "bols",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Football.png");
-                GameObject.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
-                Instance.AddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Football.png");
+                    GameObject.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
+                    Instance.AddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                    {
                         ModAPI.LoadSprite("sprites/Football.png"),
                         ModAPI.LoadSprite("sprites/Balls5.png"),
                         ModAPI.LoadSprite("sprites/Balls8.png"),
@@ -1182,18 +1495,18 @@ namespace Bloodraw
                         ModAPI.LoadSprite("sprites/ball_3.png"),
                         ModAPI.LoadSprite("sprites/ball_4.png"),
 
-                 };
-                var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
-                var prop = ModAPI.FindPhysicalProperties("Soft");
-                prop.Conducting = false;
-                prop.Flammability = 0f;
-                prop.Burnrate = 0f;
-                phys.Properties = prop;
-                var col = Instance.gameObject.AddComponent<CircleCollider2D>();
-                PhysicsMaterial2D col2 = new PhysicsMaterial2D(); col2.bounciness = 0.7f; col2.friction = 0.1f; col.sharedMaterial = col2;
-                Instance.GetComponent<PhysicalBehaviour>().InitialMass = 0.05f;
-                Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 0.05f;
-
+                     };
+                    var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
+                    var prop = ModAPI.FindPhysicalProperties("Soft");
+                    prop.Conducting = false;
+                    prop.Flammability = 0f;
+                    prop.Burnrate = 0f;
+                    phys.Properties = prop;
+                    var col = Instance.gameObject.AddComponent<CircleCollider2D>();
+                    PhysicsMaterial2D col2 = new PhysicsMaterial2D(); col2.bounciness = 0.7f; col2.friction = 0.1f; col.sharedMaterial = col2;
+                    Instance.GetComponent<PhysicalBehaviour>().InitialMass = 0.05f;
+                    Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 0.05f;
+                }
 
             });
 
@@ -1206,17 +1519,20 @@ namespace Bloodraw
                  "metal_gear",
                  (Instance) =>
              {
-                 BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/metaliciohameruso.png"), ModAPI.LoadSprite("sprites/ham_col.png", 10f));
-                 var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
-                 var prop = ModAPI.FindPhysicalProperties("Metal");
-                 prop.Conducting = false;
-                 prop.Flammability = 0f;
-                 prop.Burnrate = 0f;
-                 phys.Properties = prop;
-                 Instance.AddComponent<GlowingHotMetalBehaviour>();
-                 Instance.GetComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
-                 Instance.GetComponent<PhysicalBehaviour>().InitialMass = 1.5f;
-                 Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 1.5f;
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/metaliciohameruso.png"), ModAPI.LoadSprite("sprites/ham_col.png", 10f));
+                     var phys = Instance.GetOrAddComponent<PhysicalBehaviour>();
+                     var prop = ModAPI.FindPhysicalProperties("Metal");
+                     prop.Conducting = false;
+                     prop.Flammability = 0f;
+                     prop.Burnrate = 0f;
+                     phys.Properties = prop;
+                     Instance.AddComponent<GlowingHotMetalBehaviour>();
+                     Instance.GetComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                     Instance.GetComponent<PhysicalBehaviour>().InitialMass = 1.5f;
+                     Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 1.5f;
+                 }
              });
 
             ModAPIRegister(
@@ -1228,13 +1544,17 @@ namespace Bloodraw
                 "tea",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/HehGoDrinkTea.png");
-                GameObject.Destroy(Instance.GetComponent<BoxCollider2D>());
-                Instance.AddComponent<BoxCollider2D>();
-                Instance.GetComponent<PhysicalBehaviour>().InitialMass = 0.35f;
-                Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 0.35f;
-                FlaskBehaviour Container = Instance.AddComponent<FlaskBehaviour>();
-                Container.Capacity = 14f;
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/HehGoDrinkTea.png");
+                    GameObject.Destroy(Instance.GetComponent<BoxCollider2D>());
+                    Instance.AddComponent<BoxCollider2D>();
+                    Instance.GetComponent<PhysicalBehaviour>().InitialMass = 0.35f;
+                    Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 0.35f;
+                    FlaskBehaviour Container = Instance.AddComponent<FlaskBehaviour>();
+                    Container.Capacity = 14f;
+                    BloodEye.AddLiquidContainerLeakingBehaviour(Instance, PointLiquidTransferBehaviourSaved);
+                }
             });
 
             ModAPIRegister(
@@ -1246,7 +1566,10 @@ namespace Bloodraw
                 "monitorkypitvnerekhtebesplatno",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/monitorASIS.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/monitorASIS.png");
+                }
             });
 
 
@@ -1259,22 +1582,37 @@ namespace Bloodraw
                 "world_of_war_craft",
                 (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/woowz_new.png");
-                var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
-                var bone = ModAPI.LoadTexture("sprites/Skala.png");
-
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
-
-                person.SetBodyTextures(skin, flesh, bone, 1);
-                Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
-                Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
+                    var skin = ModAPI.LoadTexture("sprites/woowz_new.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+                    Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
+                    {
                             ModAPI.LoadTexture("sprites/woowz_new.png"),
                             ModAPI.LoadTexture("sprites/woowz_new2.png"),
                             ModAPI.LoadTexture("sprites/woowz_new3.png"),
-                };
-                BloodEye.SetHumanHeight(Instance, 1.77f);
-                BloodEye.SetHumanNewNeck(Instance);
+                    };
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_m = new Texture2D[]
+                    {
+                            ModAPI.LoadTexture("sprites/Tomato.png"),
+                            ModAPI.LoadTexture("sprites/Tomato.png"),
+                            ModAPI.LoadTexture("sprites/Tomato.png"),
+                    };
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_s = new Texture2D[]
+                    {
+                            ModAPI.LoadTexture("sprites/Skala.png"),
+                            ModAPI.LoadTexture("sprites/Skala.png"),
+                            ModAPI.LoadTexture("sprites/Skala.png"),
+                    };
+                    BloodEye.SetHumanHeight(Instance, 1.77f);
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
             });
 
             ModAPIRegister(
@@ -1286,7 +1624,10 @@ namespace Bloodraw
                 "germany",
                 (Instance) =>
             {
-                Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/gitler.png");
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/gitler.png");
+                }
             });
 
             ModAPIRegister(
@@ -1298,20 +1639,23 @@ namespace Bloodraw
                 "gavaiskaya_pizza",
              (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/Man_zombie.png");
-                var flesh = ModAPI.LoadTexture("sprites/Tomato_rat.png");
-                var bone = ModAPI.LoadTexture("sprites/Skala_rat.png");
-
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
-
-                person.SetBodyTextures(skin, flesh, bone, 1);
-
-                for (int i = 0; i < person.Limbs.Length; i++)
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
-                    person.Limbs[i].gameObject.GetComponent<LimbBehaviour>().BloodLiquidType = "BLRAW_ZOMBIE_LIQUID";
-                    person.Limbs[i].gameObject.GetComponent<SkinMaterialHandler>().RottenProgress = 0.25f;
+                    var skin = ModAPI.LoadTexture("sprites/Man_zombie.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Tomato_rat.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skala_rat.png");
+
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+
+                    for (int i = 0; i < person.Limbs.Length; i++)
+                    {
+                        person.Limbs[i].gameObject.GetComponent<LimbBehaviour>().BloodLiquidType = "BLRAW_ZOMBIE_LIQUID";
+                        person.Limbs[i].gameObject.GetComponent<SkinMaterialHandler>().RottenProgress = 0.25f;
+                    }
+                    BloodEye.SetHumanNewNeck(Instance);
                 }
-                BloodEye.SetHumanNewNeck(Instance);
 
             });
 
@@ -1324,27 +1668,40 @@ namespace Bloodraw
                 "mamaaaaaaaaa",
              (Instance) =>
             {
-                var skin = ModAPI.LoadTexture("sprites/zombie.png");
-                var flesh = ModAPI.LoadTexture("sprites/Tomato_rat.png");
-                var bone = ModAPI.LoadTexture("sprites/Skala_rat.png");
-
-                var person = Instance.GetOrAddComponent<PersonBehaviour>();
-
-                person.SetBodyTextures(skin, flesh, bone, 1);
-
-                for (int i = 0; i < person.Limbs.Length; i++)
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
-                    person.Limbs[i].gameObject.GetComponent<LimbBehaviour>().BloodLiquidType = "BLRAW_ZOMBIE_LIQUID";
-                    person.Limbs[i].gameObject.GetComponent<SkinMaterialHandler>().RottenProgress = 0.25f;
-                }
+                    var skin = ModAPI.LoadTexture("sprites/zombie.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Tomato_rat.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skala_rat.png");
 
-                Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
-                Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
-                {
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+
+                    for (int i = 0; i < person.Limbs.Length; i++)
+                    {
+                        person.Limbs[i].gameObject.GetComponent<LimbBehaviour>().BloodLiquidType = "BLRAW_ZOMBIE_LIQUID";
+                        person.Limbs[i].gameObject.GetComponent<SkinMaterialHandler>().RottenProgress = 0.25f;
+                    }
+
+                    Instance.GetOrAddComponent<MultipleSpriteHumanBehaviour>().person = person;
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures = new Texture2D[]
+                    {
                             ModAPI.LoadTexture("sprites/zombie.png"),
                             ModAPI.LoadTexture("sprites/zombie2.png"),
-                };
-                BloodEye.SetHumanNewNeck(Instance);
+                    };
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_m = new Texture2D[]
+                    {
+                            ModAPI.LoadTexture("sprites/Tomato_rat.png"),
+                            ModAPI.LoadTexture("sprites/Tomato_rat.png"),
+                    };
+                    Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_s = new Texture2D[]
+                    {
+                            ModAPI.LoadTexture("sprites/Skala_rat.png"),
+                            ModAPI.LoadTexture("sprites/Skala_rat.png"),
+                    };
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
 
             });
 
@@ -1357,78 +1714,218 @@ namespace Bloodraw
                 "swep",
                 (Instance) =>
             {
-                BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/swab.png"), ModAPI.LoadSprite("sprites/swep_swep_swep_swep.png", 10));
-                Instance.GetComponent<PhysicalBehaviour>().InitialMass = 0.5f;
-                Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 0.5f;
-                Instance.GetOrAddComponent<SoapBehaviour>();
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/swab.png"), ModAPI.LoadSprite("sprites/swep_swep_swep_swep.png", 10));
+                    Instance.GetComponent<PhysicalBehaviour>().InitialMass = 0.5f;
+                    Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 0.5f;
+                    Instance.GetOrAddComponent<SoapBehaviour>();
+                }
             });
+
+            ModAPIRegister(
+                "Human with Cloths",
+                "Drawn by <color=green>Woowz11",
+                "0_00human_1",
+                "Human",
+                "Old Blood Eye",
+                "Debug",
+                (Instance) =>
+            {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    var skin = ModAPI.LoadTexture("sprites/MNW_skin_0.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+                    BloodEye_RandomTexturesEntity_BLOODEYE x = null;
+                    if (!Instance.TryGetComponent<BloodEye_RandomTexturesEntity_BLOODEYE>(out x))
+                    {
+                        x = Instance.GetOrAddComponent<BloodEye_RandomTexturesEntity_BLOODEYE>();
+                        x.sprite = BloodEye.GetRandomSkinSprite(true);
+                    }
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
+
+            });
+
+            ModAPIRegister(
+                "Police Man",
+                "Drawn by <color=red>PavkaLakar",
+                "0_0human_2",
+                "Human",
+                "Old Blood Eye",
+                "cop",
+                (Instance) =>
+            {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    var skin = ModAPI.LoadTexture("sprites/MNW_skin_0.png");
+                    var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                    var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                    var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                    person.SetBodyTextures(skin, flesh, bone, 1);
+                    BloodEye_RandomTexturesEntity_BLOODEYE x = null;
+                    if (!Instance.TryGetComponent<BloodEye_RandomTexturesEntity_BLOODEYE>(out x))
+                    {
+                        x = Instance.GetOrAddComponent<BloodEye_RandomTexturesEntity_BLOODEYE>();
+                        x.sprite = BloodEye.GetRandomSkinSprite(true, ModAPI.LoadSprite("sprites/COP.png"));
+                    }
+                    BloodEye.SetHumanNewNeck(Instance);
+                }
+
+            });
+
+            ModAPIRegister(
+                 "Military",
+                 "Drawn by <color=red>PavkaLakar",
+                 "0_0human_2_solder",
+                 "Human",
+                 "Old Blood Eye",
+                 "debug",
+                 (Instance) =>
+             {
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     var skin = ModAPI.LoadTexture("sprites/MNW_skin_0.png");
+                     var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                     var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                     var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                     person.SetBodyTextures(skin, flesh, bone, 1);
+                     BloodEye_RandomTexturesEntity_BLOODEYE x = null;
+                     if (!Instance.TryGetComponent<BloodEye_RandomTexturesEntity_BLOODEYE>(out x))
+                     {
+                         x = Instance.GetOrAddComponent<BloodEye_RandomTexturesEntity_BLOODEYE>();
+                         x.sprite = BloodEye.GetRandomSkinSprite(true, ModAPI.LoadSprite("sprites/image.png"));
+                     }
+                     BloodEye.SetHumanNewNeck(Instance);
+                 }
+
+             });
+
+            ModAPIRegister(
+                 "Remington 870",
+                 "Drawn by <color=green>Woowz11",
+                 "1_shotgun_2",
+                 "Shotgun",
+                 "Old Blood Eye",
+                 "yey_shot_in_school",
+                 (Instance) =>
+             {
+                 if (Instance.GetComponent<BloodEye_Tag>() == null)
+                 {
+                     BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/shotgun_KOLYMBAYN.png"), ModAPI.LoadSprite("sprites/shotgun_kolumb_col.png", 10));
+                     Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                     Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                     FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                     fab.FireDelay = 0.2f;
+                     fab.InitialInaccuracy = 0.2f;
+                     fab.BulletsPerShot = 8;
+                     Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                     Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+                     fab.Automatic = true;
+                     fab.AutomaticFireInterval = 1;
+                     fab.barrelPosition = new Vector2(0.5f, 0.11f);
+
+                     Cartridge c = UnityEngine.Object.Instantiate(fab.Cartridge);
+                     c.Damage = 20;
+                     c.ImpactForce = 1;
+                     c.StartSpeed = 0.3f;
+                     fab.Cartridge = c;
+                 }
+             });
 
         }
 
-        public class BloodEye_CopyFix : MonoBehaviour { }
+        public class BloodEye_Tag : MonoBehaviour { }
 
-        #region LiquidSpreadAoEBehaviour
-        public class BloodEye_LiquidSpreadAoEBehaviour : MonoBehaviour
+        public class BloodEye_RandomTexturesEntity_BLOODEYE : MonoBehaviour
         {
-            private void Start()
+            public Sprite sprite = null;
+            public void Start()
             {
-                this.Spread();
+                this.gameObject.GetComponent<PersonBehaviour>().SetBodyTextures(sprite.texture, null, null, 1);
             }
-            public GameObject col;
+        }
 
-            void OnCollision(Collision collision)
+        #region PointLiquidTransferBehaviour
+        [RequireComponent(typeof(BloodContainer))]
+        public class BloodEye_PointLiquidTransferBehaviour : MonoBehaviour
+        {
+            private void Awake()
             {
-                col = collision.gameObject;
+                this.bloodContainer = base.GetComponent<BloodContainer>();
+                this.physicalBehaviour = base.GetComponent<PhysicalBehaviour>();
             }
 
-            public void Spread()
+            private void FixedUpdate()
             {
-                if (this.SpreadOnStart)
+                if (this.physicalBehaviour.IsBeingUsedContinuously())
                 {
-                    if (col != null)
-                    {
-                        Collider2D collider2D;
-                        if (col.TryGetComponent<Collider2D>(out collider2D))
-                        {
-                            float amount = this.LiquidContainer.TotalLiquidAmount * this.AmountMultiplier / 3;
+                    this.Transfer(Time.fixedDeltaTime);
+                }
+            }
 
-                            BloodContainer bloodContainer = null;
-                            LimbBehaviour limbBehaviour = null;
-                            if (collider2D.TryGetComponent<BloodContainer>(out bloodContainer) && (!this.LimbsOnly || collider2D.TryGetComponent<LimbBehaviour>(out limbBehaviour)))
-                            {
-                                Debug.Log(""+limbBehaviour.RoughClassification);
-                                if (!this.LimbsOnly || (limbBehaviour.RoughClassification == LimbBehaviour.BodyPart.Head))
-                                {
-                                    foreach (KeyValuePair<Liquid, BloodContainer.RefFloat> keyValuePair in this.LiquidContainer.LiquidDistribution)
-                                    {
-                                        bloodContainer.AddLiquid(keyValuePair.Key, amount);
-                                    }
-                                }
-                            }
+            private void Transfer(float dt)
+            {
+                float amount = this.UnitsPerSecond * dt;
+                Collider2D collider2D = Physics2D.OverlapPoint(this.GetPoint(), this.Layers);
+                BloodContainer bloodContainer;
+                if (collider2D && collider2D.transform != base.transform && collider2D.TryGetComponent<BloodContainer>(out bloodContainer) && (!bloodContainer.IsFull(0.999f) || bloodContainer.AllowsOverflow))
+                {
+                    LimbBehaviour limb = null;
+                    if (collider2D.TryGetComponent<LimbBehaviour>(out limb))
+                    {
+                        if (limb.RoughClassification == LimbBehaviour.BodyPart.Head)
+                        {
+                            this.bloodContainer.TransferTo(amount, bloodContainer, true);
                         }
+                    }
+                    else
+                    {
+                        this.bloodContainer.TransferTo(amount, bloodContainer, true);
                     }
                 }
             }
 
-            [SkipSerialisation]
-            public BloodContainer LiquidContainer;
+            public Vector2 GetPoint()
+            {
+                Space space = this.Space;
+                if (space != Space.World)
+                {
+                    if (space != Space.Self)
+                    {
+                    }
+                    return base.transform.TransformPoint(this.Point);
+                }
+                return this.Point;
+            }
 
             [SkipSerialisation]
-            public float AmountMultiplier = 1f;
+            public Vector2 Point;
 
             [SkipSerialisation]
-            public bool LimbsOnly;
+            public Space Space;
 
             [SkipSerialisation]
-            public bool SpreadOnStart;
+            public float UnitsPerSecond = 0.56f;
 
             [SkipSerialisation]
-            public float Range = 1f;
+            public LayerMask Layers;
 
             [SkipSerialisation]
-            public LayerMask Mask;
+            public bool OnlyWhileUse = true;
 
-            private static readonly Collider2D[] results = new Collider2D[64];
+            private BloodContainer bloodContainer;
+
+            private PhysicalBehaviour physicalBehaviour;
         }
         #endregion
 
@@ -1960,6 +2457,126 @@ namespace Bloodraw
              return result;
          }*/
 
+            public static Sprite AddOverlayTexture(Sprite Down, Sprite Up)
+            {
+                Sprite result = null;
+
+                Texture2D T2D = new Texture2D(Down.texture.width, Down.texture.height);
+
+                for (int y = 0; y < T2D.height; y++)
+                {
+                    for (int x = 0; x < T2D.width; x++)
+                    {
+                        Color DownColor = Down.texture.GetPixel(x, y);
+                        Color UpColor = Up.texture.GetPixel(x, y);
+
+                        int r, g, b;
+                        r = (int)Math.Round(Math.Round((float)(DownColor.r) * 255f) + (Math.Round((float)(UpColor.r) * 255f) - Math.Round((float)(DownColor.r) * 255f)) * (float)UpColor.a);
+                        g = (int)Math.Round(Math.Round((float)(DownColor.g) * 255f) + (Math.Round((float)(UpColor.g) * 255f) - Math.Round((float)(DownColor.g) * 255f)) * (float)UpColor.a);
+                        b = (int)Math.Round(Math.Round((float)(DownColor.b) * 255f) + (Math.Round((float)(UpColor.b) * 255f) - Math.Round((float)(DownColor.b) * 255f)) * (float)UpColor.a);
+
+                        Color NewColor = new Color32((byte)r, (byte)g, (byte)b, (byte)((int)Mathf.Clamp((int)Math.Round(DownColor.a * 255) + (int)Math.Round(UpColor.a * 255), 0, 255)));
+
+                        T2D.SetPixel(x, y, NewColor);
+                    }
+                }
+                T2D.Apply();
+                T2D.filterMode = FilterMode.Point;
+
+                result = Sprite.Create(T2D, new Rect(0, 0, T2D.width, T2D.height), new Vector2(0.5f, 0.5f), ModAPI.PixelSize);
+                result.name = Down.name;
+
+                return result;
+            }
+
+            public static Sprite GetRandomSkinSprite(bool HaveCloths, Sprite SpecialCloth = null)
+            {
+                Sprite result = null;
+
+                int Skins_ = 20;
+                int Eyes_ = 7;
+                int Hairs_ = 20;
+                int Trysi_ = 4;
+                int Extra_ = 12;
+                int Boots_ = 10;
+                int Pants_ = 10;
+                int Short_ = 20;
+
+
+                List<Sprite> Skins = new List<Sprite>();
+                for (int kolvo = 0; kolvo <= Skins_; kolvo++)
+                {
+                    Skins.Add(ModAPI.LoadSprite("sprites/MNW_skin_" + kolvo + ".png"));
+                }
+                List<Sprite> Eyes = new List<Sprite>();
+                for (int kolvo = 0; kolvo <= Eyes_; kolvo++)
+                {
+                    Eyes.Add(ModAPI.LoadSprite("sprites/MNW_eye_" + kolvo + ".png"));
+                }
+                List<Sprite> Hairs = new List<Sprite>();
+                for (int kolvo = 0; kolvo <= Hairs_; kolvo++)
+                {
+                    Hairs.Add(ModAPI.LoadSprite("sprites/MNW_hair_" + kolvo + ".png"));
+                }
+                List<Sprite> Trysi = new List<Sprite>();
+                for (int kolvo = 0; kolvo <= Trysi_; kolvo++)
+                {
+                    Trysi.Add(ModAPI.LoadSprite("sprites/MNW_trusi_" + kolvo + ".png"));
+                }
+                List<Sprite> Extra = new List<Sprite>();
+                for (int kolvo = 0; kolvo <= Extra_; kolvo++)
+                {
+                    Extra.Add(ModAPI.LoadSprite("sprites/MNW_extra_" + kolvo + ".png"));
+                }
+                List<Sprite> Boots = new List<Sprite>();
+                for (int kolvo = 0; kolvo <= Boots_; kolvo++)
+                {
+                    Boots.Add(ModAPI.LoadSprite("sprites/MNW_boots_" + kolvo + ".png"));
+                }
+                List<Sprite> Pants = new List<Sprite>();
+                for (int kolvo = 0; kolvo <= Pants_; kolvo++)
+                {
+                    Pants.Add(ModAPI.LoadSprite("sprites/MNW_pants_" + kolvo + ".png"));
+                }
+                List<Sprite> Short = new List<Sprite>();
+                for (int kolvo = 0; kolvo <= Short_; kolvo++)
+                {
+                    Short.Add(ModAPI.LoadSprite("sprites/MNW_top_" + kolvo + ".png"));
+                }
+                result = Skins[UnityEngine.Random.Range(0, Skins.Count)];
+                result = AddOverlayTexture(result, Eyes[UnityEngine.Random.Range(0, Eyes.Count)]);
+                if (UnityEngine.Random.Range(0, 100) > 8)
+                {
+                    result = AddOverlayTexture(result, Hairs[UnityEngine.Random.Range(0, Hairs.Count)]);
+                }
+                result = AddOverlayTexture(result, Trysi[UnityEngine.Random.Range(0, Trysi.Count)]);
+                if (UnityEngine.Random.Range(0, 100) > 65)
+                {
+                    result = AddOverlayTexture(result, Extra[UnityEngine.Random.Range(0, Extra.Count)]);
+                }
+                if (SpecialCloth == null)
+                {
+                    if (HaveCloths || UnityEngine.Random.Range(0, 100) > 80)
+                    {
+                        result = AddOverlayTexture(result, Boots[UnityEngine.Random.Range(0, Boots.Count)]);
+                    }
+                    if (HaveCloths)
+                    {
+                        result = AddOverlayTexture(result, Pants[UnityEngine.Random.Range(0, Pants.Count)]);
+                        if (UnityEngine.Random.Range(0, 100) > 8)
+                        {
+                            result = AddOverlayTexture(result, Short[UnityEngine.Random.Range(0, Short.Count)]);
+                        }
+                    }
+                }
+                else
+                {
+                    result = AddOverlayTexture(result, SpecialCloth);
+                }
+
+                return result;
+            }
+
             public static void SetHumanNewNeck(GameObject human)
             {
                 var joint = human.transform.Find("Head").gameObject.GetComponent<HingeJoint2D>();
@@ -1982,6 +2599,7 @@ namespace Bloodraw
             {
                 obj.GetComponent<SpriteRenderer>().sprite = sprite;
             }
+            #region BloodEyePeople_Test-OLD
             public static void Set_BloodEye_People_Sprites(GameObject Instance, string PeopleSprites)
             {
                 #region Limbs
@@ -2094,17 +2712,33 @@ namespace Bloodraw
                 GO.FixColliders();
                 GO.GetComponent<SpriteRenderer>().sprite = orig;
             }
-            public static void Replace_LiquidSpreadAoEBehaviour(LiquidSpreadAoEBehaviour LSB)
+            #endregion
+
+            public static void AddLiquidContainerLeakingBehaviour(GameObject Instance, LiquidContainerLeakingBehaviour LiquidContainerLeakingBehaviourSaved)
             {
-                GameObject Instance = LSB.gameObject;
-                BloodEye_LiquidSpreadAoEBehaviour B_LSB = Instance.GetOrAddComponent<BloodEye_LiquidSpreadAoEBehaviour>();
-                B_LSB.LiquidContainer = LSB.LiquidContainer;
-                B_LSB.AmountMultiplier = LSB.AmountMultiplier;
-                B_LSB.LimbsOnly = LSB.LimbsOnly;
-                B_LSB.SpreadOnStart = LSB.SpreadOnStart;
-                B_LSB.Range = LSB.Range;
-                B_LSB.Mask = LSB.Mask;
-                UnityEngine.Object.Destroy(LSB);
+                LiquidContainerLeakingBehaviour LCLB = Instance.GetOrAddComponent<LiquidContainerLeakingBehaviour>();
+                LCLB.DrainIntensityMultiplier = LiquidContainerLeakingBehaviourSaved.DrainIntensityMultiplier;
+                LCLB.VisualPressureMultiplier = LiquidContainerLeakingBehaviourSaved.VisualPressureMultiplier;
+                LCLB.HolePrefab = LiquidContainerLeakingBehaviourSaved.HolePrefab;
+                // if (Instance.GetComponent<FlaskBehaviour>() != null)
+                // {
+                LCLB.Source = Instance.GetComponent<FlaskBehaviour>();
+                // }
+                LCLB.SerialisableHoles = LiquidContainerLeakingBehaviourSaved.SerialisableHoles;
+                LCLB.HasHoles = LiquidContainerLeakingBehaviourSaved.HasHoles;
+            }
+
+            #region Replace_Game_Scripts
+            public static void Replace_PointLiquidTransferBehaviour(PointLiquidTransferBehaviour PLT)
+            {
+                GameObject Instance = PLT.gameObject;
+                BloodEye_PointLiquidTransferBehaviour B_PLT = Instance.GetOrAddComponent<BloodEye_PointLiquidTransferBehaviour>();
+                B_PLT.Point = PLT.Point;
+                B_PLT.Space = PLT.Space;
+                B_PLT.UnitsPerSecond = PLT.UnitsPerSecond;
+                B_PLT.Layers = PLT.Layers;
+                B_PLT.OnlyWhileUse = PLT.OnlyWhileUse;
+                UnityEngine.Object.Destroy(PLT);
             }
             public static void Replace_DamagableMachineryBehaviour(DamagableMachineryBehaviour DMB)
             {
@@ -2157,6 +2791,7 @@ namespace Bloodraw
                 B_PLB.ShouldPutProjectileInOtherLayer = PLB.ShouldPutProjectileInOtherLayer;
                 UnityEngine.Object.Destroy(PLB);
             }
+            #endregion
         }
 
         #region Potions
@@ -2200,11 +2835,11 @@ namespace Bloodraw
             public override string GetDisplayName() { return Name; }
         }
 
-        public class BloodEye_L_Zombie : Blood
+        public class BloodEye_METHCATHINONE : Blood
         {
-            public string ID = "BLRAW_ZOMBIE_LIQUID";
-            public string Name = "Zombie Liqud";
-            public Color color = new Color32(81, 52, 42, 255);
+            public string ID = "BLRAW_METHCATHINONE";
+            public string Name = "Methcathinone";
+            public Color color = new Color32(234, 234, 234, 240);
 
             public override void OnEnterContainer(BloodContainer container)
             {
@@ -2216,8 +2851,234 @@ namespace Bloodraw
 
             public override void OnEnterLimb(LimbBehaviour limb)
             {
+            }
+
+            public override void OnUpdate(BloodContainer container)
+            {
+                CirculationBehaviour circulationBehaviour = container as CirculationBehaviour;
+                if (circulationBehaviour != null && circulationBehaviour.Limb.SpeciesIdentity == "Human")
+                {
+                    circulationBehaviour.Limb.Person.AdrenalineLevel = 0f;
+                    circulationBehaviour.Limb.Person.PainLevel = 0f;
+                    circulationBehaviour.Limb.Person.ShockLevel = 0f;
+                    circulationBehaviour.Limb.Person.Consciousness = 1f;
+
+                }
+            }
+
+            public BloodEye_METHCATHINONE() { this.Color = color; }
+            public override string GetDisplayName() { return Name; }
+        }
+
+        public class BloodEye_Heroine : Blood
+        {
+            public string ID = "BLRAW_HEROIN";
+            public string Name = "Heroin";
+            public Color color = new Color32(195, 176, 161, 213);
+
+            public override void OnEnterContainer(BloodContainer container)
+            {
+            }
+
+            public override void OnExitContainer(BloodContainer container)
+            {
+            }
+
+            public override void OnEnterLimb(LimbBehaviour limb)
+            {
+            }
+
+            public override void OnUpdate(BloodContainer container)
+            {
+                CirculationBehaviour circulationBehaviour = container as CirculationBehaviour;
+                if (circulationBehaviour != null && circulationBehaviour.Limb.SpeciesIdentity == "Human")
+                {
+                    float amount = circulationBehaviour.GetAmount(Liquid.GetLiquid(ID));
+                    if (amount > 0)
+                    {
+                        circulationBehaviour.Limb.Person.AdrenalineLevel = 0f;
+                        if (amount > 0.5f)
+                        {
+                            if (circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress < 0.5f)
+                            {
+                                circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress += 0.1f;
+                            }
+                            if (amount > 0.55f)
+                            {
+                                if (UnityEngine.Random.Range(0, 100) > 85)
+                                {
+                                    circulationBehaviour.Limb.Person.BrainDamaged = true;
+                                }
+                                if (amount >= 0.65f)
+                                {
+                                    if (UnityEngine.Random.Range(0, 100) > 90)
+                                    {
+                                        circulationBehaviour.Limb.BreakBone();
+                                    }
+                                    circulationBehaviour.Limb.Damage(amount * 2);
+                                    if (amount >= 0.7f)
+                                    {
+                                        circulationBehaviour.Limb.Person.Heartbeat = 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            public BloodEye_Heroine() { this.Color = color; }
+            public override string GetDisplayName() { return Name; }
+        }
+
+        public class BloodEye_DESOMORPHINE : Blood
+        {
+            public string ID = "BLRAW_DESOMORPHINE";
+            public string Name = "Desomorphine";
+            public Color color = new Color32(229, 110, 13, 255);
+
+            public override void OnEnterContainer(BloodContainer container)
+            {
+            }
+
+            public override void OnExitContainer(BloodContainer container)
+            {
+            }
+
+            public override void OnEnterLimb(LimbBehaviour limb)
+            {
+            }
+
+            public override void OnUpdate(BloodContainer container)
+            {
+                CirculationBehaviour circulationBehaviour = container as CirculationBehaviour;
+                if (circulationBehaviour != null && circulationBehaviour.Limb.SpeciesIdentity == "Human")
+                {
+                    float amount = circulationBehaviour.GetAmount(Liquid.GetLiquid(ID));
+                    if (amount > 0)
+                    {
+                        if (circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress < 0.25f)
+                        {
+                            circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress += 0.1f;
+                        }
+                        circulationBehaviour.Limb.Person.AdrenalineLevel = 1f;
+                        if (amount > 0.3f)
+                        {
+                            if (UnityEngine.Random.Range(0, 100) > 95)
+                            {
+                                circulationBehaviour.Limb.Person.BrainDamaged = true;
+                            }
+                            if (circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress < 0.5f)
+                            {
+                                circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress += 0.2f;
+                            }
+                            circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().AcidProgress += 0.05f;
+                            if (amount > 0.5f)
+                            {
+                                circulationBehaviour.Limb.Person.OxygenLevel -= 0.2f;
+                                circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress += 0.1f;
+                                if (UnityEngine.Random.Range(0, 100) > 95)
+                                {
+                                    circulationBehaviour.Limb.BreakBone();
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
+
+            public BloodEye_DESOMORPHINE() { this.Color = color; }
+            public override string GetDisplayName() { return Name; }
+        }
+
+        public class BloodEye_METHAMPHETAMINE : Blood
+        {
+            public string ID = "BLRAW_METHAMPHETAMINE";
+            public string Name = "Methamphetamine";
+            public Color color = new Color32(48, 162, 204, 120);
+
+            public override void OnEnterContainer(BloodContainer container)
+            {
+            }
+
+            public override void OnExitContainer(BloodContainer container)
+            {
+            }
+
+            public override void OnEnterLimb(LimbBehaviour limb)
+            {
+            }
+
+            public override void OnUpdate(BloodContainer container)
+            {
+                CirculationBehaviour circulationBehaviour = container as CirculationBehaviour;
+                if (circulationBehaviour != null && circulationBehaviour.Limb.SpeciesIdentity == "Human")
+                {
+                    float amount = circulationBehaviour.GetAmount(Liquid.GetLiquid(ID));
+                    if (amount > 0)
+                    {
+                        circulationBehaviour.Limb.Person.AdrenalineLevel = 1f;
+                        circulationBehaviour.Limb.Person.Consciousness = 1f;
+                        if (amount > 0.6f)
+                        {
+                            circulationBehaviour.Limb.Person.ShockLevel += 0.05f;
+                            if (circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress < 0.5f)
+                            {
+                                circulationBehaviour.Limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress += 0.1f;
+                            }
+                            if (amount > 0.65f)
+                            {
+                                circulationBehaviour.Limb.Person.SetPose(circulationBehaviour.Limb.Person.LinkedPoses[PoseState.BrainDamage]);
+                                circulationBehaviour.Limb.Person.Heartbeat = 0;
+
+                            }
+                        }
+
+                    }
+                }
+            }
+
+            public BloodEye_METHAMPHETAMINE() { this.Color = color; }
+            public override string GetDisplayName() { return Name; }
+        }
+
+        public class BloodEye_L_Zombie : Blood
+        {
+            public string ID = "BLRAW_ZOMBIE_LIQUID";
+            public string Name = "Zombie Liqud";
+            public Color color = new Color32(81, 52, 42, 255);
+
+            public override void OnEnterContainer(BloodContainer container)
+            {
+
 
             }
+
+            public override void OnExitContainer(BloodContainer container)
+            {
+            }
+
+            public override void OnEnterLimb(LimbBehaviour limb)
+            {
+                limb.BloodLiquidType = ID;
+                if (limb.RoughClassification == LimbBehaviour.BodyPart.Head)
+                {
+                    limb.Person.Braindead = false;
+                }
+                limb.Person.Heartbeat = 150;
+                limb.HealBone();
+                limb.Health = limb.InitialHealth;
+                limb.Numbness = 0f;
+                CirculationBehaviour cb = limb.CirculationBehaviour;
+                cb.HealBleeding();
+                cb.IsPump = cb.WasInitiallyPumping;
+                cb.BloodFlow = 5f;
+                limb.Person.SetPose(limb.Person.LinkedPoses[PoseState.BrainDamage]);
+
+            }
+
+            public RagdollPose PS;
 
             public override void OnUpdate(BloodContainer container)
             {
@@ -2227,68 +3088,68 @@ namespace Bloodraw
                     var limb = circulationBehaviour.Limb;
                     if (limb.SpeciesIdentity == "Human")
                     {
-                        if (limb.Person.Braindead == false)
+                        if (!limb.Person.Braindead || limb.Person.Heartbeat != 0)
                         {
-                            limb.IsZombie = true;
-                            limb.Health = limb.InitialHealth;
-                            limb.Numbness = 0f;
-                            float amount = circulationBehaviour.GetAmount(Liquid.GetLiquid(ID));
-                            if (amount < 0.1f)
+                            limb.Person.BrainDamaged = false;
+                            circulationBehaviour.AddLiquid(Liquid.GetLiquid(ID), Mathf.Max(0f, 1f - circulationBehaviour.GetAmount(Liquid.GetLiquid(ID))));
+                            //circulationBehaviour.BloodFlow = 1f;
+                            //circulationBehaviour.BleedingRate = 0f;
+                            //circulationBehaviour.InternalBleedingIntensity *= 0.5f;
+                            //limb.Numbness = 0f;
+                            //circulationBehaviour.IsPump = circulationBehaviour.WasInitiallyPumping;
+
+
+                            if (limb.HasJoint && limb.Person.AdrenalineLevel < 0.85f)
                             {
-                                circulationBehaviour.AddLiquid(Liquid.GetLiquid(ID), 1f - amount);
-                            }
-                            circulationBehaviour.BloodFlow = 1f;
-                            circulationBehaviour.BleedingRate = 0f;
+                                limb.Health = limb.InitialHealth;
+                                //limb.Numbness = 0f;
 
-                            if (limb.RoughClassification == LimbBehaviour.BodyPart.Head)
-                            {
-
-
-                                if (UnityEngine.Random.Range(0, 100) < 90)
+                                if (limb.RoughClassification == LimbBehaviour.BodyPart.Head)
                                 {
+
                                     limb.Person.ShockLevel = 0f;
-                                }
-                                else
-                                {
-                                    limb.Person.ShockLevel = 0.25f;
-                                }
-                                if (UnityEngine.Random.Range(0, 100) < 90)
-                                {
-                                    limb.Person.Consciousness = 1f;
-                                }
-                                else
-                                {
-                                    limb.Person.Consciousness = 0.5f;
-                                }
-                                if (UnityEngine.Random.Range(0, 100) < 90)
-                                {
-                                    limb.Person.AdrenalineLevel = 1f;
-                                }
-                                else
-                                {
-                                    limb.Person.AdrenalineLevel = 0f;
-                                }
-                                if (UnityEngine.Random.Range(0, 100) < 90)
-                                {
-                                    limb.Person.PainLevel = 0f;
-                                }
-                                else
-                                {
-                                    limb.Person.PainLevel = 0.5f;
-                                }
+                                    if (UnityEngine.Random.Range(0, 100) < 90)
+                                    {
+                                        limb.Person.Consciousness = 1f;
+                                    }
+                                    else
+                                    {
+                                        limb.Person.Consciousness = 0.5f;
+                                    }
+                                    if (UnityEngine.Random.Range(0, 100) < 90)
+                                    {
+                                        limb.Person.AdrenalineLevel = 1f;
+                                    }
+                                    else
+                                    {
+                                        limb.Person.AdrenalineLevel = 0f;
+                                    }
+                                    if (UnityEngine.Random.Range(0, 100) < 90)
+                                    {
+                                        limb.Person.PainLevel = 0f;
+                                    }
+                                    else
+                                    {
+                                        limb.Person.PainLevel = 0.5f;
+                                    }
 
 
-                            }
-                            limb.RegenerationSpeed = 1f;
-                            circulationBehaviour.StabWoundCount = 0;
-                            if (limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress > 0.25f)
-                            {
-                                limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress -= 0.1f;
-                            }
-                            PhysicalBehaviour p = container.gameObject.GetComponent<PhysicalBehaviour>();
-                            if (p.Temperature < 42f)
-                            {
-                                p.Temperature = p.Temperature + 10f;
+                                }
+                                //limb.RegenerationSpeed = 1f;
+                                //circulationBehaviour.StabWoundCount = 0;
+                                if (limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress > 0.25f)
+                                {
+                                    limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress -= 0.025f;
+                                }
+                                else
+                                {
+                                    limb.gameObject.GetComponent<SkinMaterialHandler>().RottenProgress += 0.01f;
+                                }
+                                PhysicalBehaviour p = container.gameObject.GetComponent<PhysicalBehaviour>();
+                                if (p.Temperature < 42f)
+                                {
+                                    p.Temperature = p.Temperature + 10f;
+                                }
                             }
                         }
                     }
@@ -2415,6 +3276,8 @@ namespace Bloodraw
     public class MultipleSpriteHumanBehaviour : MonoBehaviour
     {
         public Texture2D[] Textures = new Texture2D[0];
+        public Texture2D[] Textures_m = new Texture2D[0];
+        public Texture2D[] Textures_s = new Texture2D[0];
         public int texture_count = 0;
         public PersonBehaviour person;
 
@@ -2454,7 +3317,7 @@ namespace Bloodraw
         {
             var person = this.gameObject.GetOrAddComponent<PersonBehaviour>();
 
-            person.SetBodyTextures(Textures[texture_count]);
+            person.SetBodyTextures(Textures[texture_count], Textures_m[texture_count], Textures_s[texture_count], 1);
         }
 
         public void SetTexture(GameObject limb)
@@ -2464,5 +3327,4 @@ namespace Bloodraw
             m.person = person;
         }
     }
-
 }
