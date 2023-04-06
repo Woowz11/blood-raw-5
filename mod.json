@@ -11,8 +11,7 @@
     "Realistic"
   ],
   "Scripts": [
-    "BestModEver.cs",
-    "Category Creator.cs"
+    "BestModEver.cs"
   ],
   "Active": true,
   "UGCIdentity": null,
