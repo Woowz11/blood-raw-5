@@ -3,10 +3,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-using System.Linq;
 #endregion
 
 namespace Bloodraw
@@ -17,7 +17,7 @@ namespace Bloodraw
 
         public static void ModAPIRegister(string Item_name = "New Mod Item", string Description = "", string ID = "", string OriginalItem = "Brick", string Category = "Old Blood Eye", string Item_icon = "error", Action<GameObject> AfterSpawn_ = null)
         {
-            Color LiquidColor = Color.white;
+            Color LiquidColor = Color.black;
             bool haveRandom = false;
             GameObject newGameObject = UnityEngine.Object.Instantiate(ModAPI.FindSpawnable(OriginalItem).Prefab);
             newGameObject.name = Item_name + "_ICON_CHECK";
@@ -30,6 +30,7 @@ namespace Bloodraw
             {
                 Debug.Log(newGameObject.name);
                 LiquidColor = newGameObject.GetComponent<BloodContainer>().GetComputedColor();
+                Debug.Log(LiquidColor.r + " " + LiquidColor.g + " " + LiquidColor.b);
 
             }
 
@@ -185,7 +186,7 @@ namespace Bloodraw
                   "8_" + ExtraID + LiquidID,
                   "Blood Flask",
                   "Old Blood Eye",
-                  "debug",
+                  "blood_packet",
                   (Instance) =>
             {
                 Register_Instance_Jar(Instance, LiquidID);
@@ -209,7 +210,7 @@ namespace Bloodraw
                 "8_" + ExtraID + LiquidID + "_b",
                 "Bottle",
                 "Old Blood Eye",
-                "debug",
+                "drink_beer",
                 (Instance) =>
             {
                 Register_Instance_Bottle(Instance, LiquidID);
@@ -278,7 +279,7 @@ namespace Bloodraw
                 "8_1AAA_Base_Empty",
                 "Flask",
                 "Old Blood Eye",
-                "debug",
+                "blood_packet",
                 (Instance) =>
             {
                 Register_Instance_Jar(Instance);
@@ -301,7 +302,7 @@ namespace Bloodraw
                 "8_1AAA_Base_Empty_b",
                 "Bottle",
                 "Old Blood Eye",
-                "debug",
+                "drink_beer",
                 (Instance) =>
             {
                 Register_Instance_Bottle(Instance);
@@ -400,8 +401,8 @@ namespace Bloodraw
                         ModAPI.LoadSprite("sprites/dragobrick.png"),
 
                    };
-                    FlaskBehaviour Container = Instance.AddComponent<FlaskBehaviour>();
-                    Container.Capacity = 45;
+                    FlaskBehaviour Container = Instance.GetOrAddComponent<FlaskBehaviour>();
+                    Container.Capacity = 100;
                     Instance.GetComponent<FlaskBehaviour>().StartLiquid.LiquidID = "TRITIUM";
                     Instance.GetComponent<FlaskBehaviour>().StartLiquid.Amount = 1f;
                     Instance.GetComponent<BloodContainer>().AddLiquid(Liquid.GetLiquid("TRITIUM"), 200);
@@ -531,13 +532,13 @@ namespace Bloodraw
                 if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
                     Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/fe_outline.png");
-                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                    /*Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
                      {
                         ModAPI.LoadSprite("sprites/Fire_extinguisher.png"),
                         ModAPI.LoadSprite("sprites/Fire_extinguisher1.png"),
                         ModAPI.LoadSprite("sprites/Fire_extinguisher2.png"),
 
-                     };
+                     };*/
                     Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
                     Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
                 }
@@ -784,7 +785,7 @@ namespace Bloodraw
 
             ModAPIRegister(
                  "Wooden Android",
-                 "From <color=yellow>[Old Blood Eye 4]",
+                 "From <color=yellow>[Blood Eye 4]",
                  "01_old_android_wod",
                  "Android",
                  "Old Blood Eye",
@@ -3180,7 +3181,7 @@ namespace Bloodraw
         public class BloodEye_L_Zombie : Blood
         {
             public string ID = "BLRAW_ZOMBIE_LIQUID";
-            public string Name = "Zombie Liqud";
+            public string Name = "Zombie Liquid";
             public Color color = new Color32(81, 52, 42, 255);
 
             public override void OnEnterContainer(BloodContainer container)
@@ -3200,15 +3201,15 @@ namespace Bloodraw
                 {
                     limb.Person.Braindead = false;
                 }
-                // limb.Person.Heartbeat = 150;
-                limb.HealBone();
+                limb.Person.Heartbeat = 150;
+                //limb.HealBone();
                 limb.Health = limb.InitialHealth;
                 limb.Numbness = 0f;
-                CirculationBehaviour cb = limb.CirculationBehaviour;
-                cb.HealBleeding();
-                cb.IsPump = cb.WasInitiallyPumping;
-                // cb.BloodFlow = 5f;
-                // limb.Person.SetPose(limb.Person.LinkedPoses[PoseState.BrainDamage]);
+                //CirculationBehaviour cb = limb.CirculationBehaviour;
+                //cb.HealBleeding();
+                //cb.IsPump = cb.WasInitiallyPumping;
+                cb.BloodFlow = 5f;
+                limb.Person.SetPose(limb.Person.LinkedPoses[PoseState.BrainDamage]);
 
             }
 
