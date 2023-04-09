@@ -32,6 +32,20 @@ namespace Bloodraw
                 LiquidColor = newGameObject.GetComponent<BloodContainer>().GetComputedColor();
                 Debug.Log(LiquidColor.r + " " + LiquidColor.g + " " + LiquidColor.b);
 
+                if (LiquidColor.r == 0 && LiquidColor.g == 0 && LiquidColor.b == 0)
+                {
+                    Liquid StartLiquid = Liquid.GetLiquid("BLOOD");
+                    if (newGameObject.GetComponent<FlaskBehaviour>() != null)
+                    {
+                        Liquid StartLiquid = Liquid.GetLiquid(newGameObject.GetComponent<FlaskBehaviour>().StartLiquid.LiquidID);
+                    }
+                    if (newGameObject.GetComponent<BloodEye_Syringe>() != null)
+                    {
+                        Liquid StartLiquid = newGameObject.GetComponent<BloodEye_Syringe>().spawnLiquid;
+                    }
+                    LiquidColor = Liquid StartLiquid.Color;
+                    Debug.Log(LiquidColor.r + " " + LiquidColor.g + " " + LiquidColor.b + " POPITKA 2");
+                }
             }
 
             List<GameObject> z = new List<GameObject>();
@@ -844,7 +858,7 @@ namespace Bloodraw
 
             ModAPIRegister(
                 "Gorse",
-                "<b>Skin</b> From <color=yellow>[Blood eye retexture || unrealized mod]</color>\n<b>Meat & Skeleton</b> Drawn by <color=green>Woowz11",
+                "<b>Skin</b> From <color=yellow>[<color=magenta>Unfinished</color> Blood eye retexture]</color>\n<b>Meat & Skeleton</b> Drawn by <color=green>Woowz11",
                 "02_gorse",
                 "Gorse",
                 "Old Blood Eye",
@@ -1027,7 +1041,7 @@ namespace Bloodraw
             ModAPIRegister(
                "Crystal",
                "From <color=yellow>[Old Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 1]\n</color>And from <color=yellow>[Blood Eye 2]\n</color>And from <color=yellow>[Alpha Blood Eye 1]",
-               "2_zzz_crystal",
+               "1_zzz_scherbenwerfer_crystal",
                "Crystal",
                "Old Blood Eye",
                "crystal",
@@ -1334,7 +1348,7 @@ namespace Bloodraw
 
             ModAPIRegister(
                 "Revolver",
-                "From <color=yellow>[Old Blood Eye 1]",
+                "From <color=yellow>[Old Blood Eye 1]\n</color>And Drawn by <color=green>Woowz11",
                 "1_pistols_revolver",
                 "Revolver",
                 "Old Blood Eye",
@@ -1344,6 +1358,12 @@ namespace Bloodraw
                 if (Instance.GetComponent<BloodEye_Tag>() == null)
                 {
                     Instance.GetOrAddComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/Revolver.png");
+                    Instance.GetOrAddComponent<RandomSpriteBehaviour>().sprites = new Sprite[]
+                    {
+                        ModAPI.LoadSprite("sprites/Revolver.png"),
+                        ModAPI.LoadSprite("sprites/Revolver_gold.png"),
+
+                    };
                     Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
                     Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
                     FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
@@ -1373,7 +1393,7 @@ namespace Bloodraw
             ModAPIRegister(
                  "Hunting Knife",
                  "From <color=yellow>[Half-Life Texture Pack]",
-                 "2_1knife_hunter",
+                 "2_knife1_hunter",
                  "Knife",
                  "Old Blood Eye",
                  "erherhsrknyerljgvsleiiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbsernserseh",
@@ -1939,6 +1959,36 @@ namespace Bloodraw
                      fab.Cartridge = c;
                  }
              });
+
+            ModAPIRegister(
+                "MP-40",
+                "Drawn by <color=green>Woowz11 <color=yellow>[<color=magenta>Unfinished</color> PSK Redux]",
+                "1_sub_gun_2",
+                "Submachine Gun",
+                "Old Blood Eye",
+                "0",
+                (Instance) =>
+            {
+                if (Instance.GetComponent<BloodEye_Tag>() == null)
+                {
+                    BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/mp.png"), ModAPI.LoadSprite("sprites/mp_col.png", 10));
+                    Instance.GetOrAddComponent<GlowingHotMetalBehaviour>();
+                    Instance.GetOrAddComponent<SpriteRenderer>().sharedMaterial = GlowingMetal;
+                    FirearmBehaviour fab = Instance.GetOrAddComponent<FirearmBehaviour>();
+                    fab.FireDelay = 0.05f;
+                    fab.AutomaticFireInterval = 0.085f;
+                    fab.barrelPosition = new Vector2(0.38f, 0.11f);
+                    Instance.transform.Find("ScopeAttachment").gameObject.SetActive(false);
+                    Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
+
+                    Cartridge c = UnityEngine.Object.Instantiate(ModAPI.FindCartridge("9mm"));
+                    c.Damage = 0.88f;
+                    c.ImpactForce = 1f;
+                    c.Recoil = 0.8f;
+                    c.PenetrationRandomAngleMultiplier = 1f;
+                    fab.Cartridge = c;
+                }
+            });
 
         }
 
@@ -2623,7 +2673,7 @@ namespace Bloodraw
             {
                 Sprite result = null;
 
-                int Skins_ = 20;
+                int Skins_ = 24;
                 int Eyes_ = 7;
                 int Hairs_ = 20;
                 int Trysi_ = 4;
@@ -2954,6 +3004,9 @@ namespace Bloodraw
 
             public override void OnUpdate(BloodContainer container)
             {
+                container.gameObject.GetComponent<PhysicalBehaviour>().Extinguish();
+                container.gameObject.GetComponent<PhysicalBehaviour>().burnIntensity = 0f;
+
                 CirculationBehaviour circulationBehaviour = container as CirculationBehaviour;
                 if (circulationBehaviour != null && circulationBehaviour.Limb.SpeciesIdentity == "Android" && UnityEngine.Random.value > 0.97f)
                 {
@@ -2978,6 +3031,7 @@ namespace Bloodraw
 
             public override void OnEnterContainer(BloodContainer container)
             {
+
             }
 
             public override void OnExitContainer(BloodContainer container)
@@ -3205,7 +3259,7 @@ namespace Bloodraw
                 //limb.HealBone();
                 limb.Health = limb.InitialHealth;
                 limb.Numbness = 0f;
-                //CirculationBehaviour cb = limb.CirculationBehaviour;
+                CirculationBehaviour cb = limb.CirculationBehaviour;
                 //cb.HealBleeding();
                 //cb.IsPump = cb.WasInitiallyPumping;
                 cb.BloodFlow = 5f;
