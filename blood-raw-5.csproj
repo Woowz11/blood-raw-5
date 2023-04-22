@@ -1,0 +1,1674 @@
+﻿<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{56CF3A89-425E-4F16-98AA-25A336355B84}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <NoStandardLibraries>false</NoStandardLibraries>
+    <AssemblyName>ClassLibrary</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace>blood_raw_5</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\People Playground_Data\Managed\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="Accessibility" />
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\..\People Playground_Data\Managed\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Ceras">
+      <HintPath>..\..\People Playground_Data\Managed\Ceras.dll</HintPath>
+    </Reference>
+    <Reference Include="endel.nativewebsocket">
+      <HintPath>..\..\People Playground_Data\Managed\endel.nativewebsocket.dll</HintPath>
+    </Reference>
+    <Reference Include="Facepunch.Steamworks.Win64">
+      <HintPath>..\..\People Playground_Data\Managed\Facepunch.Steamworks.Win64.dll</HintPath>
+    </Reference>
+    <Reference Include="ImmersiveVRTools.Common.Runtime">
+      <HintPath>..\..\People Playground_Data\Managed\ImmersiveVRTools.Common.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="LeTai.TranslucentImage">
+      <HintPath>..\..\People Playground_Data\Managed\LeTai.TranslucentImage.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="ModModels">
+      <HintPath>..\..\People Playground_Data\Managed\ModModels.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Data.Sqlite">
+      <HintPath>..\..\People Playground_Data\Managed\Mono.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Posix, Version=2.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\People Playground_Data\Managed\Mono.Posix.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Security">
+      <HintPath>..\..\People Playground_Data\Managed\Mono.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.WebBrowser">
+      <HintPath>..\..\People Playground_Data\Managed\Mono.WebBrowser.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\People Playground_Data\Managed\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.UnityConverters">
+      <HintPath>..\..\People Playground_Data\Managed\Newtonsoft.Json.UnityConverters.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.UnityConverters.Addressables">
+      <HintPath>..\..\People Playground_Data\Managed\Newtonsoft.Json.UnityConverters.Addressables.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers">
+      <HintPath>..\..\People Playground_Data\Managed\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Unity.Addressables">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.Addressables.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Mathematics">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.Mathematics.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Postprocessing.Runtime">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.Postprocessing.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.RenderPipeline.Universal.ShaderLibrary">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.RenderPipeline.Universal.ShaderLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.Core.ShaderLibrary">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.RenderPipelines.Core.ShaderLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Shaders">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.RenderPipelines.Universal.Shaders.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.ResourceManager">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.ResourceManager.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.ScriptableBuildPipeline">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.ScriptableBuildPipeline.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.VisualEffectGraph.Runtime">
+      <HintPath>..\..\People Playground_Data\Managed\Unity.VisualEffectGraph.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AccessibilityModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.AccessibilityModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AIModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.AIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AndroidJNIModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.AndroidJNIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.AnimationModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ARModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.ARModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ClothModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.ClothModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ClusterInputModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.ClusterInputModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ClusterRendererModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.ClusterRendererModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CrashReportingModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.CrashReportingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.DirectorModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.DirectorModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.DSPGraphModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.DSPGraphModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.GameCenterModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.GameCenterModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.GIModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.GIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.GridModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.GridModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.HotReloadModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.HotReloadModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.InputModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.JSONSerializeModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.LocalizationModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.LocalizationModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.ParticleSystemModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PerformanceReportingModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.PerformanceReportingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.Physics2DModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ProfilerModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.ProfilerModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.ScreenCaptureModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SharedInternalsModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.SharedInternalsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SpriteMaskModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.SpriteMaskModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SpriteShapeModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.SpriteShapeModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.StreamingModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.StreamingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SubstanceModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.SubstanceModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SubsystemsModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.SubsystemsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TerrainModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.TerrainModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TerrainPhysicsModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.TerrainPhysicsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.TextCoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TilemapModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.TilemapModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TLSModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.TLSModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UIElementsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsNativeModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UIElementsNativeModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UmbraModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UmbraModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UNETModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UNETModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityAnalyticsModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityAnalyticsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityConnectModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityConnectModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityCurlModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityCurlModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityTestProtocolModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityTestProtocolModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAssetBundleModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityWebRequestModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestTextureModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityWebRequestTextureModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestWWWModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.UnityWebRequestWWWModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VehiclesModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.VehiclesModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VFXModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.VFXModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VideoModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.VideoModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VirtualTexturingModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.VirtualTexturingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VRModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.VRModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.WindModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.WindModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.XRModule">
+      <HintPath>..\..\People Playground_Data\Managed\UnityEngine.XRModule.dll</HintPath>
+    </Reference>
+    <Reference Include="WatsonTcp">
+      <HintPath>..\..\People Playground_Data\Managed\WatsonTcp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".git\COMMIT_EDITMSG" />
+    <None Include=".git\config" />
+    <None Include=".git\description" />
+    <None Include=".git\FETCH_HEAD" />
+    <None Include=".git\HEAD" />
+    <None Include=".git\hooks\applypatch-msg.sample" />
+    <None Include=".git\hooks\commit-msg.sample" />
+    <None Include=".git\hooks\fsmonitor-watchman.sample" />
+    <None Include=".git\hooks\post-update.sample" />
+    <None Include=".git\hooks\pre-applypatch.sample" />
+    <None Include=".git\hooks\pre-commit.sample" />
+    <None Include=".git\hooks\pre-merge-commit.sample" />
+    <None Include=".git\hooks\pre-push.sample" />
+    <None Include=".git\hooks\pre-rebase.sample" />
+    <None Include=".git\hooks\pre-receive.sample" />
+    <None Include=".git\hooks\prepare-commit-msg.sample" />
+    <None Include=".git\hooks\push-to-checkout.sample" />
+    <None Include=".git\hooks\update.sample" />
+    <None Include=".git\index" />
+    <None Include=".git\info\exclude" />
+    <None Include=".git\logs\HEAD" />
+    <None Include=".git\logs\refs\heads\main" />
+    <None Include=".git\logs\refs\remotes\origin\HEAD" />
+    <None Include=".git\logs\refs\remotes\origin\main" />
+    <None Include=".git\objects\00\3eec4e18384e41a38774e69280b82a570a4f4d" />
+    <None Include=".git\objects\00\7ac035cb832c4e74a1430a6612ad931289ea7d" />
+    <None Include=".git\objects\00\83a2bcdbcc84c69e98f19a950ce19c77d78ad8" />
+    <None Include=".git\objects\01\1a03be6921e665f22003984ccb7397a526698c" />
+    <None Include=".git\objects\01\6fabde4442e9055548ada3c2d418fd4cd80eda" />
+    <None Include=".git\objects\02\42bc1278eb421ff8521334c09061b7f4f382d8" />
+    <None Include=".git\objects\02\726d9a615336f5316f1aa267f926af33a72c58" />
+    <None Include=".git\objects\03\d0725aba5940a09c758c8a8d3e304880eacb6a" />
+    <None Include=".git\objects\04\73e08aedbbfbba2348bc91e7b3a62007265b04" />
+    <None Include=".git\objects\04\c58b2dea4d28939df40d12050b8cbfb9c6ebba" />
+    <None Include=".git\objects\04\ec6199b7d9517e63920a17979693fde2a1ae9d" />
+    <None Include=".git\objects\06\64a0ef4c74d4aaf27eef96b18dce104a5c6d69" />
+    <None Include=".git\objects\07\211fb52e84f779839f44ca51b61af7b3c0442f" />
+    <None Include=".git\objects\07\b7a0de58478c6f1044a693ec13be0ce07f027f" />
+    <None Include=".git\objects\07\c2e8520a7cf16a3d3916a573458c52a7a28c4f" />
+    <None Include=".git\objects\07\fefb6f27b79bc4b84daf836dc3967d7135dc59" />
+    <None Include=".git\objects\08\306be2f419407599d294626929048dea123f4d" />
+    <None Include=".git\objects\09\153237dc73a9d89ffac1c86abb79230c98a624" />
+    <None Include=".git\objects\09\b06fa9261d28e807ecde5b70566fa7e03b5e10" />
+    <None Include=".git\objects\09\e79208b74e248261f0b9678af0ebdd42aacfe1" />
+    <None Include=".git\objects\0a\3b2a619fbc584aec4ca4467813c86b9deba402" />
+    <None Include=".git\objects\0a\5a9a7aedfba75218e92a98095470e4b2ecc253" />
+    <None Include=".git\objects\0a\672f0f2eac53016c3a9c67d9a7951af5ad56bf" />
+    <None Include=".git\objects\0a\abd9a62a7b4efdd5007e4514a5a05e2b6c0fbf" />
+    <None Include=".git\objects\0a\aebc56f6e7a279b339c0bd12497a7e871bcda4" />
+    <None Include=".git\objects\0a\ec0250df1d8715680614f9f3bcff73dce5dd2c" />
+    <None Include=".git\objects\0b\2e47480548a96682d34203808f76d03d49145a" />
+    <None Include=".git\objects\0b\5234aa07e1e2e68ee3303af6d787a3ced87536" />
+    <None Include=".git\objects\0c\83c8434b70b6f09cefcc558a96b1af80756458" />
+    <None Include=".git\objects\0c\be3067427b66256664d4d70fa4e4cef2c954ba" />
+    <None Include=".git\objects\0c\dafd890e2e53cb415c55b71ec7d9cc125e97da" />
+    <None Include=".git\objects\0e\3ac838d2896b5cf8ff7af3c81d91a75b21dbb0" />
+    <None Include=".git\objects\0e\8395ef4571c59f57ad2f092dc3870da3c50756" />
+    <None Include=".git\objects\0e\d71b2c46e09db270020f9632f94b98d91702f1" />
+    <None Include=".git\objects\0e\e30898d9634c3207bf69128d793981a64cd954" />
+    <None Include=".git\objects\0f\3da35e47fe99c1b23d18fd5ee2adb38925da1d" />
+    <None Include=".git\objects\0f\83abe8f78e6893c032b206f85222c974250b4e" />
+    <None Include=".git\objects\0f\a1d8a5647e7c29c4f131db62b076b57c39f8bf" />
+    <None Include=".git\objects\0f\f460f5e588f05bfd9c046234125bc80c1927f6" />
+    <None Include=".git\objects\0f\f870a9bf7b8ba6d03c3700d167ac4b85b374b5" />
+    <None Include=".git\objects\11\122ce10c14120a9b797d8946055084a641ff07" />
+    <None Include=".git\objects\11\390f0ed51bd6ce865f026134f0a33ad3e95e56" />
+    <None Include=".git\objects\11\46f408d5d0ae2cb89eb369db9b4563619aae30" />
+    <None Include=".git\objects\11\eea0e2c4b679a0897cee168fe8da47fef4a646" />
+    <None Include=".git\objects\12\116732b640ebb229d04e74906fda8c548349d9" />
+    <None Include=".git\objects\12\14de88b2617b4fe6cd8e88a4d170bb885af0f1" />
+    <None Include=".git\objects\12\2d5250fca0a754df723fe4b8d866ad028146fd" />
+    <None Include=".git\objects\12\83f18af38784edef148d7ba725b4065670ce5a" />
+    <None Include=".git\objects\12\de9f27c56fa23a014be38d6af28594fabcad80" />
+    <None Include=".git\objects\13\18e7c2eff4730e3959052c6f1eb4a1bd43f7c5" />
+    <None Include=".git\objects\13\4ed2e36ef0a69d912836a77b9603f5252a8a31" />
+    <None Include=".git\objects\14\767d696daf3e4a12bcea83e384979fa77e82e5" />
+    <None Include=".git\objects\14\ffacc7752d522af34d62885b36c158aa0beeaa" />
+    <None Include=".git\objects\15\5af337fda69cc09671554996b8af6482b4b1d0" />
+    <None Include=".git\objects\15\7ca42ddc23b6f6350978fbd0302df577b8c1ef" />
+    <None Include=".git\objects\15\c4f56539a6a39c5375329d2490b49f4d8f1110" />
+    <None Include=".git\objects\16\2593d489667283e51087ef0730f562e64943f1" />
+    <None Include=".git\objects\16\7786432a37b3618d90d2ff1fabe919d477ee83" />
+    <None Include=".git\objects\17\a6edcd6a28b15a2b00afdebd9a3fa52615b9df" />
+    <None Include=".git\objects\17\ce3cd8939319d74afc35fae11042eabc958863" />
+    <None Include=".git\objects\18\521b151ef7e5a5c8bf301cb6627480448bd8cd" />
+    <None Include=".git\objects\18\88c411ff80f597becc2202f882d59a68c59076" />
+    <None Include=".git\objects\19\01be4bf4561a6af424b0b6048b4907d17675fb" />
+    <None Include=".git\objects\19\5c1e7410a64bbeb7b33321699bb6925e7aa7e7" />
+    <None Include=".git\objects\1a\9f1393d304a34d370325e8e8380477e79739d1" />
+    <None Include=".git\objects\1a\af3426169eb8359db3eac34116cd1f942e6e8a" />
+    <None Include=".git\objects\1a\dfd05a520254652c0582f0a021d4014c8714c5" />
+    <None Include=".git\objects\1b\706d50b5de47e32bdf7769d81d5785c4810035" />
+    <None Include=".git\objects\1b\cd9fbcf683a21f8a35e93b1bf29cd26d49d533" />
+    <None Include=".git\objects\1c\c42a6398140dd925e1ae71242a496faf9812ca" />
+    <None Include=".git\objects\1c\c74a6c46d64f5393d426e3d41b7089506bca22" />
+    <None Include=".git\objects\1d\da0c476a9468e33393da6627f8354ebe76c352" />
+    <None Include=".git\objects\1e\4c44e4a3add816e0606f6bcf2a9fcc201f32e3" />
+    <None Include=".git\objects\1e\a960072a700d673bb83037c25f09952356e539" />
+    <None Include=".git\objects\1f\031f36f824096be6cc47540f222c2ec29c3a8b" />
+    <None Include=".git\objects\1f\5fb5f15ad04a37f846435d84b7e6822610fda9" />
+    <None Include=".git\objects\1f\86ec430762dc9204d43bb889c9053bde4d6914" />
+    <None Include=".git\objects\21\67392adec16c65c6d28ecd12e9fc1a42d09d58" />
+    <None Include=".git\objects\22\0fa7e27710ca8bf38e12a619c1130787951b59" />
+    <None Include=".git\objects\23\0f31d997cfb85f647c34613441ceb6e816b9bf" />
+    <None Include=".git\objects\23\26361dd6554191b418066b616956f5e3f86234" />
+    <None Include=".git\objects\23\5d097368aa46f188a6a92e9b54562efe9f84b5" />
+    <None Include=".git\objects\23\95b44e4a736436b602b4d3698ccd6be6e6f5fa" />
+    <None Include=".git\objects\23\f0ba27992d24113e8609243db676c49b32b02c" />
+    <None Include=".git\objects\24\f3e5813641939fb2152905c9124c0d5d7b2ab0" />
+    <None Include=".git\objects\25\490e34f574a5fe6f47a5b362bd434a8b2d777e" />
+    <None Include=".git\objects\25\f86f13a0d07605e03a83b48fb6d56eede6e1b2" />
+    <None Include=".git\objects\26\0488684793f4341d73df3663a7523bec98b1a7" />
+    <None Include=".git\objects\26\22736c94c6852a004a1d3c7c8bf2677073509b" />
+    <None Include=".git\objects\26\b2428b8f8ac9e592166b113060b0549cdc1f7b" />
+    <None Include=".git\objects\26\b53bc9061c81dcd81e0e6417cb5acb106f2a2c" />
+    <None Include=".git\objects\26\d5d828eae0b404e2dadf7e6f5a20ea88aa1f53" />
+    <None Include=".git\objects\26\ec629a0100eee99fde4f83bbf9935f33252a22" />
+    <None Include=".git\objects\27\211c6e581d202b765169c3d031155cbd3beb67" />
+    <None Include=".git\objects\27\5d7caff963256892b32cdbcea1088e6f251058" />
+    <None Include=".git\objects\27\5dadc51fc98ae7d12164747e0004a573f49461" />
+    <None Include=".git\objects\27\a4992c4241c6d075232c8ebea10cc46aa1e525" />
+    <None Include=".git\objects\28\4d3756b803a212aa2c241f65fc32ff5f556b92" />
+    <None Include=".git\objects\28\6acbcbecf69e282524a7dfae376ab971c4c380" />
+    <None Include=".git\objects\28\9205b6427aac6bd6e2cebc21cf6030932a80b8" />
+    <None Include=".git\objects\29\5dd8faec91c153f35eac5dec5dea8be0c278ae" />
+    <None Include=".git\objects\29\7b3d7c5e00efce00181cfa156ad6821a00671b" />
+    <None Include=".git\objects\29\84b66693d8ea3a05eca00f246a93b6a2c93045" />
+    <None Include=".git\objects\29\906c888b24ee9cbbdbbbeb077ea48136b2cd41" />
+    <None Include=".git\objects\29\a7298178ed0a6c685872dca44fb080e7d13aa1" />
+    <None Include=".git\objects\2b\0367eb034a619bb512a7ce24a8985338b49887" />
+    <None Include=".git\objects\2b\637902b1960a0b4a5e63089de9f6e3a6ee1410" />
+    <None Include=".git\objects\2c\15fd0d037c4c9ec491fec48201f970457a5589" />
+    <None Include=".git\objects\2c\4b41da5264300a7ca50c6edb316fc9ec53d9bc" />
+    <None Include=".git\objects\2c\8d03609b6cb7cdb11a4389b68e91c4eaaab8dd" />
+    <None Include=".git\objects\2d\987b98a6aec3ddac1d9671abd45f2754a75152" />
+    <None Include=".git\objects\2e\07a04a01987e59d8fa16c7747dfece24299ddb" />
+    <None Include=".git\objects\2e\39856cbb1d677d3df49d424b48f8ea70ce9f12" />
+    <None Include=".git\objects\2e\67c7505c26930f14a9f9a13761dcfda7fce900" />
+    <None Include=".git\objects\2f\4f46fa922b826ed3f981c4db3b789287b9ed51" />
+    <None Include=".git\objects\2f\6a8ec7d6c126b1bff9d4bb6c4a34daf4af3e12" />
+    <None Include=".git\objects\2f\7b46dce7a79b9cf33d95bb1b6d9d7ae9c13240" />
+    <None Include=".git\objects\30\3a99abf7d5abd9edf2cf61ba8a80c9e0c75454" />
+    <None Include=".git\objects\30\a5ca9459c1280f6e16b2b544de481dab2f2ca6" />
+    <None Include=".git\objects\31\54b5cf97cd80257aef62c70d94e24f0bea21b7" />
+    <None Include=".git\objects\31\65f9c10af0d2cbd62bf139c339b98057311410" />
+    <None Include=".git\objects\31\947e07ef95e84a2d14fb4bfe3aad9c518003f1" />
+    <None Include=".git\objects\32\51d254091c000f9d4120512c0a1c1c96c761b4" />
+    <None Include=".git\objects\32\a6a86b153a5aeb6dfa52bee293e1dcdb4d6e5e" />
+    <None Include=".git\objects\32\b349ab163acbf2fb810b8cffe2b7ff0686ce95" />
+    <None Include=".git\objects\32\e291bddcacf815048ca68f273bbfbe82b88f3b" />
+    <None Include=".git\objects\32\e9dfe36d2a7e8d47ee06db383414a5dc307985" />
+    <None Include=".git\objects\33\3b6cd17b6c95dd02795e9204d836b9985dd454" />
+    <None Include=".git\objects\33\693c0b23e3aa8bb1138af19252a7a9e9b8a668" />
+    <None Include=".git\objects\33\aebfcf28605ea61cce8d3e0cd8e3f98462e02e" />
+    <None Include=".git\objects\33\b7e3b938c393a5264f26d48ec28097f6cdefb9" />
+    <None Include=".git\objects\34\499d56914c1c8a0fe374deba25a8cfd42567cc" />
+    <None Include=".git\objects\34\910a95b3eb5b179fdfbbef2c944dde2d5ba5a2" />
+    <None Include=".git\objects\35\2e246716880c4975ead45e5187fbfc314a09bb" />
+    <None Include=".git\objects\35\51d181618394c1f41d7a8af0249b5a68af6217" />
+    <None Include=".git\objects\35\df5971e389b94281414b614faacdb6e852e522" />
+    <None Include=".git\objects\35\e1a597efc2080d1fd612b45800de407dd70514" />
+    <None Include=".git\objects\36\1475c9733ab692c9e050e4563b8d506e523699" />
+    <None Include=".git\objects\36\152254106d39d5bd36c58d3d6f6050e8ba912d" />
+    <None Include=".git\objects\36\1ab29d17eeb08b2044332b1a6979cecd9a3850" />
+    <None Include=".git\objects\37\3a5a8dcda91cf815844ed7dc63309a898eec88" />
+    <None Include=".git\objects\38\a1a83ba7aebb68ab00636e81e739bc90e19a9e" />
+    <None Include=".git\objects\38\f0648f414f630e26eec5a84bb7c1e0301a1f09" />
+    <None Include=".git\objects\39\02abbce837457d6418448b54e20a5246e0c0b6" />
+    <None Include=".git\objects\39\0f47a4dd2f5938e07471f198ed7b6b3d0556e1" />
+    <None Include=".git\objects\39\33e23aa2359b29da7535b8fa162d31e8de49f7" />
+    <None Include=".git\objects\39\b6a8ece63a065b8833b95a972e40ef76c49ca6" />
+    <None Include=".git\objects\39\ce30ad9c96095abf79bf5de84deb805c354df2" />
+    <None Include=".git\objects\3a\40169607b61cc1713e83e2fdb8a4a10d0c8cc1" />
+    <None Include=".git\objects\3a\66b751310a4f36476f8d81a20a682b138a20ef" />
+    <None Include=".git\objects\3a\90c38fc4c6c3c8cccc199cc27b20a5764a3f85" />
+    <None Include=".git\objects\3a\96c3f2adbd5296a5d848c1c5ad6c675b0faa4a" />
+    <None Include=".git\objects\3a\af5dc0259cd0f4e9a7fb02f3d7b060dba83024" />
+    <None Include=".git\objects\3b\7da72dee9bd6dbd1d47204d571098b2136bdfc" />
+    <None Include=".git\objects\3b\ada1b03d887888ab260e88c4454ffde0933dcd" />
+    <None Include=".git\objects\3c\e7e065a9c1b4692a2c0c59dadf4451276ebb17" />
+    <None Include=".git\objects\3d\12eda5a42aee407080b0e5511db7269dcabbda" />
+    <None Include=".git\objects\3d\27b869e8cb2b0ba2de210a2e11a7049498d8ac" />
+    <None Include=".git\objects\3d\68dbce148eade0627b8213481879f96dba7964" />
+    <None Include=".git\objects\3d\76b61705163b03c76e3db4550b19aa7138a5a5" />
+    <None Include=".git\objects\3e\0720fba723080eb4c86f07255fe497bf1ce39e" />
+    <None Include=".git\objects\3e\1ce91c862bb786dc993aa1dab7592b1ff981ee" />
+    <None Include=".git\objects\3e\c342332cc2cd46c7e3d7f87a718a77ff79d05c" />
+    <None Include=".git\objects\3e\f86e65c9b0abdd8a191e5b9f74d99aed4a2e67" />
+    <None Include=".git\objects\40\56b795a47a587c6aab03170730347a01326b75" />
+    <None Include=".git\objects\40\bc7c65cfaa2f7789e321e2e1f54831d0f256ea" />
+    <None Include=".git\objects\40\ef52df91909ccda7ed0472d08af981e87b16e4" />
+    <None Include=".git\objects\40\feca278b3df4cebfced85b117079898929afeb" />
+    <None Include=".git\objects\41\0346175d6d8ed564925a75dfdb8fdf0563f2b9" />
+    <None Include=".git\objects\41\a68df334676df8969da6e634ab2c7666370915" />
+    <None Include=".git\objects\41\f00eee9e718881fbfb679c0e9b8780adba1951" />
+    <None Include=".git\objects\42\750b8697abc9f9e8cbd6bfe674ad0504182333" />
+    <None Include=".git\objects\42\c104654f0674de6617848f71f19f59147ec6c2" />
+    <None Include=".git\objects\43\3b13e2b4ee190f49a7bf0e062673dbcfcfee7f" />
+    <None Include=".git\objects\43\4f9761cb792c574718ff3d89950eb257027c08" />
+    <None Include=".git\objects\43\73b59d2f72927cdc0133f52bb639b17b37718e" />
+    <None Include=".git\objects\43\a932297ccdb4443fcc0312898ed540685213a0" />
+    <None Include=".git\objects\43\d750cd72c901f08120554a69cb5f2b3d82e8f7" />
+    <None Include=".git\objects\43\d803ca9dca1f4d2ed30fcdfb308c872c6bd2e8" />
+    <None Include=".git\objects\44\484e294a5c978505d30f2a8ab0586f65e6bacb" />
+    <None Include=".git\objects\44\501e582752a5d5cc07b6e5e9416cedf456f4a7" />
+    <None Include=".git\objects\44\c72950534137e95cc65d88e6233c0a287a9ce4" />
+    <None Include=".git\objects\45\3b5b72d19ca90580ba1d6465f350b7e9291761" />
+    <None Include=".git\objects\45\d57987812136a1d22f93612b013e1c59658e1a" />
+    <None Include=".git\objects\47\133b6c198aa6327cf8b0a4b11aed9323f9ee41" />
+    <None Include=".git\objects\47\15525064552ec7cd9569aa5bdd6d6bd71bbb14" />
+    <None Include=".git\objects\47\b0452edc5a2480150a2ec0b8edb7b6156ab460" />
+    <None Include=".git\objects\47\b4a184bfa8a0882324610a8f3fa00b79d06cc0" />
+    <None Include=".git\objects\48\06be1bad6670f8fcff48d9442a08d971b239f4" />
+    <None Include=".git\objects\48\1bcc9aabb879524aea2cb8a229fc8bbf89cd5f" />
+    <None Include=".git\objects\48\67079fbe1e8f3ee5847680110ef2a870a39705" />
+    <None Include=".git\objects\48\6d4f50998d00fe87659c3ae6045c443ebdbd6c" />
+    <None Include=".git\objects\48\e62f19c216ea182a3fd60bd0df6819d19cca25" />
+    <None Include=".git\objects\49\05d177c983d2b2bd627d93d72046832b464a1e" />
+    <None Include=".git\objects\49\fed3bb492ab7254e1778c6cd38c7be3536169c" />
+    <None Include=".git\objects\4a\4890e48787922b098b9c9a2d445db24f788eb7" />
+    <None Include=".git\objects\4a\55443832244b9cc29f45b196bfc6fa818ba144" />
+    <None Include=".git\objects\4a\95f16e6fda059231213f8799e0c17366b89be7" />
+    <None Include=".git\objects\4b\8d7ecf218ab45e317a0700dfa125144ed8f785" />
+    <None Include=".git\objects\4b\df1c41694ecd0563e483423dc849a75bb5016e" />
+    <None Include=".git\objects\4b\f5c15635f8822ac79b2a4d157f4235f4fe845f" />
+    <None Include=".git\objects\4c\2094a33f5e607f3ba84edfac6edec7520d0fc8" />
+    <None Include=".git\objects\4c\497265c6e478dd238c7a8f48a564dc8483cff8" />
+    <None Include=".git\objects\4d\19da6671a83a727a912f9bf01965f188a43c33" />
+    <None Include=".git\objects\4d\6d39503a67452cd3388c8aad3e77695db1a7dc" />
+    <None Include=".git\objects\4d\f79e9610468dd213fdc93623242c9f325f2010" />
+    <None Include=".git\objects\4e\95a6497f3b8b07ffffbb4162e713c4bba55690" />
+    <None Include=".git\objects\4e\b692374a4f9160ee637763313861588efa3953" />
+    <None Include=".git\objects\4f\298909295561866e685cf4d9e57a1b8e011a91" />
+    <None Include=".git\objects\50\7948540cf07e1c920b62707f8be0d7148eaf37" />
+    <None Include=".git\objects\50\8daaccfb381579f8d3db50014c1a350079a99e" />
+    <None Include=".git\objects\50\b6ab9ee54d4c28bf7ee6bbe22afec84b33ae9c" />
+    <None Include=".git\objects\52\06a6f04bdfcd78efe207f96f653c45c2365383" />
+    <None Include=".git\objects\52\122eb2b2820c9907dff9d95555199c7975c0af" />
+    <None Include=".git\objects\52\2525ce79b1f594336927a462c5ba8f0b665111" />
+    <None Include=".git\objects\52\41ede51681f405af243119ab423aee9ed5d9f9" />
+    <None Include=".git\objects\52\57a956e91152df77adac1c14c68f6430e76ab2" />
+    <None Include=".git\objects\52\89d456b727ea36271791c5760443349b479527" />
+    <None Include=".git\objects\52\a815fca75063701fb6c02847760a62d4591213" />
+    <None Include=".git\objects\52\f87ad28101e379d2980109a81a90790ba6bae5" />
+    <None Include=".git\objects\53\029c8636438d0eb6a9ac84356e0d4b7f4444ec" />
+    <None Include=".git\objects\53\24dbaff590397e348363873384d34edb059c9d" />
+    <None Include=".git\objects\53\270053fae8e7f3abdfd739f0dc4f6522288899" />
+    <None Include=".git\objects\53\5c755ca73186651ca9e0058433db8da175968f" />
+    <None Include=".git\objects\53\a8f522205aacf4098a9709b490259b42659aa3" />
+    <None Include=".git\objects\53\c35f70fba4f22dafc8b4a7f0bc96565a637a79" />
+    <None Include=".git\objects\54\2e26f59e69dd038d0f1419ad982247b6907281" />
+    <None Include=".git\objects\54\949f3e5728c0bce84f05be481d26dd5ab8d74f" />
+    <None Include=".git\objects\55\20f834cd1c7a2559d1c82c903ec4bca86afbfd" />
+    <None Include=".git\objects\55\2b0b5d08143f59ac1838d43e29649d978c36c4" />
+    <None Include=".git\objects\55\31ef9d9ea84e79cd073c6e9b216aba2404367e" />
+    <None Include=".git\objects\55\4ef4d3673aa4ab17e92cc201d53e7be1ce0441" />
+    <None Include=".git\objects\55\8df5ee534dad4a734c2f6f56f23a4546cd667e" />
+    <None Include=".git\objects\55\eab5d6690f1c8b2a1f4d759cc312774fdb9f72" />
+    <None Include=".git\objects\56\0ed53188c5dc55da9ae8b50f1d6d9e77ea4a59" />
+    <None Include=".git\objects\56\3a33b89d2193a14a3a0581d84312bf6f85b2a1" />
+    <None Include=".git\objects\56\6eaef1462b510e08bc61f903224e32afa1a537" />
+    <None Include=".git\objects\56\b5c66295d12387c80cdfd7e5012fef1f1cd980" />
+    <None Include=".git\objects\56\c97d95262ad12debed4a62d3a0ce9dd6f15736" />
+    <None Include=".git\objects\58\7f1d118571501f8cb02eaab67e5850efe9503e" />
+    <None Include=".git\objects\58\bac7ec3d72576f57926c7b7ea25711d3286379" />
+    <None Include=".git\objects\58\f140e7d2ad37ff65b0c5d3aeae6477e5d36ff8" />
+    <None Include=".git\objects\59\2cd23898dec99fc0426c337a1b872a4f166131" />
+    <None Include=".git\objects\59\388b8dd38339019de3639c80a8da30b2d90f31" />
+    <None Include=".git\objects\59\9ab40abcb1d80fc30d6e4223d830dc2c6d6b1e" />
+    <None Include=".git\objects\59\b7fa1f889bd0dd87a5a6b8d787ab8ba327d7bc" />
+    <None Include=".git\objects\5a\0d37cebd9fd4fdd6e8738773774691d4c02db2" />
+    <None Include=".git\objects\5a\197aad19c454797cd1aebd47a8928679df9ce1" />
+    <None Include=".git\objects\5a\281fe7781dbbeb745f42bc7f21d4e8c41f29e9" />
+    <None Include=".git\objects\5a\29e6fb8036a0a2dd1ea334409363312a5ceb64" />
+    <None Include=".git\objects\5a\829cf2b052753b36b9c60aaf915a91ced883d2" />
+    <None Include=".git\objects\5a\fbb3705c33a56f92a4e7de2372791d14d4bdf7" />
+    <None Include=".git\objects\5b\c95ca5c7248d5812e627159fdce6339290ab6e" />
+    <None Include=".git\objects\5d\8ca71f869b791e9a3e72fa49961fb16f324850" />
+    <None Include=".git\objects\5e\33ccbe1fe98d9394c6466b4d19b9f34ae17073" />
+    <None Include=".git\objects\5e\5b1150dc4233ebc241a6a40c45c079cfc0f409" />
+    <None Include=".git\objects\5e\75465f4236b40f6d298d122fff28b287552024" />
+    <None Include=".git\objects\5e\ff0705d750eb59adbcd30159c79f4ababefc9e" />
+    <None Include=".git\objects\5f\2fc2be0237354a93c444d30d1313f72c1747ca" />
+    <None Include=".git\objects\5f\3e6aa14d18b5fbeee4037dc2df526ad0593168" />
+    <None Include=".git\objects\5f\46230d8bfd4e5b60974c516c1082640044ffc2" />
+    <None Include=".git\objects\5f\49bef679a3733ba39a26d7fa3a70edf580fa92" />
+    <None Include=".git\objects\5f\6e88d7a7542de29bf5c79e9cae4e903861f77b" />
+    <None Include=".git\objects\60\291d6e5d1e4c3a19197650ae8def62856add25" />
+    <None Include=".git\objects\60\74d206009e33e73d7ef94c5de62ca5e54d553e" />
+    <None Include=".git\objects\60\c1bc55b1cbb492001fa90681cbe04796353eb5" />
+    <None Include=".git\objects\61\1e7f8744e97a11de1795c17caadc6c6378f658" />
+    <None Include=".git\objects\61\fdfd65e9f5e7084a31daaa1a14c32428a80a48" />
+    <None Include=".git\objects\62\4f632717cac1e2f68e389fb25773e48d1475a3" />
+    <None Include=".git\objects\62\551ecb093f2166472b6a13f0d76f24a2f13d68" />
+    <None Include=".git\objects\62\f82d2193cac18b6588e7e83520f2d8f129a090" />
+    <None Include=".git\objects\63\af2e531cc477ce6939a8ad2b7ac0ac3f79371c" />
+    <None Include=".git\objects\63\f1ee22c08a7cb14d5e389c50c2ae16ca24d7fa" />
+    <None Include=".git\objects\64\07aac1a1d06db0b98b82152b7a83cc8aaef71c" />
+    <None Include=".git\objects\64\11daf7e0c3652013e628f954b43354327044d2" />
+    <None Include=".git\objects\64\27b86c02d8074caef8e635710a38e21561b07f" />
+    <None Include=".git\objects\64\b184192dbe6ef5fa0f67fd148d7b00cf656a2a" />
+    <None Include=".git\objects\64\db670d41d22750706ff0be5ca728b6028cef3b" />
+    <None Include=".git\objects\65\5cbdf0531caa36b9c6b9a5fef41a92154850a9" />
+    <None Include=".git\objects\65\ad7824433e937d0738114c74cdb620ab9d1b39" />
+    <None Include=".git\objects\66\60285d4c2f71f2830574ded2f012af44b4a9e0" />
+    <None Include=".git\objects\66\90c8c4a9b3414c159920570bd4007c9e2e35c0" />
+    <None Include=".git\objects\66\a720f4634d661c683f42d1db50788ced69bfca" />
+    <None Include=".git\objects\67\53834800860c0f0cbb2ede8071ba8c8b1aa8a4" />
+    <None Include=".git\objects\68\2d2cd9437178de6ac8be03c120723cd1dd322d" />
+    <None Include=".git\objects\69\6d3ee9a6ce0977af9ed83db7f8312e8b36ce57" />
+    <None Include=".git\objects\69\e0b09ef46009a08b02d05803e203ac79f9e181" />
+    <None Include=".git\objects\69\e236eb1079696210365be1b6ec10a71b0a5a6a" />
+    <None Include=".git\objects\6a\ebcc8a6d3efe223d2b9881d071b088b18bd8db" />
+    <None Include=".git\objects\6b\929fa34b32cdecbbf5031eb5d7903fae485021" />
+    <None Include=".git\objects\6b\a3a2fe848db00a04115a11e402ce87c144c6ef" />
+    <None Include=".git\objects\6c\35ce89b4492008774c3181f4901be16f3246b7" />
+    <None Include=".git\objects\6c\447e1717ae7d96780f594092faf0631a15a2fd" />
+    <None Include=".git\objects\6c\86fa98ddede5cabec91b6bd181ebccccd814f4" />
+    <None Include=".git\objects\6c\a9c11b3d2bffb2492e6319bb99402d535e9ea2" />
+    <None Include=".git\objects\6c\ff0e89d9a0df4cd4a70ee754684b3af9d42065" />
+    <None Include=".git\objects\6d\48a71d9f4f4f529923b20e9fbd9afc754e6a71" />
+    <None Include=".git\objects\6d\6eb1932849afc1051932d674c963c50605583b" />
+    <None Include=".git\objects\6d\7f5c84a233c19839ebec85723fb6e327f63418" />
+    <None Include=".git\objects\6d\d108317e7329a12bd023a2794321858c39174f" />
+    <None Include=".git\objects\6e\03c5939a6e433e8792fc0fbf5c49f46498c104" />
+    <None Include=".git\objects\6e\0d6f7ee0f8e035bf0b83a42e54b0a98f114389" />
+    <None Include=".git\objects\6e\227c63e0a551610ee256536380fd30995d2cc0" />
+    <None Include=".git\objects\6e\23dba3af6497ae1510cd246a3d51fb397e06a2" />
+    <None Include=".git\objects\6e\d534ea9b6939044d678e015ef8616d83bcefc3" />
+    <None Include=".git\objects\6f\561fc8c8533bd5137872012016eaebbadd7c4a" />
+    <None Include=".git\objects\6f\8bd7ba34d86d491fb11f214b2a62985968ba50" />
+    <None Include=".git\objects\70\1174b13a58ef8a4ac12383e4c25fc116374374" />
+    <None Include=".git\objects\70\21654fd9125d7e73be28c10da5398606a45250" />
+    <None Include=".git\objects\70\a8af96805ec2555226b97d82b003e639e177bc" />
+    <None Include=".git\objects\71\5c1e9b5b21b0d17fe6d7d6b00b3f04621194c1" />
+    <None Include=".git\objects\71\8bc33c6d1ec77f40a91d9d066af8b60b2563c5" />
+    <None Include=".git\objects\71\c57d7ed2a81e4a92cec84ea2e0fa767e4aa9d8" />
+    <None Include=".git\objects\71\d45febded3319812367a5dc1a7c41330971553" />
+    <None Include=".git\objects\72\1f9f3f8467541798fb420458ab48479238f671" />
+    <None Include=".git\objects\72\855e1d5c95963d8194cadb6c3b106315c48e81" />
+    <None Include=".git\objects\72\b56a924623832eb29bcb9250c14c267b25e75e" />
+    <None Include=".git\objects\73\0a5058826ad3737462bed255fa7cfebfc99b4c" />
+    <None Include=".git\objects\73\91856ee1ce7eb6a5389956910a47d53d5947aa" />
+    <None Include=".git\objects\73\b9819e97a9edef41f3ae5971f30e4a89cd734d" />
+    <None Include=".git\objects\74\88eacabfd2f2072cd958784a6c3ed29c93200e" />
+    <None Include=".git\objects\74\9a3423af7f716da57d906d365f6ab77af7aee6" />
+    <None Include=".git\objects\75\07170e36209fbdb03e1e2da14df0fa793a989e" />
+    <None Include=".git\objects\75\3eb2d780b2dac144b70457af5c6c581fff09b2" />
+    <None Include=".git\objects\75\462309a9d78e8415fcb709fccf668a0fec50d4" />
+    <None Include=".git\objects\75\859e9bb7795eff830a15b9ca05092394662bbf" />
+    <None Include=".git\objects\76\6fc96727fe11875e69757c1434583d77b19774" />
+    <None Include=".git\objects\76\dd6a62e861b6d4bd064bdfe7804cfcbeeb58d4" />
+    <None Include=".git\objects\77\474853ab50e190775e130289198cad3d8a9fa4" />
+    <None Include=".git\objects\77\873b141ac92467d467e8975800b4c74117c064" />
+    <None Include=".git\objects\77\9ccb39ec7ce3a7e87f3f1ad61c8a890b6a68db" />
+    <None Include=".git\objects\78\3edc78138075aaf026a0b5cb6577c76551b516" />
+    <None Include=".git\objects\78\a42e710503fc93d4f65f6fbf453260d22fd35a" />
+    <None Include=".git\objects\79\4a41e75459fc07270543da915c7499b4dc5f0a" />
+    <None Include=".git\objects\79\4f9491d134ec57bdd966084d1554fb186deaf5" />
+    <None Include=".git\objects\79\86f21210060884e81869ef755a24dab7030514" />
+    <None Include=".git\objects\79\bef5d641b6b1759fb46e995008ff5a7cfdf05a" />
+    <None Include=".git\objects\7a\4a5ae43b521a20b95baafd29bcd3f95d5c5096" />
+    <None Include=".git\objects\7a\d4687572f003f18951a6b4120e6c773cab2aea" />
+    <None Include=".git\objects\7b\7930068ebe8c6723a56c18301d44da1ddf65e6" />
+    <None Include=".git\objects\7b\cf73704e2a77fd6ce338eb784fe13615d900d4" />
+    <None Include=".git\objects\7b\e7eb4a7bfb717d2629391327084c5e44025d1e" />
+    <None Include=".git\objects\7d\580ef8403c2aecdbab26a75fe0a26ca908506b" />
+    <None Include=".git\objects\7d\73cbd4faf47087d536101438e977284e673f47" />
+    <None Include=".git\objects\7d\a94910cc5413ef299216a90cb236e642abcaf4" />
+    <None Include=".git\objects\7f\3b5bca51f0fa54272edff8cb364dd9b4aa0593" />
+    <None Include=".git\objects\7f\7c42425a7c197b648d2f9c330f714c18176107" />
+    <None Include=".git\objects\80\073adef08fade66847005b3cc71352221e5caa" />
+    <None Include=".git\objects\80\5685f1aafc57f28552986b0ae228cece439137" />
+    <None Include=".git\objects\80\a01788d88e2db0e2ee99c15eba321873f0be50" />
+    <None Include=".git\objects\80\a94cb5125c0167635e6e93c9ed863b8a75b9aa" />
+    <None Include=".git\objects\81\36b689825b674a4b930fb9c53c721f1434f9d0" />
+    <None Include=".git\objects\81\719a900c170fa408782c4122a9e78d52cf11a0" />
+    <None Include=".git\objects\81\754a266bfb6dd8103c54b1babc2f7874202609" />
+    <None Include=".git\objects\81\ce3ae5752cb0260e4fc39f02818c7b15b0e1dd" />
+    <None Include=".git\objects\82\8a93d159c3f4ba028f691e884d3e2a55f599ff" />
+    <None Include=".git\objects\82\c58946b18a8c06901eab2f40496e2ded0e9d2d" />
+    <None Include=".git\objects\82\fac0115625c4e2c2e753f9941db4410dcf7b50" />
+    <None Include=".git\objects\83\3b8a794dfa64e59ef5af30663ac23dee4b77d2" />
+    <None Include=".git\objects\83\6e79c663ce32aafe42c5f2c7e244c261f25237" />
+    <None Include=".git\objects\83\782d826c821394b2a73419617484cc1cac0550" />
+    <None Include=".git\objects\83\85e347ee08183ddc591cd7e5dd3191212c5d69" />
+    <None Include=".git\objects\83\bf8653a5c9cc264ceec3f6a91766246dcae941" />
+    <None Include=".git\objects\83\c07c17a7441025c6ad28ed784b8b5fd81203f1" />
+    <None Include=".git\objects\83\d0813fc1f5668f2b34a40b341f9971b33c2714" />
+    <None Include=".git\objects\84\929b5244030f0f773de222687ae9740b3cdade" />
+    <None Include=".git\objects\84\e222679782c43c493059cc42251fe4b00d883a" />
+    <None Include=".git\objects\85\49df6665e05cfbbf57072232d30adb611a06b8" />
+    <None Include=".git\objects\85\e3d6ee4094dc136573f3d853a5ddd37b3eaa8f" />
+    <None Include=".git\objects\86\3df4124cf4049afa3cc326ebe718c93e2b1a71" />
+    <None Include=".git\objects\86\ab8d49580e0f3df95e51ee5cf488d9cd2fcd29" />
+    <None Include=".git\objects\86\c78f2f860997339fa2de51148b82f56ed3553a" />
+    <None Include=".git\objects\87\be8df67810a0df8fb75a4baeebcc053f2d07d3" />
+    <None Include=".git\objects\88\3d3d8af2eb82a66ee4518756c13d3de7d28bcc" />
+    <None Include=".git\objects\88\89ddbfd5625c175af4fcb63346cdcbca4bf865" />
+    <None Include=".git\objects\88\a3282b02522c1adcd673fec79ecc9b2b1b229b" />
+    <None Include=".git\objects\88\e2023e48dffcb2555493eb79953753cf333287" />
+    <None Include=".git\objects\88\e3d8ef6285c05b97d7614e37c818ac59ea2869" />
+    <None Include=".git\objects\89\4b3d714a9d35835f7dc48714a97d8f3d2b9725" />
+    <None Include=".git\objects\89\54ae69a480bf92c7166e9e16bef1b7b49906c1" />
+    <None Include=".git\objects\89\a3536534b8f338beeeebcd646b74d52cfe87b0" />
+    <None Include=".git\objects\89\d4b706832dbf638f11a690cfb5f7448dbf7e67" />
+    <None Include=".git\objects\89\f48ddc424d51ba5e41ef4e308446e429e6010b" />
+    <None Include=".git\objects\8a\151df5ac3a93692bd75ab9f9038c263c27baa8" />
+    <None Include=".git\objects\8a\29e4810f4c7faed99452bd86235bb7fbfee2be" />
+    <None Include=".git\objects\8a\2cfb26836051a2dc9be4a10b0dfa219cb1d2bd" />
+    <None Include=".git\objects\8a\51315a6e17fcdd0ab370feb2fce29260647a86" />
+    <None Include=".git\objects\8a\958214b139b5d8f1c828f6d98fb8397c50fed4" />
+    <None Include=".git\objects\8a\e80d92ddc653e7f6b7d365c2e3c0e2b30b7c0f" />
+    <None Include=".git\objects\8b\370d9ec3d7df35104daa4d63bd83e35b9f5aaa" />
+    <None Include=".git\objects\8b\ac6143726353ef0089d83c2fea709277520980" />
+    <None Include=".git\objects\8b\b90acf17eb31d2cc58111f4a9207c1d664a578" />
+    <None Include=".git\objects\8c\a2004a7dd093cc2f79d0b59aa67e19b44f7cb9" />
+    <None Include=".git\objects\8c\c6e45929be706fb45c7b0747a49d01897ad7e4" />
+    <None Include=".git\objects\8d\10a3a982eb61cb591c5d81957d6e6fdf2e51bc" />
+    <None Include=".git\objects\8d\244c45ed28019ebb5a390e4fba4b018a108743" />
+    <None Include=".git\objects\8d\661e1fcecccde2755815f81e601fe14dd54fe3" />
+    <None Include=".git\objects\8d\741e449ec930a7cf8509d85eacc1ef20ac25fb" />
+    <None Include=".git\objects\8e\01cbf232c5c9d1eb4c20c2679f8eddbb83ee8f" />
+    <None Include=".git\objects\8e\18fad0808d197558a6cb5031bf869c7535d74f" />
+    <None Include=".git\objects\8e\3f60697f47f132549cd693fcffdf1f6ad43339" />
+    <None Include=".git\objects\8e\55a980ea4c9fc3b72fa6e33566b0cb3d33b1cf" />
+    <None Include=".git\objects\8e\da4e275ab3e1caa57d8c47472a0e7af116852b" />
+    <None Include=".git\objects\8e\dce69940929ed541703975ef5b232ba559c6c4" />
+    <None Include=".git\objects\8f\5f2a9ec709a51273b9c9150e15ecb91ec4aeb1" />
+    <None Include=".git\objects\90\a5ce090c5a6019a47288a99bef916dc5f8c98c" />
+    <None Include=".git\objects\90\b842e8bf80dc2ddbfd724dcbb886adbcc64622" />
+    <None Include=".git\objects\90\d3785c45fdf78c632f52062a76dceb24d04496" />
+    <None Include=".git\objects\90\e7ee9cc7239c2d62eb3cb6bfae73f1bd6820fe" />
+    <None Include=".git\objects\91\1b6eb18d3019f5380951619b448866717ea191" />
+    <None Include=".git\objects\91\26dbcd47fdf65b8c5d88ea8d8dae82f1bf3462" />
+    <None Include=".git\objects\92\3203ebbfb21ae7a85a5c68789365f069e3a291" />
+    <None Include=".git\objects\92\fd4d9880f13f31f6c0350564eb3c98f4fae031" />
+    <None Include=".git\objects\94\51a0388855f81c97d4b242fc54ce44957f111c" />
+    <None Include=".git\objects\94\936375390cd239bab8b3fb7e93119caad95b50" />
+    <None Include=".git\objects\94\9fad320d03df550daaae9c10dc884fc4c14b61" />
+    <None Include=".git\objects\94\d8209544cfb16d364a0b286213db823b74a301" />
+    <None Include=".git\objects\95\039c18fe251b8c8c904dbe2f4c5662fc7f23d5" />
+    <None Include=".git\objects\95\11e08e7406a2665fe74ea4c08ee1725db6d76f" />
+    <None Include=".git\objects\95\92f9c450331de323d68c912c63327239199ede" />
+    <None Include=".git\objects\95\d12d8d90879f81a3bd41c85654271e3ad6c565" />
+    <None Include=".git\objects\96\50014d7b5c99b3feb24e8e232fa402230638d2" />
+    <None Include=".git\objects\96\d6675990e82520d32b44c14d3d28c6163cbfdd" />
+    <None Include=".git\objects\97\22f9a362d569b0c86918ec9aae9a69b0da1965" />
+    <None Include=".git\objects\98\60e2436c00bc2b1eb5e2acb32b2680aba385f5" />
+    <None Include=".git\objects\98\631bf3e17d7de90cbe326e03ce94cb932403f9" />
+    <None Include=".git\objects\98\6ab4bd8a6f5f156fdc0e01d94fd66354191d50" />
+    <None Include=".git\objects\98\b60b7481dbc74f231da10b16db2c7ce29473c4" />
+    <None Include=".git\objects\99\0dff51cfb0592c10f7d8a9ac323c6fdae452ca" />
+    <None Include=".git\objects\99\63022433e1a31a5950cd93f3ae1296a27fccbb" />
+    <None Include=".git\objects\9a\2524306e48cfd48dddd5d8ede6f9ff7be99cfe" />
+    <None Include=".git\objects\9a\30a776a3ae2c744d9214e7906b2547d5c87c63" />
+    <None Include=".git\objects\9a\47fe4070f123225aacc9d0b5731c0dd5119d1b" />
+    <None Include=".git\objects\9a\b853b9271dac0ae01ce5c495507be2a85628cd" />
+    <None Include=".git\objects\9a\ca7c3120312d66069fbb5b34956b3336a608e4" />
+    <None Include=".git\objects\9b\84bf7acd5fe936514e9bfa3c5a91921adcade8" />
+    <None Include=".git\objects\9b\ae86cb9814124f73c8884e86c5a850822566b7" />
+    <None Include=".git\objects\9b\b890790301102a50a6c0dc8f03222fbd31b047" />
+    <None Include=".git\objects\9c\543cf8980ec31f5e2848916e0e92e2ba241a59" />
+    <None Include=".git\objects\9c\95ab63963a08cd6c3e9ee84d9e6671a5667e80" />
+    <None Include=".git\objects\9c\b007d7a39e1ecafbe13f61e3dd5fa54768ded2" />
+    <None Include=".git\objects\9e\8a3621287bcd60535de5d0f3a4245255ebd58d" />
+    <None Include=".git\objects\9f\1f944bcdefc81114cf2609bb86352cf5575232" />
+    <None Include=".git\objects\9f\828640b491146915c19c815df480383cf82532" />
+    <None Include=".git\objects\a0\35b7edf9d76c184226be0bbc28cd95bf0e7087" />
+    <None Include=".git\objects\a0\5978865c18b73a553f45266b4be7f560c08a65" />
+    <None Include=".git\objects\a0\953f498d8563740fd91deb0b5a0254a1a44897" />
+    <None Include=".git\objects\a0\b30b13b459d099dff4d00a40a008173bcd0a00" />
+    <None Include=".git\objects\a0\b7b5753e61143c4bb88016928532c2f70f5222" />
+    <None Include=".git\objects\a0\e691b8816bacc9741a9fb4d836884ba7345314" />
+    <None Include=".git\objects\a1\0f0f4dd3f42257d8af65ec1635b56d7becf4a6" />
+    <None Include=".git\objects\a1\290b2038d542d3835d744b3b1b23dca9ae06d3" />
+    <None Include=".git\objects\a1\2aa64d90dd354726645882328891af10b6b3ad" />
+    <None Include=".git\objects\a1\3eca97641dde9d99933342495311f2e6aa7acd" />
+    <None Include=".git\objects\a1\b6e614d19d41406f7c7b8d4af97474ef1dee99" />
+    <None Include=".git\objects\a1\b83743c577e3476c59a0043b014c8a1dba768e" />
+    <None Include=".git\objects\a1\bbb8e6f580f0d5a53a438c57caea3ef97eb8de" />
+    <None Include=".git\objects\a2\5de6e58f6c227900b294cb1dc6b83f834dc6e8" />
+    <None Include=".git\objects\a3\682af0ab1db4cfee0c256353176ca8f759784e" />
+    <None Include=".git\objects\a3\8cfe0840c048c75f987c1d4379a0a0a74b745e" />
+    <None Include=".git\objects\a4\2af03f1e21fccb6523a4e153c4ec951339edd5" />
+    <None Include=".git\objects\a4\6cb66ba0ad6d937d69e58405bd6b6e16b5f7b3" />
+    <None Include=".git\objects\a4\9e04578b9b9b274a26715a24a12c1f9c6b13b8" />
+    <None Include=".git\objects\a5\1745c2f71bb4543cf8be3b58ea38877640b132" />
+    <None Include=".git\objects\a5\9733ffdfcf7c8a5db70eca174aa8bf69b45803" />
+    <None Include=".git\objects\a5\e1c9d601a51f8115d271305819b198627a20bf" />
+    <None Include=".git\objects\a5\e837abafdbd3f183f715ab930509076a2a31bb" />
+    <None Include=".git\objects\a6\65cd991e449708bc111b903fe5cca3bbdec360" />
+    <None Include=".git\objects\a6\855aa97b44b26ed29642e9a6038badf02eeafa" />
+    <None Include=".git\objects\a7\2b9c4bace39421409f5fe515ede7f92b4cf1d7" />
+    <None Include=".git\objects\a7\5003ee2b58e665f453c4873b68deb924eb2062" />
+    <None Include=".git\objects\a7\7fae4fe8db4478795d53ba6b90a353ff2f76ff" />
+    <None Include=".git\objects\a7\999f0343d370a92cc6f09998fbe030f125780d" />
+    <None Include=".git\objects\a8\93d9a456e6b6ffbfe1d423c92abbd19e4ea910" />
+    <None Include=".git\objects\a8\f8b141f83d435dfdfe3743a387e57617ad4277" />
+    <None Include=".git\objects\a9\413975d02169aa2b377dccaa1efd12690d938a" />
+    <None Include=".git\objects\a9\502b9637c719b327c0e2b1fbce4519604b3a72" />
+    <None Include=".git\objects\a9\65492e25e7d81057dacb6238149dc9d765b9f6" />
+    <None Include=".git\objects\a9\b4acb5c3407e2016b676010dfaaefa117bbce4" />
+    <None Include=".git\objects\a9\ce6281203c3b92a01d6972ba6277949b441d6d" />
+    <None Include=".git\objects\a9\e17b8ba95dfbfdcd898ccbd691e9315e681889" />
+    <None Include=".git\objects\aa\023bcce46c1f7a0ee1be79156f244a7605ef0f" />
+    <None Include=".git\objects\aa\1e8708743c65daf61310ba34dd617a7f90a137" />
+    <None Include=".git\objects\aa\f84a10032ddf52e068aafe3a15f752b25126aa" />
+    <None Include=".git\objects\aa\f851d21e8b66edafa3fa239cacffbbe36de5dc" />
+    <None Include=".git\objects\ab\8a9b9c4e9bfe47b949a449ab7ccf0b556ba610" />
+    <None Include=".git\objects\ab\bd2a706fac4a34d77ec6b6e0fb0ecccb1fe075" />
+    <None Include=".git\objects\ab\eaac63788756e5fb96527fc7f70f801fbe45d5" />
+    <None Include=".git\objects\ac\79a9893fb948a08c4f05a71dca1f76b874fc68" />
+    <None Include=".git\objects\ac\95b3fe3bade3727c6b0653764d8095c08c6c43" />
+    <None Include=".git\objects\ac\e50c9f63b74ecb46afc2fe610e3dc20968354e" />
+    <None Include=".git\objects\ac\f5412bd77bffb5a6b5294251ea07aa86b92e2c" />
+    <None Include=".git\objects\ad\15a601f07ac0a42b9cfc9b3cb48a6f258ae4b2" />
+    <None Include=".git\objects\ad\5ada80162d953c9064ff9e6a86472eb54d808c" />
+    <None Include=".git\objects\ad\5fa2e0b669a01d6df2dec288f09a0aa3a44152" />
+    <None Include=".git\objects\ad\ae9bd21c090ab34715dc264ec9e3489e679dd9" />
+    <None Include=".git\objects\ad\b67dcb646fc39708020d76df0c828d4517570b" />
+    <None Include=".git\objects\ae\024a5b24d3de9fc3847ec5841a491a5b4f74c6" />
+    <None Include=".git\objects\ae\0bec16c75c2514199db3eeefe5f593cf315938" />
+    <None Include=".git\objects\ae\622629f272942a637abfe2239a81d7903fc55c" />
+    <None Include=".git\objects\af\74f0f3e743add02533d3787264f19364116655" />
+    <None Include=".git\objects\af\ee2ffb5dd2cf23c53568f962e151157907ff0b" />
+    <None Include=".git\objects\af\fbf0c02108b8fb84dd8c9c8ff125d25719c704" />
+    <None Include=".git\objects\b0\a90bcce96688dbcf186c056b354a48c7646b8c" />
+    <None Include=".git\objects\b0\c16d55fd4179bba500db36ba52a093568edf30" />
+    <None Include=".git\objects\b0\d87533e1df4dabc2c5c9828d72d6b40e8468eb" />
+    <None Include=".git\objects\b0\fbcf23c262d1bc550ebe58f17ddae0681761ec" />
+    <None Include=".git\objects\b1\4eb0f53a14eef045257d31d19a3b2db5690807" />
+    <None Include=".git\objects\b1\6329e7ae4e715aa1bcff1688ba18274bb2a9ed" />
+    <None Include=".git\objects\b1\d58416368eb7db53a9beb529c32e281bafffe0" />
+    <None Include=".git\objects\b1\dfb008221f7a9c3bf6d9e79492de77438f7099" />
+    <None Include=".git\objects\b1\f0ec7bd3c8d592c2dcef33e21f6aeca8d37996" />
+    <None Include=".git\objects\b2\8509042f4a6990017d786a9c850656229d1cd7" />
+    <None Include=".git\objects\b4\15992eeff57e97c9d81bc85a9ea0722f5c6fa4" />
+    <None Include=".git\objects\b4\fbbf15497e36e29cf6ebdcfa4bf238de1e63ff" />
+    <None Include=".git\objects\b5\39fca4fe73eb9cb4236216598d1721b6278835" />
+    <None Include=".git\objects\b5\6aab1af5384c47e9a0a96bdb3637665d809c31" />
+    <None Include=".git\objects\b6\234e4f003de49b5b3a5f5992e94fe1e0793ff1" />
+    <None Include=".git\objects\b6\a6ad7c2d9589f6f5547c6d31030e2bd5122d2c" />
+    <None Include=".git\objects\b6\b4b677f55a75312206200dfbca9cb5b190b012" />
+    <None Include=".git\objects\b6\d7f0838edcdd1ae965d4a8780e60cc592f932f" />
+    <None Include=".git\objects\b6\d810ba317c057a0d4c946d04253fef38753e97" />
+    <None Include=".git\objects\b7\245b6e60066dd2c66d7d213f35391084b81611" />
+    <None Include=".git\objects\b7\73c868d7eec8f2e7fb491ac72f1f63df44cf63" />
+    <None Include=".git\objects\b7\c4b76f9dc1d632f40d4792346ac387e26ebc2b" />
+    <None Include=".git\objects\b8\1f1141c0d1576c5c23db70d8c35e711cc0592b" />
+    <None Include=".git\objects\b8\793738000977725b1893378c75d6bd4b916cd0" />
+    <None Include=".git\objects\b9\2cd9c05e51f065d50d6319720d0f04a49030ca" />
+    <None Include=".git\objects\b9\4e87455cd37a24cc956f288f34ef3e1ec9bdf3" />
+    <None Include=".git\objects\ba\b7b560b041bccb071d5fd509b94377f511db84" />
+    <None Include=".git\objects\ba\bc3c883bd73da97d79130559fce402b5b13de6" />
+    <None Include=".git\objects\ba\d78a9ed0aadd02dd049bcd51ec10365bb0f31a" />
+    <None Include=".git\objects\bb\e8c0d4bfda08ec50a5d9575ea569148236fbb5" />
+    <None Include=".git\objects\bb\ea409b30d55b4dee1f39997197ad1e3184e7fb" />
+    <None Include=".git\objects\bc\0111f581f48e512c1272626513b5567138b82b" />
+    <None Include=".git\objects\bc\0c949647e662505862270d399c675280ef6bf4" />
+    <None Include=".git\objects\bc\12ecc3ea99ad328a145c1fc14379d2f7c16157" />
+    <None Include=".git\objects\bc\60ac6ed26af808c07aa488b5d222eac1e87e7f" />
+    <None Include=".git\objects\bc\a121c8fafab752c72a481d5a416fd2fa84331b" />
+    <None Include=".git\objects\bd\934c4b7c7489360920048a151b5917e0691dde" />
+    <None Include=".git\objects\bd\ffa37558256e43ced3bae301b11b4b68efdaa1" />
+    <None Include=".git\objects\be\8b0d1d46643da1c0bcfd77716ae30bae49dfa1" />
+    <None Include=".git\objects\be\ac6086f0bbabd276c10509046771173372981d" />
+    <None Include=".git\objects\be\b618cf38e0ec555364adbbff514f7396a40375" />
+    <None Include=".git\objects\bf\572e4089a15c955e18a7957e7e8f7bef7d5286" />
+    <None Include=".git\objects\bf\6849f73708d36c77e66db2749ff455dbff8d2c" />
+    <None Include=".git\objects\bf\6d88dc50e9e7192d9e3de7d0ee37bc55441335" />
+    <None Include=".git\objects\bf\7925d98e4d94b6384f6e38fde667f8329e033a" />
+    <None Include=".git\objects\bf\b70f76fad5dab11080d27261d066f55edeeb41" />
+    <None Include=".git\objects\c0\461b7a25f1937544a39c2ffed3bf005a4c9bfe" />
+    <None Include=".git\objects\c0\857768f91259a09d9da9198287e53b3f86e24e" />
+    <None Include=".git\objects\c0\8a7d8bd10bca9a4451330e795f0e484be93528" />
+    <None Include=".git\objects\c1\1923028b12e42ee58304664b00560eca8e4058" />
+    <None Include=".git\objects\c1\4bff65f5fb682266c63984284e39badd066b09" />
+    <None Include=".git\objects\c1\c713f949c7fa53fffb38f727ca260b31389f49" />
+    <None Include=".git\objects\c2\5a904c28ca236699f57bda192a5993492070bb" />
+    <None Include=".git\objects\c3\12e3c6b9f26d8dee71c5b7e3147a3c46002404" />
+    <None Include=".git\objects\c3\70855418c01156cd378c9c23cd9a0dd409fe70" />
+    <None Include=".git\objects\c4\0dd7f12dc5088aefbf1c91f56ead8126567abc" />
+    <None Include=".git\objects\c4\48c47f3900c6b54a9a61c98557bc4596545682" />
+    <None Include=".git\objects\c4\e1a56219eba538631ee0e08fda58011b14543c" />
+    <None Include=".git\objects\c4\eccbf80b4ae2493a0a5bf919fa3cecd9301aca" />
+    <None Include=".git\objects\c5\31718718acacd2897b8aec9c259de9a9c7759f" />
+    <None Include=".git\objects\c5\4ccd41a7074dfb77fc5ba8edb98d9416e8b408" />
+    <None Include=".git\objects\c5\7f9abcceb634d062141d7491ace3dd63d39fce" />
+    <None Include=".git\objects\c5\94975b3716ff778623426cf2d493837c748874" />
+    <None Include=".git\objects\c6\15e6ab1e5d87ed32ed4d1dd9f48d842141f215" />
+    <None Include=".git\objects\c8\799d102e500f31f8acb4a9e6f618bd9619c83c" />
+    <None Include=".git\objects\c8\b8ae42ff8337e76d6a3688056e5f7785cee2cd" />
+    <None Include=".git\objects\c9\31a29ea81a340532a302986b8709734631bda6" />
+    <None Include=".git\objects\c9\5e3aa0a17aa630a430cc04355f626123da7b7b" />
+    <None Include=".git\objects\c9\7d8c24f3d08801624eb9a29cb43ace230886a5" />
+    <None Include=".git\objects\cb\3872747ddab5549a25cf192f0b7dbd88b377d1" />
+    <None Include=".git\objects\cb\4dcd658454beb7adb52103e46133a69fb20ad2" />
+    <None Include=".git\objects\cb\63b04949df91df80d7ded1c67a15deca478a15" />
+    <None Include=".git\objects\cb\6fa7fa9f201487c3c8840b7b843b02d8835137" />
+    <None Include=".git\objects\cb\df9e0658aa0ecdeb02e7ca625372b09dfa4bb6" />
+    <None Include=".git\objects\cc\a98fcdd40905e9835d0840817495f6b6e48e35" />
+    <None Include=".git\objects\cc\b2453709a10203188b6e310c512833e9c96653" />
+    <None Include=".git\objects\cc\bdceddc6c26e76b01a2d3332660f1e8c9dff65" />
+    <None Include=".git\objects\cc\e0398ca938b17826e4705afebfee3367bea18b" />
+    <None Include=".git\objects\cd\5a59b5dcb28cb3909a4ccfaa5a44d2bdec308a" />
+    <None Include=".git\objects\cd\6b9848984c0b2a67e6606f1c5209c689b7f5d1" />
+    <None Include=".git\objects\cd\7ca8c3d79112f12c343997d602d250adeb276c" />
+    <None Include=".git\objects\cd\bc10b150902ec39d33a678d4efa7cf820ed7fd" />
+    <None Include=".git\objects\cd\bd44a006b7d206df45daeab8ffe1f08045bc6d" />
+    <None Include=".git\objects\ce\1622840832819b3e31da394bec3c8ede825ce4" />
+    <None Include=".git\objects\ce\35d853208910a8e4df28c7304d5b4b29f09a4a" />
+    <None Include=".git\objects\ce\c9bd668d1380bb330fca565657411dbe03dd53" />
+    <None Include=".git\objects\ce\dbee74b28613f5314b3c44d1514d498a4837e7" />
+    <None Include=".git\objects\ce\ee70e364c415c358dace30a483a29239aac3b6" />
+    <None Include=".git\objects\cf\3f0079658a54c3f40b2a82f4f6c40153147fd8" />
+    <None Include=".git\objects\cf\a931a2987bccf12ba701df8f7745cace48cfe3" />
+    <None Include=".git\objects\cf\b98fb234ab507b596900172d823eb3e6e134da" />
+    <None Include=".git\objects\cf\d28e8eba22275ef70f6f7f545abc4bbcb81e3d" />
+    <None Include=".git\objects\d0\1962e308a6999684655a63a44d247c49dda8e1" />
+    <None Include=".git\objects\d0\6a88737b6c7388c5fae0b3b9841bf1080777df" />
+    <None Include=".git\objects\d0\80eb8b734bcbbdbbfb3b4b8dab3acb945babbc" />
+    <None Include=".git\objects\d0\9fad4124dc74d9feb3cf2171d4f6eea353597c" />
+    <None Include=".git\objects\d1\0323775ac1736a9600fa3cb3e9bee30b1da791" />
+    <None Include=".git\objects\d1\22ceb46dafa8f74d39fac3ea946f45585a9d70" />
+    <None Include=".git\objects\d1\325521f202fc52d77135abd2641026a7994447" />
+    <None Include=".git\objects\d1\5790d96df3dec1d7cae2768d1b537402ba9bfb" />
+    <None Include=".git\objects\d2\3277a9ae969dc4a154c8bd4854d96db2ce65a9" />
+    <None Include=".git\objects\d2\ae16c6f7704fe9a968bdc5725f4b282c140a8b" />
+    <None Include=".git\objects\d3\1b8ce31a7d0c5bd0b35c59332553a4892f6239" />
+    <None Include=".git\objects\d3\2a6cec84b0ea3f1337896d6c2940dd8ea3818e" />
+    <None Include=".git\objects\d3\3ba42aac576f284d03e91f029e180e6a3dc46a" />
+    <None Include=".git\objects\d3\4b352daa34f8ba9de9e646e1f187d34dd37a45" />
+    <None Include=".git\objects\d3\56c700b6c749e617586d0a569d24987fea381d" />
+    <None Include=".git\objects\d4\40ac7fe92935d4602c632355c4101b002f00ed" />
+    <None Include=".git\objects\d4\64f30026dec80328e100ca2ed74e6c087c899e" />
+    <None Include=".git\objects\d4\7f04cf2cb4c517d23fb67c2d98e35cd99e4b6a" />
+    <None Include=".git\objects\d4\b9661d714228ed804dfac6ffb42343acd8addf" />
+    <None Include=".git\objects\d5\188ddc5bb3444c8b5d69618fb87e28366e02fe" />
+    <None Include=".git\objects\d5\57874152908eded58d48b102365f7ca935ca53" />
+    <None Include=".git\objects\d5\68c4a4854ad16681640e6bfe19fd2733abda1d" />
+    <None Include=".git\objects\d5\79f33f0259cff9d6ac2d617d85ba30f21dfba1" />
+    <None Include=".git\objects\d5\c9d148841d52ec66ab19e88f643a0a582f0d11" />
+    <None Include=".git\objects\d5\d2f1d4a106f69cdde4a99605488c3c78205698" />
+    <None Include=".git\objects\d7\b0f82f388ccbf60eb4743b4654867ba883cccd" />
+    <None Include=".git\objects\d7\c529180096944405a1d0d74d50763593c2a005" />
+    <None Include=".git\objects\d8\eba3a0c62507a2339a3eb6e9e5dfc0eb2ea689" />
+    <None Include=".git\objects\d9\014f37fe8477b2418507a9b60490b1c2869fb3" />
+    <None Include=".git\objects\d9\0f146ec05d9aa78f4ab776da1ee8fd40ca7181" />
+    <None Include=".git\objects\d9\942cb0ab564ece7286428cf30def34f67fdc33" />
+    <None Include=".git\objects\da\161dfd0f6a92a678c3c00d080350657bad5ed0" />
+    <None Include=".git\objects\da\8181bff7b2e8c9a7e88ff9c8947c30d51c0296" />
+    <None Include=".git\objects\da\e1781cc408094bd43cbb70613a469e48285c1b" />
+    <None Include=".git\objects\da\e824cfce7415306797f9f6d7fd2fd2a6978f1d" />
+    <None Include=".git\objects\da\ff411669b6bc498a060ddf125f354febb8c786" />
+    <None Include=".git\objects\db\6b6127a689ef6e0f6477c7155d17266e30bbc9" />
+    <None Include=".git\objects\db\6dc5926a41bb10b0d14af42bbc5d183f8507f4" />
+    <None Include=".git\objects\db\9f2214dd339405f2a94be1dbef2fb9944e5121" />
+    <None Include=".git\objects\db\ecb324e041ad47a609c349b50dbf992f93ae37" />
+    <None Include=".git\objects\dc\09acd192a5ca3bd1b7122b2307f7413f921e90" />
+    <None Include=".git\objects\dc\62c8040988494b61d89951da168072d4a88690" />
+    <None Include=".git\objects\dc\a056e400cd7a31384a671d1640f1c7c9c4b31b" />
+    <None Include=".git\objects\dd\18ace465230169740162ba0922bfbf39a4b67d" />
+    <None Include=".git\objects\dd\930de79dc1c42bae21e29f27f45f430b47e5ad" />
+    <None Include=".git\objects\dd\de84abf716137fdee7d954b3a034500adae127" />
+    <None Include=".git\objects\dd\f33eff2254749e62bbd5b5bad5aad94861b2c4" />
+    <None Include=".git\objects\de\258ee89c3bc91b584eccacf58783e38e526ac8" />
+    <None Include=".git\objects\de\29f8501664186b0a7bd8466e30cefb38a14635" />
+    <None Include=".git\objects\de\92f99944c77dad5d7a7b8278a19f211ce64a4c" />
+    <None Include=".git\objects\de\e49175a2815a343d94ce4031486d5d74cfee6e" />
+    <None Include=".git\objects\de\f808266e386fac9145552504e1e9580c26ab2a" />
+    <None Include=".git\objects\df\03f408abaf4443b6141b4e5c93febecaa297a8" />
+    <None Include=".git\objects\df\0eae40e719ef816c0429ac25983777d4163866" />
+    <None Include=".git\objects\df\225f0bd3db34a728a39db13c7780044a893a51" />
+    <None Include=".git\objects\df\cc5499dc686195004642ada837d002c61fe8dc" />
+    <None Include=".git\objects\e0\0ce88c0350e541f2b354b4456d249f63c89a74" />
+    <None Include=".git\objects\e0\5c15c66fe486031b96aecf76a99fc651515fa6" />
+    <None Include=".git\objects\e0\778f277ad26b6376930c16d06619e4c24f36ad" />
+    <None Include=".git\objects\e0\93bc19daf774ba553ea960ebb7026b40af01c8" />
+    <None Include=".git\objects\e0\d41c7435ee09cdf6fd896df213b63f2f77382b" />
+    <None Include=".git\objects\e1\a70834481d257afe1d1f2d7b8481b3af74d6f2" />
+    <None Include=".git\objects\e1\e9a766503f530da59a9f0f3904699a7c80c6b3" />
+    <None Include=".git\objects\e1\f8ab33a649ab2ee7df483ce67194479c1a3cbf" />
+    <None Include=".git\objects\e2\0b68c105e3550e89090704ba8b6822bb211638" />
+    <None Include=".git\objects\e3\01b8da6ffee17af28dfb1585a563e5b6bc3112" />
+    <None Include=".git\objects\e3\0c784393e8ca8b51bbbaf1f058d0ab4b4616dd" />
+    <None Include=".git\objects\e3\4d1881f5810531894fcf5e4c7903c10f625f6c" />
+    <None Include=".git\objects\e3\bbb91265ed1300f42a8fd87893efc8d98612dc" />
+    <None Include=".git\objects\e3\c9aa21426ebe98b117bb5a97032b4eeba9edd8" />
+    <None Include=".git\objects\e4\3da0236fe6d0d226d6ac3e15638f8c09e4b2a5" />
+    <None Include=".git\objects\e4\8794f982ef72c00a334804e410189c7dd25903" />
+    <None Include=".git\objects\e4\8c97c9782a67981a56e57d610ee32e05cbc45c" />
+    <None Include=".git\objects\e5\4af6fb5239f45e998597923658599fbdd0432f" />
+    <None Include=".git\objects\e5\6791cb6efcf6bd9355cdbe07ffcc6cce4435f9" />
+    <None Include=".git\objects\e5\95e28e86b5177f3f699c88e822512cd8d934cc" />
+    <None Include=".git\objects\e5\d30d9d97fc48a1bdf79c0842f707d87793fd79" />
+    <None Include=".git\objects\e7\1ba03dabea20d65a00ba8c26b59b8288fc0980" />
+    <None Include=".git\objects\e7\284278aa0a4a62c7175def1623035821664043" />
+    <None Include=".git\objects\e7\2e5b7fc39d05e2649d732b41fcb23629edbdb2" />
+    <None Include=".git\objects\e7\7a209da0c373f7e3da0f931439916c1262d8e7" />
+    <None Include=".git\objects\e8\ced31eefa5ac46f40e8243963707a39463c291" />
+    <None Include=".git\objects\e9\1ff1e023d5556524a79c6652f06a1563e9d02c" />
+    <None Include=".git\objects\e9\79a834b6302badca763851d451e18661c61438" />
+    <None Include=".git\objects\ea\ea54e535ccd8690fefb0ba3d011d32efbfdbf7" />
+    <None Include=".git\objects\ea\ff29f0a24e3fd5d55027000ef4c805c94f3e3e" />
+    <None Include=".git\objects\eb\3b80adcabcfc639c1f179f8735915fcc7029a0" />
+    <None Include=".git\objects\ec\829fa49cfe6dd906e6fe226ff8f3ac1d7e74b3" />
+    <None Include=".git\objects\ec\856341a1df6f3c2f103fa7f3410f2d51be360d" />
+    <None Include=".git\objects\ec\8c6e51dcd227c5da24c12b4788a62d6e1ffdf0" />
+    <None Include=".git\objects\ed\0ce90d3abfa4d7db5700db94607a859ef33604" />
+    <None Include=".git\objects\ed\66ae3e78a4f08b2dba60c70615aaa64e828dd6" />
+    <None Include=".git\objects\ee\562cd3ba24b4ce689e424c32f1bacc5bdeb927" />
+    <None Include=".git\objects\ee\75f24f2b753e6568dd7ae024e944083eb5bc41" />
+    <None Include=".git\objects\ee\8e9e18b468cf3520b656f344500079bf43c84f" />
+    <None Include=".git\objects\ee\a26aabb96f53118bf48fb873f6101c2313ae24" />
+    <None Include=".git\objects\ee\ca6bf1cbd6af0a1170bff7615de8c2dcbd5d49" />
+    <None Include=".git\objects\ef\1abb2ac1eb7d8a6dc1c937747abd7674ffca0d" />
+    <None Include=".git\objects\ef\6e2401c91946beeb9d3786fbda6b9b33ee204c" />
+    <None Include=".git\objects\f0\94bf80a995c8d0c751cdca4baab264115453d1" />
+    <None Include=".git\objects\f0\f46def6af4ab9e907323ba53176b6a95eee37a" />
+    <None Include=".git\objects\f1\3f1b7395b66e55a04302bd3559d7118137b48e" />
+    <None Include=".git\objects\f1\42ba3708ac94b2f663af45e0243fae3bf0013c" />
+    <None Include=".git\objects\f1\48f265039f867ae4f418b451e05aa28e3a264e" />
+    <None Include=".git\objects\f2\1c62ceb941e8c1900131a6b013fa81e81797a4" />
+    <None Include=".git\objects\f2\b0c528dee313c9a51d3bbe136cdc244ab7e7f1" />
+    <None Include=".git\objects\f3\1259d3181208388746f6f2d819490f099d7c82" />
+    <None Include=".git\objects\f3\ea2ff43fe692877b26f0e7b0243177d9e2e04f" />
+    <None Include=".git\objects\f4\0603d0328f865523cf0b93a7b3ea340f07394d" />
+    <None Include=".git\objects\f4\613bfe94fb4c73c1645b7eec8c4f167de71bc8" />
+    <None Include=".git\objects\f4\7518905431f503a07aaef7305a8a804433fe37" />
+    <None Include=".git\objects\f4\c20e1dfbfcc538d440b83604cf761f50d16318" />
+    <None Include=".git\objects\f4\cd821c947ed055d96c10bdf3ef4de9b25c7566" />
+    <None Include=".git\objects\f5\0b12f82d2c595f6c61de51d4d7b3d0c3de569e" />
+    <None Include=".git\objects\f5\bc7a442bf0fda78469e2fcee12dde2bacdfe46" />
+    <None Include=".git\objects\f5\bd6ecdf429ab01fade8be18ac79cff3f6924e0" />
+    <None Include=".git\objects\f6\19377baf1170b98e8077ca1949d45b1c041bbf" />
+    <None Include=".git\objects\f7\4eb6b71c4808dcb3a3d330b0572711a47294a9" />
+    <None Include=".git\objects\f7\511d190c33d21cfccd532f2cdb39d1a04a989c" />
+    <None Include=".git\objects\f8\35238b8d0384f6d0e3b413ab42fbb84d99114a" />
+    <None Include=".git\objects\f8\6554fba197a4965572cecf634883f3331c3b36" />
+    <None Include=".git\objects\f8\8b7926f47829094119471b847b37f28078f57a" />
+    <None Include=".git\objects\f8\d582a1fc4acf181dbf4f8baaa4c43eaccbf70b" />
+    <None Include=".git\objects\f9\2ebace20aa50f809849a77487aa010db71a25d" />
+    <None Include=".git\objects\f9\341fc04409b0e70b1bbd490f5c67fdb9e918ce" />
+    <None Include=".git\objects\f9\5644b14eba5ac9fed691ab427ced5623f32d54" />
+    <None Include=".git\objects\f9\6e4d039ae872aac7c8a961e9b66ed6a6e37bd6" />
+    <None Include=".git\objects\f9\a2c6b65891c33c8a4573ee8554b51b65641003" />
+    <None Include=".git\objects\fa\0890a235aaa863be0b1f9d1ba89730b7a28ed0" />
+    <None Include=".git\objects\fa\57bb990caae2caeee17febdf6be4b2cc8a6134" />
+    <None Include=".git\objects\fa\6a57967eca005159ebb2ceca231f96a9a4174a" />
+    <None Include=".git\objects\fb\83681d838f6f08b63e2b928ae2864d6bbc98f9" />
+    <None Include=".git\objects\fb\b46a96a4391d263cd458d51c53b6ba7722cf02" />
+    <None Include=".git\objects\fb\dc36c9f4910e538947c3f9e4240664a579c704" />
+    <None Include=".git\objects\fb\e64489b8bd0c1363d376477f0ab736cfd3420d" />
+    <None Include=".git\objects\fc\18601ce1975ba432bf3aac05eb173fd8b97c68" />
+    <None Include=".git\objects\fc\39144c69e03893e0e87df7e2a9f9dbeb5c3551" />
+    <None Include=".git\objects\fc\871d6b4317a7d35fcb38b4c4586510cfc88371" />
+    <None Include=".git\objects\fc\a60cd3e48e92cb34165dfd45bc588816744b36" />
+    <None Include=".git\objects\fc\c00739a1382bce68286aa956ed806585d78b20" />
+    <None Include=".git\objects\fd\59dcdb3b523108f14812010f33d14b73ec7b12" />
+    <None Include=".git\objects\fd\906350b061df561624e64452196194bb4d3c67" />
+    <None Include=".git\objects\fd\94ab622d2c614c75be7f020a39bbd6c4a73a87" />
+    <None Include=".git\objects\fe\2c8383764e599ccef0b7ed588b7af3f4a26c82" />
+    <None Include=".git\objects\ff\0520e71008f76f170869e82e2a1c6e6d59b682" />
+    <None Include=".git\objects\ff\699d8dd8fa1e99abddb5df713cb9e4bf1bf5da" />
+    <None Include=".git\objects\pack\pack-306742b9e26a8ececa06bf2685b0f1e8a2561967.idx" />
+    <None Include=".git\objects\pack\pack-306742b9e26a8ececa06bf2685b0f1e8a2561967.pack" />
+    <None Include=".git\ORIG_HEAD" />
+    <None Include=".git\refs\heads\main" />
+    <None Include=".git\refs\remotes\origin\HEAD" />
+    <None Include=".git\refs\remotes\origin\main" />
+    <None Include=".vs\blood-raw-5\v17\.suo" />
+    <None Include=".vs\VSWorkspaceState.json" />
+    <None Include="IconMod.pdn" />
+    <None Include="mod.json" />
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include=".git\ms-persist.xml" />
+    <Content Include="IconMod.png" />
+    <Content Include="icon_history\1.png" />
+    <Content Include="icon_history\2.png" />
+    <Content Include="icon_history\3.png" />
+    <Content Include="sounds\makarov_shot.wav" />
+    <Content Include="sounds\makarov_shot_2.wav" />
+    <Content Include="sounds\makarov_shot_3.wav" />
+    <Content Include="sounds\makarov_shot_4.wav" />
+    <Content Include="sounds\shhhhh_piiip.wav" />
+    <Content Include="sprites\a.png" />
+    <Content Include="sprites\AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.png" />
+    <Content Include="sprites\ak.png" />
+    <Content Include="sprites\AK47.png" />
+    <Content Include="sprites\AK47_1.png" />
+    <Content Include="sprites\AK47_2.png" />
+    <Content Include="sprites\anchor.png" />
+    <Content Include="sprites\atomicbomb.png" />
+    <Content Include="sprites\axe.png" />
+    <Content Include="sprites\axehead.png" />
+    <Content Include="sprites\axehead_col.png" />
+    <Content Include="sprites\axe_col.png" />
+    <Content Include="sprites\axe_col_really.png" />
+    <Content Include="sprites\Balls1.png" />
+    <Content Include="sprites\Balls2.png" />
+    <Content Include="sprites\Balls3.png" />
+    <Content Include="sprites\Balls4.png" />
+    <Content Include="sprites\Balls5.png" />
+    <Content Include="sprites\Balls6.png" />
+    <Content Include="sprites\Balls7.png" />
+    <Content Include="sprites\Balls8.png" />
+    <Content Include="sprites\Balls9.png" />
+    <Content Include="sprites\ball_1.png" />
+    <Content Include="sprites\ball_2.png" />
+    <Content Include="sprites\ball_3.png" />
+    <Content Include="sprites\ball_4.png" />
+    <Content Include="sprites\balonbluden.png" />
+    <Content Include="sprites\balonbrick.png" />
+    <Content Include="sprites\baloncyber.png" />
+    <Content Include="sprites\baloncyber_glow.png" />
+    <Content Include="sprites\balonface.png" />
+    <Content Include="sprites\balongold.png" />
+    <Content Include="sprites\balonpttr.png" />
+    <Content Include="sprites\balonwhite.png" />
+    <Content Include="sprites\Barrels.png" />
+    <Content Include="sprites\barselona.png" />
+    <Content Include="sprites\baseball.png" />
+    <Content Include="sprites\baseballiron.png" />
+    <Content Include="sprites\BasketBalls5.png" />
+    <Content Include="sprites\BasketBalls8.png" />
+    <Content Include="sprites\bat.png" />
+    <Content Include="sprites\battery.png" />
+    <Content Include="sprites\batteryMask.png" />
+    <Content Include="sprites\beer.png" />
+    <Content Include="sprites\Berreta.png" />
+    <Content Include="sprites\Berreta_addition.png" />
+    <Content Include="sprites\bit.png" />
+    <Content Include="sprites\blita.png" />
+    <Content Include="sprites\bluehernya.png" />
+    <Content Include="sprites\botlana.png" />
+    <Content Include="sprites\botlana_outline.png" />
+    <Content Include="sprites\bylova.png" />
+    <Content Include="sprites\bylova1.png" />
+    <Content Include="sprites\casing.png" />
+    <Content Include="sprites\COP.png" />
+    <Content Include="sprites\creeper.png" />
+    <Content Include="sprites\cristal.png" />
+    <Content Include="sprites\cristaldragolite.png" />
+    <Content Include="sprites\cristalic.png" />
+    <Content Include="sprites\Crossman.png" />
+    <Content Include="sprites\Crossman_addition.png" />
+    <Content Include="sprites\d.png" />
+    <Content Include="sprites\Dark revolver.png" />
+    <Content Include="sprites\datadisplay.png" />
+    <Content Include="sprites\DBShotgunButt.png" />
+    <Content Include="sprites\DBShotgun_col.png" />
+    <Content Include="sprites\DBShotgun_col_extra.png" />
+    <Content Include="sprites\DBShotgun_out.png" />
+    <Content Include="sprites\deagle.png" />
+    <Content Include="sprites\deagle_s.png" />
+    <Content Include="sprites\doctor.png" />
+    <Content Include="sprites\dragobrick.png" />
+    <Content Include="sprites\dragodig.png" />
+    <Content Include="sprites\dragodig_s.png" />
+    <Content Include="sprites\dumbbell.png" />
+    <Content Include="sprites\duragizerMask.png" />
+    <Content Include="sprites\durasel.png" />
+    <Content Include="sprites\dyadya vanya.png" />
+    <Content Include="sprites\dyadya vanya_saved.png" />
+    <Content Include="sprites\dynamite.png" />
+    <Content Include="sprites\d_out.png" />
+    <Content Include="sprites\d_s.png" />
+    <Content Include="sprites\emptysyringe.png" />
+    <Content Include="sprites\endoskeleton.png" />
+    <Content Include="sprites\energizer.png" />
+    <Content Include="sprites\epic_knife.png" />
+    <Content Include="sprites\fatknife.png" />
+    <Content Include="sprites\fe_outline.png" />
+    <Content Include="sprites\Fire_extinguisher.png" />
+    <Content Include="sprites\Fire_extinguisher1.png" />
+    <Content Include="sprites\Fire_extinguisher2.png" />
+    <Content Include="sprites\Five Seven.png" />
+    <Content Include="sprites\Five Seven_addition.png" />
+    <Content Include="sprites\flatskin.png" />
+    <Content Include="sprites\FleshBody.png" />
+    <Content Include="sprites\Football.png" />
+    <Content Include="sprites\funny\%3b%29.png" />
+    <Content Include="sprites\funny\bloom.png" />
+    <Content Include="sprites\funny\woowz_coding.png" />
+    <Content Include="sprites\funny\zooi_razoblochenie.png" />
+    <Content Include="sprites\gameball.png" />
+    <Content Include="sprites\gameball1.png" />
+    <Content Include="sprites\gameball3.png" />
+    <Content Include="sprites\garrysmod.png" />
+    <Content Include="sprites\gitler.png" />
+    <Content Include="sprites\gleck.png" />
+    <Content Include="sprites\gleck_out.png" />
+    <Content Include="sprites\gleck_s.png" />
+    <Content Include="sprites\Glock16.png" />
+    <Content Include="sprites\Glock16_addition.png" />
+    <Content Include="sprites\glop.png" />
+    <Content Include="sprites\glop_out.png" />
+    <Content Include="sprites\glop_s.png" />
+    <Content Include="sprites\gorse.png" />
+    <Content Include="sprites\gorsemeat.png" />
+    <Content Include="sprites\gorseskeleton.png" />
+    <Content Include="sprites\go_make_new_peoples.png" />
+    <Content Include="sprites\greenbrick.png" />
+    <Content Include="sprites\greendick.png" />
+    <Content Include="sprites\greendick_s.png" />
+    <Content Include="sprites\greenolite.png" />
+    <Content Include="sprites\hammer.png" />
+    <Content Include="sprites\hammmmmmmmmmmmer.png" />
+    <Content Include="sprites\hammmmmmmmmmmmer_col.png" />
+    <Content Include="sprites\ham_col.png" />
+    <Content Include="sprites\HehGoDrinkTea.png" />
+    <Content Include="sprites\Hi Point.png" />
+    <Content Include="sprites\Hi Point_addition.png" />
+    <Content Include="sprites\icon\0.png" />
+    <Content Include="sprites\icon\abebe.png" />
+    <Content Include="sprites\icon\ak47.png" />
+    <Content Include="sprites\icon\animatronik.png" />
+    <Content Include="sprites\icon\arma.png" />
+    <Content Include="sprites\icon\ass.png" />
+    <Content Include="sprites\icon\atumiusbombus.png" />
+    <Content Include="sprites\icon\audio_2023-04-13_16-13-01.png" />
+    <Content Include="sprites\icon\axe.png" />
+    <Content Include="sprites\icon\balonpropan.png" />
+    <Content Include="sprites\icon\barrelition.png" />
+    <Content Include="sprites\icon\barrelitionplastition.png" />
+    <Content Include="sprites\icon\batman.png" />
+    <Content Include="sprites\icon\battery.png" />
+    <Content Include="sprites\icon\batteryold.png" />
+    <Content Include="sprites\icon\blood_packet.png" />
+    <Content Include="sprites\icon\bog.png" />
+    <Content Include="sprites\icon\bols.png" />
+    <Content Include="sprites\icon\cloths.png" />
+    <Content Include="sprites\icon\constructorGelo.png" />
+    <Content Include="sprites\icon\cop.png" />
+    <Content Include="sprites\icon\crystal.png" />
+    <Content Include="sprites\icon\cyberpank.png" />
+    <Content Include="sprites\icon\debug.png" />
+    <Content Include="sprites\icon\debug1.png" />
+    <Content Include="sprites\icon\debug2.png" />
+    <Content Include="sprites\icon\debug3.png" />
+    <Content Include="sprites\icon\debug4.png" />
+    <Content Include="sprites\icon\debug5.png" />
+    <Content Include="sprites\icon\dig.png" />
+    <Content Include="sprites\icon\drink_beer.png" />
+    <Content Include="sprites\icon\drugs.png" />
+    <Content Include="sprites\icon\drugs_real.png" />
+    <Content Include="sprites\icon\drug_maker.png" />
+    <Content Include="sprites\icon\drug_maker_jr.png" />
+    <Content Include="sprites\icon\echkalibur.png" />
+    <Content Include="sprites\icon\empty_bottle.png" />
+    <Content Include="sprites\icon\empty_packet.png" />
+    <Content Include="sprites\icon\empty_syringe.png" />
+    <Content Include="sprites\icon\erherhsrknyerljgvsleiiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbsernserseh.png" />
+    <Content Include="sprites\icon\error.png" />
+    <Content Include="sprites\icon\fartknife.png" />
+    <Content Include="sprites\icon\firextutler.png" />
+    <Content Include="sprites\icon\gavaiskaya_pizza.png" />
+    <Content Include="sprites\icon\genadiygorin.png" />
+    <Content Include="sprites\icon\germany.png" />
+    <Content Include="sprites\icon\gleck.png" />
+    <Content Include="sprites\icon\headexplodus.png" />
+    <Content Include="sprites\icon\homo.png" />
+    <Content Include="sprites\icon\homosapien.png" />
+    <Content Include="sprites\icon\homosapien2.png" />
+    <Content Include="sprites\icon\homosapien3.png" />
+    <Content Include="sprites\icon\icon.png" />
+    <Content Include="sprites\icon\icon_new.png" />
+    <Content Include="sprites\icon\jar.png" />
+    <Content Include="sprites\icon\knifaknuf.png" />
+    <Content Include="sprites\icon\m1.png" />
+    <Content Include="sprites\icon\m16.png" />
+    <Content Include="sprites\icon\madnesscombat.png" />
+    <Content Include="sprites\icon\Makereal.png" />
+    <Content Include="sprites\icon\mamaaaaaaaaa.png" />
+    <Content Include="sprites\icon\mass1.png" />
+    <Content Include="sprites\icon\mass2.png" />
+    <Content Include="sprites\icon\mass3.png" />
+    <Content Include="sprites\icon\mass4.png" />
+    <Content Include="sprites\icon\mass5.png" />
+    <Content Include="sprites\icon\mass6.png" />
+    <Content Include="sprites\icon\metal_and_rock_batman.png" />
+    <Content Include="sprites\icon\metal_gear.png" />
+    <Content Include="sprites\icon\meza.png" />
+    <Content Include="sprites\icon\monitorkypitvnerekhtebesplatno.png" />
+    <Content Include="sprites\icon\mp4.png" />
+    <Content Include="sprites\icon\no_icon.png" />
+    <Content Include="sprites\icon\NO_MY_BLOOD.png" />
+    <Content Include="sprites\icon\overlay.png" />
+    <Content Include="sprites\icon\pavel.png" />
+    <Content Include="sprites\icon\png.png" />
+    <Content Include="sprites\icon\ppsh.png" />
+    <Content Include="sprites\icon\rad.png" />
+    <Content Include="sprites\icon\rad2.png" />
+    <Content Include="sprites\icon\radiationeyebomb.png" />
+    <Content Include="sprites\icon\random.png" />
+    <Content Include="sprites\icon\revolution.png" />
+    <Content Include="sprites\icon\rod.png" />
+    <Content Include="sprites\icon\russian.png" />
+    <Content Include="sprites\icon\rustgame.png" />
+    <Content Include="sprites\icon\sanktpeterburg.png" />
+    <Content Include="sprites\icon\sfi.png" />
+    <Content Include="sprites\icon\shish.png" />
+    <Content Include="sprites\icon\shotgun.png" />
+    <Content Include="sprites\icon\Stickstuk.png" />
+    <Content Include="sprites\icon\stukstuk.png" />
+    <Content Include="sprites\icon\sus.png" />
+    <Content Include="sprites\icon\SWEP.png" />
+    <Content Include="sprites\icon\tea.png" />
+    <Content Include="sprites\icon\vanya.png" />
+    <Content Include="sprites\icon\vectorm249g1.png" />
+    <Content Include="sprites\icon\woody.png" />
+    <Content Include="sprites\icon\world_of_war_craft.png" />
+    <Content Include="sprites\icon\xcvzbhdghjhjyg.png" />
+    <Content Include="sprites\icon\yacor.png" />
+    <Content Include="sprites\icon\yey_shot_in_school.png" />
+    <Content Include="sprites\icon\zombiekiller.png" />
+    <Content Include="sprites\image.png" />
+    <Content Include="sprites\jar.png" />
+    <Content Include="sprites\jar_outline.png" />
+    <Content Include="sprites\jopa.png" />
+    <Content Include="sprites\Knife #178.png" />
+    <Content Include="sprites\Knife.png" />
+    <Content Include="sprites\knife0.png" />
+    <Content Include="sprites\Kolibri.png" />
+    <Content Include="sprites\LargeHammer.png" />
+    <Content Include="sprites\Longpig.png" />
+    <Content Include="sprites\lsd.png" />
+    <Content Include="sprites\Luger.png" />
+    <Content Include="sprites\m16.png" />
+    <Content Include="sprites\m16a2.png" />
+    <Content Include="sprites\M1911.png" />
+    <Content Include="sprites\M1911_addition.png" />
+    <Content Include="sprites\M1Garand.png" />
+    <Content Include="sprites\Man.png" />
+    <Content Include="sprites\Man_new_world.png" />
+    <Content Include="sprites\Man_new_world10.png" />
+    <Content Include="sprites\Man_new_world2.png" />
+    <Content Include="sprites\Man_new_world3.png" />
+    <Content Include="sprites\Man_new_world4.png" />
+    <Content Include="sprites\Man_new_world5.png" />
+    <Content Include="sprites\Man_new_world6.png" />
+    <Content Include="sprites\Man_new_world7.png" />
+    <Content Include="sprites\Man_new_world8.png" />
+    <Content Include="sprites\Man_new_world9.png" />
+    <Content Include="sprites\Man_zombie.png" />
+    <Content Include="sprites\Mauser.png" />
+    <Content Include="sprites\Meat.png" />
+    <Content Include="sprites\metalbarrel.png" />
+    <Content Include="sprites\metalicbarel.png" />
+    <Content Include="sprites\metaliciohameruso.png" />
+    <Content Include="sprites\metalman.png" />
+    <Content Include="sprites\MGarand.png" />
+    <Content Include="sprites\MNW_boots_0.png" />
+    <Content Include="sprites\MNW_boots_1.png" />
+    <Content Include="sprites\MNW_boots_10.png" />
+    <Content Include="sprites\MNW_boots_11.png" />
+    <Content Include="sprites\MNW_boots_12.png" />
+    <Content Include="sprites\MNW_boots_13.png" />
+    <Content Include="sprites\MNW_boots_14.png" />
+    <Content Include="sprites\MNW_boots_15.png" />
+    <Content Include="sprites\MNW_boots_2.png" />
+    <Content Include="sprites\MNW_boots_3.png" />
+    <Content Include="sprites\MNW_boots_4.png" />
+    <Content Include="sprites\MNW_boots_5.png" />
+    <Content Include="sprites\MNW_boots_6.png" />
+    <Content Include="sprites\MNW_boots_7.png" />
+    <Content Include="sprites\MNW_boots_8.png" />
+    <Content Include="sprites\MNW_boots_9.png" />
+    <Content Include="sprites\MNW_extra_0.png" />
+    <Content Include="sprites\MNW_extra_1.png" />
+    <Content Include="sprites\MNW_extra_10.png" />
+    <Content Include="sprites\MNW_extra_11.png" />
+    <Content Include="sprites\MNW_extra_12.png" />
+    <Content Include="sprites\MNW_extra_13.png" />
+    <Content Include="sprites\MNW_extra_14.png" />
+    <Content Include="sprites\MNW_extra_15.png" />
+    <Content Include="sprites\MNW_extra_16.png" />
+    <Content Include="sprites\MNW_extra_17.png" />
+    <Content Include="sprites\MNW_extra_18.png" />
+    <Content Include="sprites\MNW_extra_19.png" />
+    <Content Include="sprites\MNW_extra_2.png" />
+    <Content Include="sprites\MNW_extra_3.png" />
+    <Content Include="sprites\MNW_extra_4.png" />
+    <Content Include="sprites\MNW_extra_5.png" />
+    <Content Include="sprites\MNW_extra_6.png" />
+    <Content Include="sprites\MNW_extra_7.png" />
+    <Content Include="sprites\MNW_extra_8.png" />
+    <Content Include="sprites\MNW_extra_9.png" />
+    <Content Include="sprites\MNW_eye_0.png" />
+    <Content Include="sprites\MNW_eye_1.png" />
+    <Content Include="sprites\MNW_eye_2.png" />
+    <Content Include="sprites\MNW_eye_3.png" />
+    <Content Include="sprites\MNW_eye_4.png" />
+    <Content Include="sprites\MNW_eye_5.png" />
+    <Content Include="sprites\MNW_eye_6.png" />
+    <Content Include="sprites\MNW_eye_7.png" />
+    <Content Include="sprites\MNW_hair_0.png" />
+    <Content Include="sprites\MNW_hair_1.png" />
+    <Content Include="sprites\MNW_hair_10.png" />
+    <Content Include="sprites\MNW_hair_11.png" />
+    <Content Include="sprites\MNW_hair_12.png" />
+    <Content Include="sprites\MNW_hair_13.png" />
+    <Content Include="sprites\MNW_hair_14.png" />
+    <Content Include="sprites\MNW_hair_15.png" />
+    <Content Include="sprites\MNW_hair_16.png" />
+    <Content Include="sprites\MNW_hair_17.png" />
+    <Content Include="sprites\MNW_hair_18.png" />
+    <Content Include="sprites\MNW_hair_19.png" />
+    <Content Include="sprites\MNW_hair_2.png" />
+    <Content Include="sprites\MNW_hair_20.png" />
+    <Content Include="sprites\MNW_hair_21.png" />
+    <Content Include="sprites\MNW_hair_22.png" />
+    <Content Include="sprites\MNW_hair_23.png" />
+    <Content Include="sprites\MNW_hair_24.png" />
+    <Content Include="sprites\MNW_hair_25.png" />
+    <Content Include="sprites\MNW_hair_26.png" />
+    <Content Include="sprites\MNW_hair_27.png" />
+    <Content Include="sprites\MNW_hair_3.png" />
+    <Content Include="sprites\MNW_hair_4.png" />
+    <Content Include="sprites\MNW_hair_5.png" />
+    <Content Include="sprites\MNW_hair_6.png" />
+    <Content Include="sprites\MNW_hair_7.png" />
+    <Content Include="sprites\MNW_hair_8.png" />
+    <Content Include="sprites\MNW_hair_9.png" />
+    <Content Include="sprites\MNW_pants_0.png" />
+    <Content Include="sprites\MNW_pants_1.png" />
+    <Content Include="sprites\MNW_pants_10.png" />
+    <Content Include="sprites\MNW_pants_11.png" />
+    <Content Include="sprites\MNW_pants_12.png" />
+    <Content Include="sprites\MNW_pants_13.png" />
+    <Content Include="sprites\MNW_pants_14.png" />
+    <Content Include="sprites\MNW_pants_15.png" />
+    <Content Include="sprites\MNW_pants_2.png" />
+    <Content Include="sprites\MNW_pants_3.png" />
+    <Content Include="sprites\MNW_pants_4.png" />
+    <Content Include="sprites\MNW_pants_5.png" />
+    <Content Include="sprites\MNW_pants_6.png" />
+    <Content Include="sprites\MNW_pants_7.png" />
+    <Content Include="sprites\MNW_pants_8.png" />
+    <Content Include="sprites\MNW_pants_9.png" />
+    <Content Include="sprites\MNW_skin_0.png" />
+    <Content Include="sprites\MNW_skin_1.png" />
+    <Content Include="sprites\MNW_skin_10.png" />
+    <Content Include="sprites\MNW_skin_11.png" />
+    <Content Include="sprites\MNW_skin_12.png" />
+    <Content Include="sprites\MNW_skin_13.png" />
+    <Content Include="sprites\MNW_skin_14.png" />
+    <Content Include="sprites\MNW_skin_15.png" />
+    <Content Include="sprites\MNW_skin_16.png" />
+    <Content Include="sprites\MNW_skin_17.png" />
+    <Content Include="sprites\MNW_skin_18.png" />
+    <Content Include="sprites\MNW_skin_19.png" />
+    <Content Include="sprites\MNW_skin_2.png" />
+    <Content Include="sprites\MNW_skin_20.png" />
+    <Content Include="sprites\MNW_skin_21.png" />
+    <Content Include="sprites\MNW_skin_22.png" />
+    <Content Include="sprites\MNW_skin_23.png" />
+    <Content Include="sprites\MNW_skin_24.png" />
+    <Content Include="sprites\MNW_skin_3.png" />
+    <Content Include="sprites\MNW_skin_4.png" />
+    <Content Include="sprites\MNW_skin_5.png" />
+    <Content Include="sprites\MNW_skin_6.png" />
+    <Content Include="sprites\MNW_skin_7.png" />
+    <Content Include="sprites\MNW_skin_8.png" />
+    <Content Include="sprites\MNW_skin_9.png" />
+    <Content Include="sprites\MNW_top_0.png" />
+    <Content Include="sprites\MNW_top_1.png" />
+    <Content Include="sprites\MNW_top_10.png" />
+    <Content Include="sprites\MNW_top_11.png" />
+    <Content Include="sprites\MNW_top_12.png" />
+    <Content Include="sprites\MNW_top_13.png" />
+    <Content Include="sprites\MNW_top_14.png" />
+    <Content Include="sprites\MNW_top_15.png" />
+    <Content Include="sprites\MNW_top_16.png" />
+    <Content Include="sprites\MNW_top_17.png" />
+    <Content Include="sprites\MNW_top_18.png" />
+    <Content Include="sprites\MNW_top_19.png" />
+    <Content Include="sprites\MNW_top_2.png" />
+    <Content Include="sprites\MNW_top_20.png" />
+    <Content Include="sprites\MNW_top_21.png" />
+    <Content Include="sprites\MNW_top_22.png" />
+    <Content Include="sprites\MNW_top_23.png" />
+    <Content Include="sprites\MNW_top_24.png" />
+    <Content Include="sprites\MNW_top_25.png" />
+    <Content Include="sprites\MNW_top_26.png" />
+    <Content Include="sprites\MNW_top_27.png" />
+    <Content Include="sprites\MNW_top_28.png" />
+    <Content Include="sprites\MNW_top_29.png" />
+    <Content Include="sprites\MNW_top_3.png" />
+    <Content Include="sprites\MNW_top_30.png" />
+    <Content Include="sprites\MNW_top_31.png" />
+    <Content Include="sprites\MNW_top_32.png" />
+    <Content Include="sprites\MNW_top_4.png" />
+    <Content Include="sprites\MNW_top_5.png" />
+    <Content Include="sprites\MNW_top_6.png" />
+    <Content Include="sprites\MNW_top_7.png" />
+    <Content Include="sprites\MNW_top_8.png" />
+    <Content Include="sprites\MNW_top_9.png" />
+    <Content Include="sprites\MNW_trusi_0.png" />
+    <Content Include="sprites\MNW_trusi_1.png" />
+    <Content Include="sprites\MNW_trusi_2.png" />
+    <Content Include="sprites\MNW_trusi_3.png" />
+    <Content Include="sprites\MNW_trusi_4.png" />
+    <Content Include="sprites\monitorASIS.png" />
+    <Content Include="sprites\morgenpiches.png" />
+    <Content Include="sprites\mp.png" />
+    <Content Include="sprites\mp3.png" />
+    <Content Include="sprites\mp4.png" />
+    <Content Include="sprites\mp_col.png" />
+    <Content Include="sprites\mujik.png" />
+    <Content Include="sprites\my_dog_name_is_jaycee.png" />
+    <Content Include="sprites\natural_scherbewerfer.png" />
+    <Content Include="sprites\newSword.png" />
+    <Content Include="sprites\newswordold.png" />
+    <Content Include="sprites\new\human\skin.png" />
+    <Content Include="sprites\new\human\skin1_arm_bottom.png" />
+    <Content Include="sprites\new\human\skin1_arm_bottom_back.png" />
+    <Content Include="sprites\new\human\skin1_arm_middle.png" />
+    <Content Include="sprites\new\human\skin1_arm_middle_back.png" />
+    <Content Include="sprites\new\human\skin1_arm_top.png" />
+    <Content Include="sprites\new\human\skin1_arm_top_back.png" />
+    <Content Include="sprites\new\human\skin1_body_bottom.png" />
+    <Content Include="sprites\new\human\skin1_body_middle.png" />
+    <Content Include="sprites\new\human\skin1_body_top.png" />
+    <Content Include="sprites\new\human\skin1_head.png" />
+    <Content Include="sprites\new\human\skin1_leg_bottom.png" />
+    <Content Include="sprites\new\human\skin1_leg_middle.png" />
+    <Content Include="sprites\new\human\skin1_leg_top.png" />
+    <Content Include="sprites\nikto_ne_ysnet.png" />
+    <Content Include="sprites\NOVIY_BALLON_S_GELIEM.png" />
+    <Content Include="sprites\P8S.png" />
+    <Content Include="sprites\P8S_addition.png" />
+    <Content Include="sprites\packet.png" />
+    <Content Include="sprites\packet_outline.png" />
+    <Content Include="sprites\PavkaLakar.png" />
+    <Content Include="sprites\PavkaLakar_v_golubom_navernoe_gay.png" />
+    <Content Include="sprites\pavka_moryak.png" />
+    <Content Include="sprites\peopleMEAT.png" />
+    <Content Include="sprites\peopleSKELETON.png" />
+    <Content Include="sprites\petergriffin.png" />
+    <Content Include="sprites\picsis.png" />
+    <Content Include="sprites\picsismeat.png" />
+    <Content Include="sprites\picsisskeleton.png" />
+    <Content Include="sprites\plasticbarrel.png" />
+    <Content Include="sprites\PM.png" />
+    <Content Include="sprites\pmm.png" />
+    <Content Include="sprites\pmm_bolt.png" />
+    <Content Include="sprites\pmm_col.png" />
+    <Content Include="sprites\pmm_out.png" />
+    <Content Include="sprites\PM_addition.png" />
+    <Content Include="sprites\PPSH.png" />
+    <Content Include="sprites\PPSH_1.png" />
+    <Content Include="sprites\PPSH_2.png" />
+    <Content Include="sprites\PSD.png" />
+    <Content Include="sprites\PSD_addition.png" />
+    <Content Include="sprites\pSkin.png" />
+    <Content Include="sprites\rectangularcollision.png" />
+    <Content Include="sprites\redepicanchor.png" />
+    <Content Include="sprites\Revolver.png" />
+    <Content Include="sprites\Revolver_gold.png" />
+    <Content Include="sprites\rick.png" />
+    <Content Include="sprites\rock.png" />
+    <Content Include="sprites\Rod.png" />
+    <Content Include="sprites\rust.png" />
+    <Content Include="sprites\scherbewerfer.png" />
+    <Content Include="sprites\Scientist.png" />
+    <Content Include="sprites\scyberscherbenwerfer2077.png" />
+    <Content Include="sprites\shit.png" />
+    <Content Include="sprites\Short Revolver.png" />
+    <Content Include="sprites\shotgun.png" />
+    <Content Include="sprites\shotgun_col.png" />
+    <Content Include="sprites\shotgun_kolumb_col.png" />
+    <Content Include="sprites\shotgun_KOLYMBAYN.png" />
+    <Content Include="sprites\shotgun_old.png" />
+    <Content Include="sprites\Sig Sauer.png" />
+    <Content Include="sprites\Sig Sauer_addition.png" />
+    <Content Include="sprites\singleLight.png" />
+    <Content Include="sprites\singleLightMask.png" />
+    <Content Include="sprites\Skala.png" />
+    <Content Include="sprites\Skala_rat.png" />
+    <Content Include="sprites\Skeleton.png" />
+    <Content Include="sprites\Skeletron.png" />
+    <Content Include="sprites\Skinton.png" />
+    <Content Include="sprites\stick.png" />
+    <Content Include="sprites\stick_omg.png" />
+    <Content Include="sprites\swab.png" />
+    <Content Include="sprites\swep_swep_swep_swep.png" />
+    <Content Include="sprites\Taurus.png" />
+    <Content Include="sprites\Taurus_addition.png" />
+    <Content Include="sprites\TEC9.png" />
+    <Content Include="sprites\TEC9_addition.png" />
+    <Content Include="sprites\terminator.png" />
+    <Content Include="sprites\terminator_skelet.png" />
+    <Content Include="sprites\terminator_skelet_red.png" />
+    <Content Include="sprites\thum.png" />
+    <Content Include="sprites\Tokarev.png" />
+    <Content Include="sprites\Tokarev_addition.png" />
+    <Content Include="sprites\Tomato.png" />
+    <Content Include="sprites\Tomato_rat.png" />
+    <Content Include="sprites\Vector.png" />
+    <Content Include="sprites\vector_half_life.png" />
+    <Content Include="sprites\vodka.png" />
+    <Content Include="sprites\voenkomat.png" />
+    <Content Include="sprites\weight_mass_100000kg.png" />
+    <Content Include="sprites\weight_mass_100000kg_col.png" />
+    <Content Include="sprites\weight_mass_10000kg.png" />
+    <Content Include="sprites\weight_mass_10000kg_col.png" />
+    <Content Include="sprites\weight_mass_1000kg.png" />
+    <Content Include="sprites\weight_mass_100kg.png" />
+    <Content Include="sprites\weight_mass_10kg.png" />
+    <Content Include="sprites\weight_mass_1gram.png" />
+    <Content Include="sprites\weight_mass_1kg.png" />
+    <Content Include="sprites\wodk.png" />
+    <Content Include="sprites\wolter_put_your_dick_away_wolter_I_dont_want_make_you_sex_right_now.png" />
+    <Content Include="sprites\woodMEAT.png" />
+    <Content Include="sprites\woodSKELETON.png" />
+    <Content Include="sprites\woodSKIN.png" />
+    <Content Include="sprites\woowz_new.png" />
+    <Content Include="sprites\woowz_new2.png" />
+    <Content Include="sprites\woowz_new3.png" />
+    <Content Include="sprites\yellowawfulbob.png" />
+    <Content Include="sprites\yellowawfulbob_col.png" />
+    <Content Include="sprites\zombie.png" />
+    <Content Include="sprites\zombie2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BestModEver.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include=".git\objects\info\" />
+    <Folder Include=".git\refs\tags\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSHARP.Targets" />
+  <ProjectExtensions>
+    <VisualStudio AllowExistingFolder="true" />
+  </ProjectExtensions>
+</Project>
