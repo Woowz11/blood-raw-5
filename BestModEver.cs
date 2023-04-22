@@ -7,14 +7,16 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+//using Steamworks;
+//using Steamworks.Data;
+using System.Text;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 //using UnityEngine.CoreModule;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-//using Steamworks;
-//using Steamworks.Data;
 #endregion
 
 namespace Bloodraw
@@ -31,9 +33,14 @@ namespace Bloodraw
     {
         public static void OnLoad()
         {
-            if (!Directory.Exists(@"Mods\\WOOWZ11\\BloodRaw5"))
+            string Path = @"Mods\\WOOWZ11\\BloodRaw5";
+            if (!Directory.Exists(Path))
             {
-                Directory.CreateDirectory(@"Mods\\WOOWZ11\\BloodRaw5");
+                Directory.CreateDirectory(Path);
+            }
+            if (Directory.Exists(Path))
+            {
+                System.IO.File.WriteAllText(Path + "\\config.txt", "hello world!");
             }
         }
         private static string ModPrefix = " <color=#FF2100>-BR5</color>";
@@ -110,6 +117,7 @@ namespace Bloodraw
                         for (int i = 0; i < Instance.GetComponent<PersonBehaviour>().Limbs.Length; i++)
                         {
                             Instance.GetComponent<PersonBehaviour>().Limbs[i].gameObject.GetOrAddComponent<BloodEye_Tag>();
+                            Instance.GetComponent<PersonBehaviour>().Limbs[i].gameObject.GetOrAddComponent<BloodEye_AutoLimbReposition>();
                         }
                     }
                 }
@@ -454,12 +462,12 @@ namespace Bloodraw
             CreateNewLiquidMix("BLOOD", "BLRAW_CANCER_HEART", "BLRAW_CANCER_BRAIN", 0.005f);
             CreateNewLiquidMix("BLOOD", "BLRAW_CANCER_HEART", "BLRAW_CANCER_BLOOD", 0.005f);
             CreateNewLiquidMix("BLOOD", "BLRAW_CANCER_HEART", "BLRAW_CANCER_SKIN", 0.005f);
-            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_HEART", 0.01f);
-            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_BLOOD", 0.01f);
-            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_SKIN", 0.01f);
-            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_LUNGS", 0.01f);
-            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_BONES", 0.01f);
-            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_BRAIN", 0.01f);
+            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_HEART", 0.1f);
+            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_BLOOD", 0.1f);
+            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_SKIN", 0.1f);
+            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_LUNGS", 0.1f);
+            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_BONES", 0.1f);
+            CreateNewLiquidMix("BLOOD", "TRITIUM", "BLRAW_CANCER_BRAIN", 0.1f);
             CreateNewLiquidMix("BLOOD", "BLRAW_WASTE_LIQUID", "BLRAW_CANCER_HEART", 0.05f);
             CreateNewLiquidMix("BLOOD", "BLRAW_WASTE_LIQUID", "BLRAW_CANCER_BLOOD", 0.05f);
             CreateNewLiquidMix("BLOOD", "BLRAW_WASTE_LIQUID", "BLRAW_CANCER_SKIN", 0.05f);
@@ -531,7 +539,7 @@ namespace Bloodraw
 
             ModAPIRegister(
                 "Yellow Atom Bomb",
-                "From <color=yellow>[Old Blood Eye 1]",
+                "Drawn by <color=green>Woowz11 <color=yellow>[Old Blood Eye 1]",
                 "2.5_zatombomb_yellow",
                 "Atom Bomb",
                 "Old Blood Eye",
@@ -540,7 +548,7 @@ namespace Bloodraw
             {
 
                 UnityEngine.Object.Destroy(Instance.GetComponent<RandomSpriteBehaviour>());
-                Instance.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/yellowawfulbob.png");
+                BloodEye.Make_new_collider(Instance, ModAPI.LoadSprite("sprites/yellowawfulbob.png"), ModAPI.LoadSprite("sprites/yellowawfulbob_col.png", 10f));
                 UnityEngine.Object.Destroy(Instance.GetComponent<FlaskBehaviour>());
 
             });
@@ -1358,7 +1366,7 @@ namespace Bloodraw
                         ModAPI.LoadSprite("sprites/balonpttr.png"),
                         ModAPI.LoadSprite("sprites/balonwhite.png"),
                         ModAPI.LoadSprite("sprites/garrysmod.png"),
-                        ModAPI.LoadSprite("sprites/NOVIY_BALLON_S_GELIEM.png"),
+                        ModAPI.LoadSprite("sprites/NOVIY_BALLON_S_GELIEM.png"),/*fix bug (don't showing when spawned)*/
 
                        };
 
@@ -2142,7 +2150,7 @@ namespace Bloodraw
                 Instance.transform.Find("Text").GetComponent<TextMeshPro>().richText = true;
 
                 var Light = ModAPI.CreateLight(Instance.transform, Color.white);
-                var BEDC = Light.AddComponent<BloodEye_DisplayColor>();
+                var BEDC = Light.gameObject.AddComponent<BloodEye_DisplayColor>();
                 BEDC.Light = Light;
                 BEDC.TMP = Instance.transform.Find("Text").GetComponent<TextMeshPro>();
 
@@ -2497,6 +2505,7 @@ namespace Bloodraw
                 Instance.GetComponent<PhysicalBehaviour>().InitialMass = 1f;
                 Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 1f;
                 Instance.AddComponent<MakeArmHingeRotation>();
+                Instance.GetComponent<Rigidbody2D>().centerOfMass = new Vector2(0, 0.285f);
             });
 
             ModAPIRegister(
@@ -2512,6 +2521,7 @@ namespace Bloodraw
                 Instance.GetComponent<PhysicalBehaviour>().InitialMass = 2f;
                 Instance.GetComponent<PhysicalBehaviour>().TrueInitialMass = 2f;
                 Instance.AddComponent<MakeArmHingeRotation>();
+                Instance.GetComponent<Rigidbody2D>().centerOfMass = new Vector2(0, 0.455f);
             });
 
             ModAPIRegister(
@@ -2695,14 +2705,14 @@ namespace Bloodraw
                 Instance.transform.Find("Text").GetComponent<TextMeshPro>().richText = true;
                 Instance.transform.Find("Text").gameObject.SetActive(true);
 
-                 var Light = ModAPI.CreateLight(Instance.transform, Color.white);
-                var BEDC = Light.AddComponent<BloodEye_DisplayColor>();
+                var Light = ModAPI.CreateLight(Instance.transform, Color.white);
+                var BEDC = Light.gameObject.AddComponent<BloodEye_DisplayColor>();
                 BEDC.Light = Light;
                 BEDC.TMP = Instance.transform.Find("Text").GetComponent<TextMeshPro>();
             });
 
             ModAPIRegister(
-                "Double Barrel Shotgun",
+                "TOZ BM-16",
                 "Drawn by <color=green>Woowz11\nGet From <color=#E1FFB5>[Ultimate Double Barrel Shotgun Mod]",
                 "1_shotgun_double",
                 "Shotgun",
@@ -2710,7 +2720,7 @@ namespace Bloodraw
                 "debug2",
                 (Instance) =>
             {
-                                int flip = 1;
+                int flip = 1;
                 if (Instance.transform.lossyScale.x < 0)
                 {
                     flip = -1;
@@ -3144,14 +3154,170 @@ namespace Bloodraw
             public LightSprite Light;
             public TextMeshPro TMP;
 
+            private string savedvalue;
             public void Update()
             {
-
+                if (TMP.text != savedvalue)
+                {
+                    savedvalue = TMP.text;
+                    UpdateLight(TMP.text);
+                }
             }
 
-            public void SetColorInLight()
+            public string RemoveRichText(string input)
             {
+                input = RemoveRichTextDynamicTag(input, "color");
 
+                input = RemoveRichTextTag(input, "b");
+                input = RemoveRichTextTag(input, "i");
+
+                input = RemoveRichTextDynamicTag(input, "align");
+                input = RemoveRichTextDynamicTag(input, "size");
+                input = RemoveRichTextDynamicTag(input, "cspace");
+                input = RemoveRichTextDynamicTag(input, "font");
+                input = RemoveRichTextDynamicTag(input, "indent");
+                input = RemoveRichTextDynamicTag(input, "line-height");
+                input = RemoveRichTextDynamicTag(input, "line-indent");
+                input = RemoveRichTextDynamicTag(input, "link");
+                input = RemoveRichTextDynamicTag(input, "margin");
+                input = RemoveRichTextDynamicTag(input, "margin-left");
+                input = RemoveRichTextDynamicTag(input, "margin-right");
+                input = RemoveRichTextDynamicTag(input, "mark");
+                input = RemoveRichTextDynamicTag(input, "mspace");
+                input = RemoveRichTextDynamicTag(input, "noparse");
+                input = RemoveRichTextDynamicTag(input, "nobr");
+                input = RemoveRichTextDynamicTag(input, "page");
+                input = RemoveRichTextDynamicTag(input, "pos");
+                input = RemoveRichTextDynamicTag(input, "space");
+                input = RemoveRichTextDynamicTag(input, "sprite index");
+                input = RemoveRichTextDynamicTag(input, "sprite name");
+                input = RemoveRichTextDynamicTag(input, "sprite");
+                input = RemoveRichTextDynamicTag(input, "style");
+                input = RemoveRichTextDynamicTag(input, "voffset");
+                input = RemoveRichTextDynamicTag(input, "width");
+
+                input = RemoveRichTextTag(input, "u");
+                input = RemoveRichTextTag(input, "s");
+                input = RemoveRichTextTag(input, "sup");
+                input = RemoveRichTextTag(input, "sub");
+                input = RemoveRichTextTag(input, "allcaps");
+                input = RemoveRichTextTag(input, "smallcaps");
+                input = RemoveRichTextTag(input, "uppercase");
+
+                return input;
+            }
+
+
+
+            private string RemoveRichTextDynamicTag(string input, string tag)
+            {
+                int index = -1;
+                while (true)
+                {
+                    index = input.IndexOf($"<{tag}=");
+                    if (index != -1)
+                    {
+                        int endIndex = input.Substring(index, input.Length - index).IndexOf('>');
+                        if (endIndex > 0)
+                            input = input.Remove(index, endIndex + 1);
+                        continue;
+                    }
+                    input = RemoveRichTextTag(input, tag, false);
+                    return input;
+                }
+            }
+            private static string RemoveRichTextTag(string input, string tag, bool isStart = true)
+            {
+                while (true)
+                {
+                    int index = input.IndexOf(isStart ? $"<{tag}>" : $"</{tag}>");
+                    if (index != -1)
+                    {
+                        input = input.Remove(index, 2 + tag.Length + (!isStart).GetHashCode());
+                        continue;
+                    }
+                    if (isStart)
+                        input = RemoveRichTextTag(input, tag, false);
+                    return input;
+                }
+            }
+
+            /*public string DeleteTextMeshProTags(string value)
+            {
+                Regex rich = new Regex(@"<[^>]*>");
+
+                if (rich.IsMatch(value))
+                {
+                    value = rich.Replace(value, string.Empty);
+                }
+                return value;
+            }*/
+
+            public float GetStringBrightness(string value)
+            {
+                value = RemoveRichText(value);
+                int CountChar0 = 0;
+                int CountChar0_25 = 0;
+                int CountChar0_5 = 0;
+                int CountChar0_75 = 0;
+                int CountChar1 = 0;
+                int CountAll = value.Count();
+
+                CountChar0 += value.Count(f => f == ' ');
+                CountChar0_25 += value.Count(f => f == '.');
+                CountChar0_25 += value.Count(f => f == ',');
+                CountChar0_25 += value.Count(f => f == "'".ToCharArray()[0]);
+                CountChar0_5 += value.Count(f => f == '"');
+                CountChar0_5 += value.Count(f => f == '-');
+                CountChar0_5 += value.Count(f => f == '_');
+                CountChar0_75 += value.Count(f => f == '=');
+                CountChar0_5 += value.Count(f => f == '|');
+                CountChar0_5 += value.Count(f => f == '+');
+                CountChar0_5 += value.Count(f => f == '!');
+                CountChar0_75 += value.Count(f => f == '?');
+                CountChar0_25 += value.Count(f => f == '`');
+                CountChar0_5 += value.Count(f => f == '*');
+                CountChar0_5 += value.Count(f => f == 'i');
+                CountChar0_75 += value.Count(f => f == 'I');
+                CountChar0_5 += value.Count(f => f == ';');
+                CountChar0_5 += value.Count(f => f == ':');
+                CountChar0_5 += value.Count(f => f == '[');
+                CountChar0_5 += value.Count(f => f == ']');
+                CountChar0_5 += value.Count(f => f == '(');
+                CountChar0_5 += value.Count(f => f == ')');
+                CountChar0_5 += value.Count(f => f == '{');
+                CountChar0_5 += value.Count(f => f == '}');
+                CountChar0_5 += value.Count(f => f == '/');
+                CountChar0_25 += value.Count(f => f == '^');
+                CountChar0_25 += value.Count(f => f == '~');
+                CountChar0_75 += value.Count(f => f == 'c');
+                CountChar0_75 += value.Count(f => f == 'C');
+                CountChar0_75 += value.Count(f => f == 'o');
+                CountChar0_75 += value.Count(f => f == 'O');
+                CountChar0_75 += value.Count(f => f == 'u');
+                CountChar0_75 += value.Count(f => f == 'U');
+                CountChar0_75 += value.Count(f => f == 'Y');
+                CountChar0_75 += value.Count(f => f == 'q');
+                CountChar0_75 += value.Count(f => f == 'Q');
+                CountChar0_5 += value.Count(f => f == 'l');
+                CountChar0_75 += value.Count(f => f == 'L');
+                CountChar0_75 += value.Count(f => f == 'î');/*Rus*/
+                CountChar0_75 += value.Count(f => f == 'Î');/*Rus*/
+                CountChar0_75 += value.Count(f => f == 'ñ');/*Rus*/
+                CountChar0_75 += value.Count(f => f == 'Ñ');/*Rus*/
+
+                CountChar1 = CountAll - (CountChar0 + CountChar0_25 + CountChar0_5 + CountChar0_75);
+                float LightBrightnessMax = 30;
+                float LightDivider = 10;
+                return Mathf.Clamp((CountChar1 + (CountChar0_75 * 0.75f) + (CountChar0_5 * 0.5f) + (CountChar0_25 * 0.25f)) / LightDivider, 0, LightBrightnessMax);
+            }
+
+            public void UpdateLight(string value)
+            {
+                float Brightness = GetStringBrightness(value);
+
+                Debug.Log("brig=" + Brightness + " ;NoRich=" + RemoveRichText(value));
+                Light.Brightness = Brightness;
             }
         }
 
@@ -3214,7 +3380,7 @@ namespace Bloodraw
                 {
                     if (this.gameObject.GetComponent<BloodEye_DoubleBarrelGunBehaviour>() != null)
                     {
-                        this.gameObject.GetComponent<FirearmBehaviour>().IgnoreUse = this.gameObject.GetComponent<BloodEye_DoubleBarrelGunBehaviour>().isBusy /*&& (PB.Wetness >= 0.1f ? true : false)*/;
+                        this.gameObject.GetComponent<FirearmBehaviour>().IgnoreUse = this.gameObject.GetComponent<BloodEye_DoubleBarrelGunBehaviour>().isBusy || (PB.Wetness >= 0.1f ? true : false);
                     }
                     else
                     {
@@ -3254,12 +3420,53 @@ namespace Bloodraw
             }
         }
 
+        public class BloodEye_AutoLimbReposition : MonoBehaviour
+        {
+            LimbBehaviour limb;
+            public Vector2 AnchorPosition;
+            public bool EnablePositioning;
+
+            private void Awake()
+            {
+                EnablePositioning = true;
+                limb = this.GetComponent<LimbBehaviour>();
+                StartCoroutine("Set");
+
+            }
+            IEnumerator Set()
+            {
+                yield return null;
+                AnchorPosition = limb.Joint.connectedAnchor;
+            }
+            private void Update()
+            {
+                if (limb.Joint && limb.Joint.autoConfigureConnectedAnchor && limb.Joint.connectedAnchor != AnchorPosition && EnablePositioning/* && RepositionSwitch.GlobalCondition*/ && Time.timeScale < 0.01f)
+                {
+                    Vector2 Displacement = limb.Joint.connectedBody.gameObject.transform.TransformPoint(AnchorPosition) - limb.Joint.connectedBody.gameObject.transform.TransformPoint(limb.Joint.connectedAnchor);
+                    this.transform.position = (Vector2)this.transform.position + Displacement;
+                }
+            }
+
+        }
+
         public class BloodEye_DataDisplay : MonoBehaviour
         {
             public TextMeshPro TMP;
+            public GameObject DataObject;
             public void Start()
             {
                 TMP.text = "Connect the wire to the display and the other object to find out some of its variables.";
+            }
+            public void FixedUpdate()
+            {
+                if (this.gameObject.GetComponent<UseWireBehaviour>() != null)
+                {
+                    this.gameObject.GetComponent<DistanceJoint2D>().connectedBody.gameObject;
+                }
+                if (DataObject != null)
+                {
+
+                }
             }
         }
 
@@ -3297,13 +3504,11 @@ namespace Bloodraw
                     Color oldcolor = this.gameObject.transform.Find("TextMeshPro Text").GetComponent<TextMeshProUGUI>().color;
 
                     int NotificationNumber = ((List<GameObject>)BloodEye.GetValue("notificationObjects", NCB)).IndexOf(this.gameObject) + 1;
-                    int NotificationMax = NCB.MaximumAllowedNotifications;
+                    int NotificationMax = (int)NCB.MaximumAllowedNotifications;
                     int InvertedNotificationMumber = NotificationMax - Mathf.Clamp(NotificationMax - (NotificationNumber - 1), 0, NotificationMax);
-                    Debug.Log(NotificationMax + ":" + NotificationNumber+"="+InvertedNotificationMumber);
-
-
-                    //Debug.Log(1 - Mathf.Clamp(NCB.MaximumAllowedNotifications - (((List<GameObject>)BloodEye.GetValue("notificationObjects", NCB)).IndexOf(this.gameObject) + 1), 0, NCB.MaximumAllowedNotifications) / NCB.MaximumAllowedNotifications);
-                    //this.gameObject.transform.Find("TextMeshPro Text").GetComponent<TextMeshProUGUI>().color = new Color(oldcolor.r, oldcolor.g, oldcolor.b, 1 - Mathf.Clamp(NCB.MaximumAllowedNotifications - (((List<GameObject>)BloodEye.GetValue("notificationObjects", NCB)).IndexOf(this.gameObject) + 1), 0, NCB.MaximumAllowedNotifications) / NCB.MaximumAllowedNotifications);
+                    Debug.Log(NotificationMax + ":" + NotificationNumber + "=" + InvertedNotificationMumber);
+                    float result = 1 - (NotificationMax / (InvertedNotificationMumber + 1));
+                    this.gameObject.transform.Find("TextMeshPro Text").GetComponent<TextMeshProUGUI>().color = new Color(oldcolor.r, oldcolor.g, oldcolor.b, result);
                 }
             }
         }
