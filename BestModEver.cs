@@ -8,6 +8,7 @@ using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 #endregion
 
@@ -21,15 +22,24 @@ namespace Bloodraw
         public Vector2 LocalPositionLiquidBottle = new Vector2(0, -0.0567f);
     }
 
-    public class Bloodraw
+    public static class Bloodraw
     {
         public static Type GetScriptFromDLL(string Path, string Class)
         {
             Path = ModAPI.Metadata.MetaLocation + "\\dll\\" + Path + ".dll";
             return (Type)Assembly.LoadFile(Path).GetType(Class);
         }
+
+        [Obsolete]
+        private static void OnDisable()
+        {
+            Debug.Log("TEST");
+        }
+
+        [Obsolete]
         public static void OnLoad()
         {
+            Debug.Log("BLOOD RAW 5 LOADED!");
             string Path = @"Mods\\WOOWZ11\\BloodRaw5";
             if (!Directory.Exists(Path))
             {
@@ -37,8 +47,13 @@ namespace Bloodraw
             }
             if (Directory.Exists(Path))
             {
-                System.IO.File.WriteAllText(Path + "\\config.txt", "hello world!");
+                string result = "Blood-Raw-V-Config";
+                string perenos = Environment.NewLine;
+                result = result + perenos + "Last Change [" + DateTime.Now.TimeOfDay + " (" + DateTime.Now.Date + ")]";
+
+                System.IO.File.WriteAllText(Path + "\\config.txt", result);
             }
+            OnLoad_Start();
         }
         private static string ModPrefix = " <color=#FF2100>-BR5</color>";
 
@@ -114,6 +129,13 @@ namespace Bloodraw
                     }
                     else
                     {
+                        foreach (LimbBehaviour limb in Instance.GetComponent<PersonBehaviour>().Limbs)
+                        {
+                            if (limb.RoughClassification == LimbBehaviour.BodyPart.Arms)
+                            {
+                                limb.gameObject.GetOrAddComponent<BloodEye_ArmToucherHuman>();
+                            }
+                        }
                         for (int i = 0; i < Instance.GetComponent<PersonBehaviour>().Limbs.Length; i++)
                         {
                             Instance.GetComponent<PersonBehaviour>().Limbs[i].gameObject.GetOrAddComponent<BloodEye_Tag>();
@@ -333,10 +355,24 @@ namespace Bloodraw
             return typ;
         }
 
+        public static void CopyPropertiesTo(this object fromObject, object toObject)
+        {
+            PropertyInfo[] toObjectProperties = toObject.GetType().GetProperties();
+            foreach (PropertyInfo propTo in toObjectProperties)
+            {
+                PropertyInfo propFrom = fromObject.GetType().GetProperty(propTo.Name);
+                if (propFrom != null && propFrom.CanWrite)
+                    propTo.SetValue(toObject, propFrom.GetValue(fromObject, null), null);
+            }
+        }
+
         public static object MakeNewPostProcessingGetSettings(object PostProcessing, string name, bool ExportPPES = false)
         {
-            var l = BloodEye.GetValue("settings", PostProcessing);
-            foreach (object PPES in (IList)l)
+            Debug.Log(PostProcessing);
+            Debug.Log(PostProcessing.GetType());
+
+            var l = BloodEye.GetValue("settings", PostProcessing.GetType());
+            foreach (Component PPES in (IList)l)
             {
                 Debug.Log(PPES.ToString());
                 if (PPES.ToString() == (name + "(Clone) (UnityEngine.Rendering.PostProcessing." + name + ")"))
@@ -345,9 +381,9 @@ namespace Bloodraw
                     if (ExportPPES)
                     {
                         Debug.Log("mocha");
-                        var test = ConvertStringToType("UnityEngine.Rendering.PostProcessing.PostProcessEffectSettings");
-                        Debug.Log("blood");
-                        return Convert.ChangeType(PPES,test);
+                        //PPES.
+                        //Debug.Log(PPES.GetType().BaseType.);
+                        return PPES.GetComponent(ConvertStringToType("UnityEngine.Rendering.PostProcessing.PostProcessSettings"));//PPES.GetType().BaseType;
                     }
                     else
                     {
@@ -361,12 +397,15 @@ namespace Bloodraw
 
         public static void ShowAllValuesInComponentDebugLog(object Com)
         {
-            if(Com!=null){
-            foreach (FieldInfo fi in Com.GetType().GetFields())
+            if (Com != null)
             {
-                System.Object obj = (System.Object)Com;
-                Debug.Log("SAVICDL: Object[" + Com.GetType().ToString() + "] Value[" + fi.Name + "] = " + fi.GetValue(obj).ToString());
-            }
+                Debug.Log(Com);
+                Debug.Log(Com.GetType().GetFields().Length);
+                foreach (FieldInfo fi in Com.GetType().GetFields())
+                {
+                    System.Object obj = (System.Object)Com;
+                    Debug.Log("SAVICDL: Object[" + Com + "] Value[" + fi.Name + "] = " + fi.GetValue(obj).ToString());
+                }
             }
             else
             {
@@ -383,7 +422,28 @@ namespace Bloodraw
                 if (script.ToString() == "post (UnityEngine.Rendering.PostProcessing.PostProcessVolume)")
                 {
                     var ppv_script = script;
-                    Debug.Log(1);
+                    var PPV = BloodEye.GetValue("m_InternalProfile", ppv_script);
+                    Debug.Log("1");
+                    var Settings = BloodEye.GetValue("settings",PPV);
+                    Debug.Log("2");
+                    foreach(object setting in (IList)Settings)
+                    {
+                        Debug.Log(setting);
+                        var setting_base = setting.GetType().BaseType;
+                        Debug.Log(setting_base);
+                    }
+
+
+                    /*Debug.Log(-1);
+                    var AE = MakeNewPostProcessingGetSettings(PPV, "AutoExposure");
+                    Debug.Log(0);
+                    var AE2 = MakeNewPostProcessingGetSettings(PPV, "AutoExposure", true);
+                    Debug.LogError(1);
+                    ShowAllValuesInComponentDebugLog(AE);
+                    Debug.LogError("------------------");
+                    ShowAllValuesInComponentDebugLog(AE2);
+                    Debug.LogError(2);*/
+                    /*Debug.Log(1);
                     var PPV = BloodEye.GetValue("m_InternalProfile", ppv_script);
                     Debug.Log(2);
                     Debug.Log(3.5f);
@@ -393,8 +453,8 @@ namespace Bloodraw
                     var test = BloodEye.GetValue("eyeAdaptation", AE);
                     ShowAllValuesInComponentDebugLog(AE);
 
-                    ShowAllValuesInComponentDebugLog(MakeNewPostProcessingGetSettings(PPV, "AutoExposure",true));
-                    Debug.Log("aaaaaaaa");
+                    ShowAllValuesInComponentDebugLog(MakeNewPostProcessingGetSettings(PPV, "AutoExposure", true));*/
+                    /*Debug.Log("aaaaaaaa");
                     ShowAllValuesInComponentDebugLog(test);
                     Debug.Log("NEXT");
                     BloodEye.SetValue("active", true, AE);
@@ -419,7 +479,7 @@ namespace Bloodraw
                     Debug.Log(9);
                     BloodEye.SetValue("value", 100, BloodEye.GetValue("diffusion", B));
                     BloodEye.SetValue("overrideState", true, BloodEye.GetValue("diffusion", B));
-                    Debug.Log(10);
+                    Debug.Log(10);*/
                 }
             }
 
@@ -443,10 +503,19 @@ namespace Bloodraw
 
         }
 
+        public static void StartMod_Later()
+        {
+            GameObject UI = GameObject.Find("Canvas");
+            UI.transform.Find("Catalog").GetComponent<CatalogBehaviour>().SetCategory(ModAPI.FindCategory("Old Blood Eye"));
+        }
+
         public static void StartMod()
         {
             GameObject GlobalObj = GameObject.Find("Global");
             GameObject BloodEyeGlobal_Object = new GameObject("BloodEyeGlobal");
+            GameObject BloodEyeStartLater = new GameObject("BloodEye_Later");
+            BloodEyeStartLater.transform.SetParent(BloodEyeGlobal_Object.transform);
+            BloodEyeStartLater.AddComponent<ModStartLater>();
             BloodEyeGlobal_Object.AddComponent<BloodEyeGlobal>();
             BloodEyeGlobal_Object.transform.SetParent(GlobalObj.transform);
             GameObject MetalMaterialPrefab = UnityEngine.Object.Instantiate(ModAPI.FindSpawnable("Rod").Prefab);
@@ -486,9 +555,23 @@ namespace Bloodraw
             Tooltip.fontSizeMin = 0;
             Tooltip.horizontalAlignment = TMPro.HorizontalAlignmentOptions.Center;
             Tooltip.verticalAlignment = TMPro.VerticalAlignmentOptions.Middle;
-            UI.transform.Find("Catalog").GetComponent<CatalogBehaviour>().SetCategory(ModAPI.FindCategory("Old Blood Eye"));
+            ScrollRect ItemPanel = UI.transform.Find("Catalog").Find("ItemPanel").GetComponent<ScrollRect>();
+            //ItemPanel.movementType = ScrollRect.MovementType.Elastic;
+            UI.transform.Find("Catalog").Find("resize handle").GetComponent<ResizableUIElementHandle>().Step = 1;
+            UI.transform.Find("SelectionBox").GetComponent<Image>().color = new Color(1, 0, 0, 0.266f);
 
-            //MakeNewPostProcessing();
+            MakeNewPostProcessing();
+        }
+
+        [Obsolete]
+
+        public static void OnLoad_Start()
+        {
+            GameObject UI = GameObject.Find("Canvas");
+            UI.transform.Find("Main").Find("Logo(Text)").gameObject.SetActive(false);
+            UI.transform.Find("Main").Find("Logo").gameObject.SetActive(true);
+            UI.transform.Find("Main").Find("Logo").gameObject.GetComponent<Image>().sprite = ModAPI.LoadSprite("sprites/funny/logo.png", 1f, false);
+            UI.transform.Find("Main").Find("Logo").transform.localScale = new Vector3(2, 2, 1);
         }
 
         [Obsolete]
@@ -1824,10 +1907,10 @@ namespace Bloodraw
                 ModAPI.KeepExtraObjects();
                 var Slide = Instance.transform.Find("Slide");
                 Slide.GetComponent<SpriteRenderer>().sprite = ModAPI.LoadSprite("sprites/d_s.png");
-                Slide.localPosition = new Vector3(0, 0.0855f, 0);
+                Slide.localPosition = new Vector3(0, 0.0857f, 0);
                 BloodEye.SetValue("startPos", new Vector3(0, 0.0855f, 0), Slide.GetComponent<TranslationAnimationBehaviour>());
                 Slide.GetComponent<TranslationAnimationBehaviour>().Multiplier = -0.07f;
-                Slide.GetComponent<TranslationAnimationBehaviour>().Duration = 0.25f;
+                Slide.GetComponent<TranslationAnimationBehaviour>().Duration = 0.125f;
                 GameObject.Destroy(Slide.GetComponent<RandomSpriteChildBehaviour>());
                 var RSB = Instance.AddComponent<RandomSpriteBehaviour>();
                 RSB.sprites = new Sprite[]
@@ -1859,6 +1942,44 @@ namespace Bloodraw
                 Instance.transform.Find("BarrelAttachment").gameObject.SetActive(false);
                 fab.Automatic = true;
                 fab.AutomaticFireInterval = 1;
+
+                Cartridge c = UnityEngine.Object.Instantiate(ModAPI.FindCartridge("50 AE"));
+                c.Damage = 10f;
+                c.ImpactForce = 0.5f;
+                c.PenetrationRandomAngleMultiplier = 0.5f;
+                c.Recoil = 0.75f;
+                c.StartSpeed = 3f;
+                fab.Cartridge = c;
+
+                GameObject ShotEffect = Instance.transform.Find("MuzzleSmoke(Clone)").gameObject;
+                ShotEffect.transform.Find("FastSmoke").gameObject.SetActive(false);
+                ShotEffect.transform.Find("Sparks").gameObject.SetActive(false);
+                ShotEffect.transform.Find("GameObject").gameObject.SetActive(false);
+                ShotEffect.transform.Find("GameObject (1)").gameObject.SetActive(false);
+                ShotEffect.transform.Find("Flash").GetComponent<ParticleSystem>().startSize = 1.5f;
+                ShotEffect.transform.Find("Flash").GetComponent<ParticleSystem>().startRotation = 0;
+                ShotEffect.transform.Find("Flash").GetComponent<ParticleSystem>().startRotation3D = Vector3.zero;
+                ShotEffect.transform.Find("Flash").GetComponent<ParticleSystem>().startLifetime = 2;
+
+                ParticleSystem Light = ShotEffect.transform.Find("SpriteLightFlash").GetComponent<ParticleSystem>();
+                Light.startLifetime = 1;
+                Light.startSize = 2;
+                ParticleSystem.EmissionModule Light_emission = Light.emission;
+                Light_emission.burstCount = 2;
+
+                fab.ShotVolume = 5f;
+                fab.ShotSounds = new AudioClip[]
+                {
+                    ModAPI.LoadSound("sounds/deserteagle_shot.wav"),
+                    ModAPI.LoadSound("sounds/deserteagle_shot_2.wav"),
+                    ModAPI.LoadSound("sounds/deserteagle_shot_3.wav"),
+                    ModAPI.LoadSound("sounds/deserteagle_shot_4.wav"),
+                    ModAPI.LoadSound("sounds/deserteagle_shot_5.wav"),
+                    ModAPI.LoadSound("sounds/deserteagle_shot_6.wav"),
+                    ModAPI.LoadSound("sounds/deserteagle_shot_7.wav"),
+                };
+
+                BloodEye.ChangeCasingSprite(fab, "casing_default");
 
             });
 
@@ -2599,7 +2720,7 @@ namespace Bloodraw
 
             ModAPIRegister(
                 "MP-40",
-                "<size=95%>Drawn by <color=green>Woowz11 <color=yellow>[<color=purple>Unfinished</color> PSK Redux]</size>",
+                "<size=90%>Drawn by <color=green>Woowz11 <color=yellow>[<color=purple>Unfinished</color> PSK Redux]</size>",
                 "1_sub_gun_2",
                 "Submachine Gun",
                 "Old Blood Eye",
@@ -2628,7 +2749,7 @@ namespace Bloodraw
 
             ModAPIRegister(
                 "Makarov",
-                "<size=95%>Drawn by <color=green>Woowz11 <color=yellow>[<color=purple>Unfinished</color> PSK Redux]</size>",
+                "<size=90%>Drawn by <color=green>Woowz11 <color=yellow>[<color=purple>Unfinished</color> PSK Redux]</size>",
                 "1_pistols_makarov",
                 "Pistol",
                 "Old Blood Eye",
@@ -3501,8 +3622,16 @@ namespace Bloodraw
                     }
                     if (this.gameObject.name == "LowerArmFront" || this.gameObject.name == "LowerArm")
                     {
-                        if (this.gameObject.GetComponent<FixedJoint2D>() != null)
+                        if (this.gameObject.GetComponent<FixedJoint2D>() != null && this.gameObject.GetComponent<GripBehaviour>() != null)
                         {
+                            Debug.Log((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)));
+                            if ((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)) > 15)
+                            {
+                                GameObject g = this.gameObject.GetComponent<GripBehaviour>().CurrentlyHolding.gameObject;
+                                this.gameObject.GetComponent<GripBehaviour>().DropObject();
+                                g.GetComponent<Rigidbody2D>().velocity = this.gameObject.GetComponent<Rigidbody2D>().velocity;
+                            }
+
                             if (this.gameObject.GetComponent<FixedJoint2D>().connectedBody.gameObject.GetComponent<MakeArmHingeRotation>() != null)
                             {
                                 if (this.gameObject.GetComponent<FixedJoint2D>().frequency != 1)
@@ -4283,6 +4412,86 @@ namespace Bloodraw
             }
         }
 
+        public class BloodEye_ArmToucherHuman : MonoBehaviour
+        {
+            public DragTool dragTool;
+            public HingeJoint2D hingeJoint;
+            public bool joined;
+            public bool recoil;
+            public Collider2D connectedCollider;
+            public bool dropOnDeath;
+            public Preferences preferences = null;
+            public PersonBehaviour personBehaviour;
+            private void Awake()
+            {
+                personBehaviour = gameObject.GetComponent<LimbBehaviour>().Person;
+                dragTool = GameObject.FindObjectOfType<DragTool>();
+                dropOnDeath = true;
+            }
+            private void Start()
+            {
+                hingeJoint = null;
+                joined = false;
+                recoil = false;
+                connectedCollider = null;
+            }
+            private void Update()
+            {
+                joined = hingeJoint == null ? false : true;
+                if (!personBehaviour.IsAlive() && dropOnDeath)
+                {
+                    Drop();
+                }
+                if (connectedCollider == null)
+                {
+                    Drop();
+                }
+            }
+            private void Use()
+            {
+                Drop();
+            }
+            private void Drop()
+            {
+                if (joined)
+                {
+                    UnityEngine.Object.Destroy(hingeJoint);
+                    if (connectedCollider != null)
+                    {
+                        Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), connectedCollider, false);
+                    }
+                }
+            }
+            public IEnumerator Recoil()
+            {
+                yield return new WaitForSeconds(1);
+                recoil = false;
+            }
+            private void OnCollisionEnter2D(Collision2D collision2D)
+            {
+                if (InputSystem.Held("activateDirect") && !gameObject.GetComponent<GripBehaviour>().isHolding && !recoil && dragTool.ActiveSingleSelected.gameObject == gameObject)
+                {
+                    recoil = true;
+                    StartCoroutine(Recoil());
+                    if (collision2D.gameObject.TryGetComponent<LimbBehaviour>(out LimbBehaviour limbBehaviour) && joined == false && collision2D.gameObject.transform.root != gameObject.transform.root)
+                    {
+                        joined = true;
+                        if (hingeJoint == null)
+                        {
+                            hingeJoint = gameObject.AddComponent<HingeJoint2D>();
+                            hingeJoint.connectedBody = collision2D.rigidbody;
+                            var point = transform.InverseTransformPoint(collision2D.contacts[0].point);
+                            hingeJoint.anchor = point;
+                            hingeJoint.connectedAnchor = point;
+                            connectedCollider = collision2D.collider;
+                            Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), connectedCollider, true);
+                        }
+                    }
+                }
+            }
+        }
+
+
         public class AwayAdrenaline : MonoBehaviour
         {
             public void Update()
@@ -4337,6 +4546,15 @@ namespace Bloodraw
             public Sprite[] Sprites = new Sprite[0];
 
             public int thisIndex = -1;
+        }
+
+        public class ModStartLater : MonoBehaviour
+        {
+            private void Start()
+            {
+                StartMod_Later();
+                UnityEngine.Object.Destroy(this);
+            }
         }
 
         public struct BloodEye

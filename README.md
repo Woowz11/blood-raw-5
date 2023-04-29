@@ -13,6 +13,7 @@ Blood Eye™
 (Pistols (Code)) [(VanillaWeapons+ 3 [Animations])[2505936356]]
 (The weight of things with liquid (Code)) [(Liquid Logic)[2873609640]]
 (Liquids Icons Generation (Idea)) [(All Liquids Generator)[2840387929]]
+(Pickup All (Code)) [(Pickup Advanced)[2854748282]]
 
 _____________________________
 [19.04.2023 (Woowz11)] - Мод не выйдет!!!! 1.7 никогда не будет!!!!
