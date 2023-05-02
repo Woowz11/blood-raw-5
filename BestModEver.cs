@@ -1866,6 +1866,28 @@ namespace Bloodraw
             });
 
             ModAPIRegister(
+                "Have a nice day. </color>",
+                "Drawn by <color=#545454>Have a nice day.\n</color>From <color=purple>[Real Life <color=#545454>(Friend Autors)</color>]",
+                "0_zzz_extrahumans_0authorz_friends_haveaniceday",
+                "Human",
+                "Old Blood Eye",
+                "debug",
+                (Instance) =>
+            {
+
+                var skin = ModAPI.LoadTexture("sprites/chel_kotoriy_ydalil_mou_avatarky.png");
+                var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                person.SetBodyTextures(skin, flesh, bone, 1);
+
+                BloodEye.SetHumanHeight(Instance, 1.41f);
+                BloodEye.SetHumanNewNeck(Instance);
+                BloodEye.MakeNewBonesAngles(Instance);
+            });
+
+            ModAPIRegister(
                "Truck Driver",
                "Drawn by <color=green>Woowz11 <color=yellow>[Blood Eye 1]",
                "0_0human_truckdriver",
@@ -2164,7 +2186,8 @@ namespace Bloodraw
                  var BEPLB = Instance.GetComponent<BloodEye_ProjectileLauncherBehaviour>();
                  BEPLB.ProjectileRandomSpritesIdLauncher = true;
                  BEPLB.IsAutomatic = true;
-                 BEPLB.AutomaticInterval = 1.25f;
+                 BEPLB.AutomaticInterval = 0.25f;
+                 BEPLB.barrelPosition = new Vector2(0.3f, 0.1255f);
                  BEPLB.launchSound = ModAPI.LoadSound("sounds/shhhhh_piiip.wav");/*FIX SOUND*/
                  BEPLB.ScreenShake = 0.25f;
                  BEPLB.projectileLaunchStrength = 10;
@@ -3624,8 +3647,8 @@ namespace Bloodraw
                     {
                         if (this.gameObject.GetComponent<FixedJoint2D>() != null && this.gameObject.GetComponent<GripBehaviour>() != null)
                         {
-                            Debug.Log((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)));
-                            if ((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)) > 15)
+                            //Debug.Log((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)));
+                            if ((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)) > 15 && this.gameObject.GetComponent<LimbBehaviour>().SpeciesIdentity == "Human")
                             {
                                 GameObject g = this.gameObject.GetComponent<GripBehaviour>().CurrentlyHolding.gameObject;
                                 this.gameObject.GetComponent<GripBehaviour>().DropObject();
