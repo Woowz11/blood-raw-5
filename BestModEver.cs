@@ -1882,7 +1882,7 @@ namespace Bloodraw
                 var person = Instance.GetOrAddComponent<PersonBehaviour>();
                 person.SetBodyTextures(skin, flesh, bone, 1);
 
-                BloodEye.SetHumanHeight(Instance, 1.41f);
+                BloodEye.SetHumanHeight(Instance, 1.61f);
                 BloodEye.SetHumanNewNeck(Instance);
                 BloodEye.MakeNewBonesAngles(Instance);
             });
