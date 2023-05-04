@@ -1845,6 +1845,7 @@ namespace Bloodraw
                             ModAPI.LoadTexture("sprites/PavkaLakar_v_golubom_navernoe_gay.png"),
                             ModAPI.LoadTexture("sprites/pavka_moryak.png"),
                             ModAPI.LoadTexture("sprites/voenkomat.png"),
+                            ModAPI.LoadTexture("sprites/pavel_kak_ego_na_angliiskom.png"),
                 };
                 Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_m = new Texture2D[]
     {
@@ -1852,9 +1853,11 @@ namespace Bloodraw
                             ModAPI.LoadTexture("sprites/Tomato.png"),
                             ModAPI.LoadTexture("sprites/Tomato.png"),
                             ModAPI.LoadTexture("sprites/Tomato.png"),
+                            ModAPI.LoadTexture("sprites/Tomato.png"),
     };
                 Instance.GetComponent<MultipleSpriteHumanBehaviour>().Textures_s = new Texture2D[]
     {
+                            ModAPI.LoadTexture("sprites/Skala.png"),
                             ModAPI.LoadTexture("sprites/Skala.png"),
                             ModAPI.LoadTexture("sprites/Skala.png"),
                             ModAPI.LoadTexture("sprites/Skala.png"),
@@ -1871,7 +1874,7 @@ namespace Bloodraw
                 "0_zzz_extrahumans_0authorz_friends_haveaniceday",
                 "Human",
                 "Old Blood Eye",
-                "debug",
+                "day",
                 (Instance) =>
             {
 
@@ -1882,10 +1885,55 @@ namespace Bloodraw
                 var person = Instance.GetOrAddComponent<PersonBehaviour>();
                 person.SetBodyTextures(skin, flesh, bone, 1);
 
-                BloodEye.SetHumanHeight(Instance, 1.61f);
+                BloodEye.SetHumanHeight(Instance, 5f);/*1.61*/
                 BloodEye.SetHumanNewNeck(Instance);
                 BloodEye.MakeNewBonesAngles(Instance);
             });
+
+            ModAPIRegister(
+                "Zvshka </color>",
+                "Drawn by <color=green>Woowz11\n</color>From <color=purple>[Real Life <color=#545454>(Friend Autors)</color>]",
+                "0_zzz_extrahumans_0authorz_friends_zvs",
+                "Human",
+                "Old Blood Eye",
+                "DIROL",
+                (Instance) =>
+            {
+
+                var skin = ModAPI.LoadTexture("sprites/orbit.png");
+                var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                person.SetBodyTextures(skin, flesh, bone, 1);
+
+                BloodEye.SetHumanHeight(Instance, 1.81f);
+                BloodEye.SetHumanNewNeck(Instance);
+                BloodEye.MakeNewBonesAngles(Instance);
+            });
+
+            ModAPIRegister(
+                "Troll Bebra </color>",
+                "Drawn by <color=green>Woowz11\n</color>From <color=purple>[Real Life <color=#545454>(Friend Autors)</color>]",
+                "0_zzz_extrahumans_0authorz_friends_troll",
+                "Human",
+                "Old Blood Eye",
+                "Danya",
+                (Instance) =>
+            {
+
+                var skin = ModAPI.LoadTexture("sprites/daniil.png");
+                var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+                person.SetBodyTextures(skin, flesh, bone, 1);
+
+                BloodEye.SetHumanHeight(Instance, 1.70f);
+                BloodEye.SetHumanNewNeck(Instance);
+                BloodEye.MakeNewBonesAngles(Instance);
+            });
+
 
             ModAPIRegister(
                "Truck Driver",
