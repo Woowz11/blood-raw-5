@@ -424,9 +424,9 @@ namespace Bloodraw
                     var ppv_script = script;
                     var PPV = BloodEye.GetValue("m_InternalProfile", ppv_script);
                     Debug.Log("1");
-                    var Settings = BloodEye.GetValue("settings",PPV);
+                    var Settings = BloodEye.GetValue("settings", PPV);
                     Debug.Log("2");
-                    foreach(object setting in (IList)Settings)
+                    foreach (object setting in (IList)Settings)
                     {
                         Debug.Log(setting);
                         var setting_base = setting.GetType().BaseType;
@@ -1247,6 +1247,29 @@ namespace Bloodraw
                 person.SetBodyTextures(skin, flesh, bone, 1);
                 BloodEye.SetHumanNewNeck(Instance);
                 BloodEye.SetHumanHeight(Instance, 1.78f);
+                BloodEye.MakeNewBonesAngles(Instance);
+                Instance.AddComponent<AwayAdrenaline>();
+            });
+
+            ModAPIRegister(
+                "Clown 'Art'",
+                "Drawn by <color=green>Woowz11\n</color>From <color=purple>[Terrifier]",
+                "0_zzz_extrahumans_terrifier_clown",
+                "Human",
+                "Old Blood Eye",
+                "debug",
+                (Instance) =>
+            {
+
+                var skin = ModAPI.LoadTexture("sprites/clown.png");
+                var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+                var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+                var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+                person.SetBodyTextures(skin, flesh, bone, 1);
+                BloodEye.SetHumanNewNeck(Instance);
+                BloodEye.SetHumanHeight(Instance, 1.93f);
                 BloodEye.MakeNewBonesAngles(Instance);
                 Instance.AddComponent<AwayAdrenaline>();
             });
