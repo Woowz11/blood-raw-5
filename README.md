@@ -14,6 +14,7 @@ Blood Eye™
 (The weight of things with liquid (Code)) [(Liquid Logic)[2873609640]]
 (Liquids Icons Generation (Idea)) [(All Liquids Generator)[2840387929]]
 (Pickup All (Code)) [(Pickup Advanced)[2854748282]]
+(Pickup All (Code)) [([DLC] Pickup Advanced (Pickup anything))[2863389507]]
 
 _____________________________
 [19.04.2023 (Woowz11)] - Мод не выйдет!!!! 1.7 никогда не будет!!!!

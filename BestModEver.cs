@@ -9,7 +9,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-
 #endregion
 
 namespace Bloodraw
@@ -1908,7 +1907,7 @@ namespace Bloodraw
                 var person = Instance.GetOrAddComponent<PersonBehaviour>();
                 person.SetBodyTextures(skin, flesh, bone, 1);
 
-                BloodEye.SetHumanHeight(Instance, 5f);/*1.61*/
+                BloodEye.SetHumanHeight(Instance, 1.61f);
                 BloodEye.SetHumanNewNeck(Instance);
                 BloodEye.MakeNewBonesAngles(Instance);
             });
@@ -3124,7 +3123,7 @@ namespace Bloodraw
 
             ModAPIRegister(
                 "TOZ BM-16",
-                "Drawn by <color=green>Woowz11\n<size=95%>Get From <color=#E1FFB5>[Ultimate Double Barrel Shotgun Mod]</size>",
+                "Drawn by <color=green>Woowz11\n</color><size=95%>Get From <color=#E1FFB5>[Ultimate Double Barrel Shotgun Mod]</size>",
                 "1_shotgun_double",
                 "Shotgun",
                 "Old Blood Eye",
@@ -3718,8 +3717,8 @@ namespace Bloodraw
                     {
                         if (this.gameObject.GetComponent<FixedJoint2D>() != null && this.gameObject.GetComponent<GripBehaviour>() != null)
                         {
-                            //Debug.Log((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)));
-                            if ((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)) > 15 && this.gameObject.GetComponent<LimbBehaviour>().SpeciesIdentity == "Human")
+                            float PowerToDrop = 20;
+                            if ((Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.x) + Math.Abs(this.gameObject.GetComponent<Rigidbody2D>().velocity.y)) > PowerToDrop && this.gameObject.GetComponent<LimbBehaviour>().SpeciesIdentity == "Human")
                             {
                                 GameObject g = this.gameObject.GetComponent<GripBehaviour>().CurrentlyHolding.gameObject;
                                 this.gameObject.GetComponent<GripBehaviour>().DropObject();
@@ -4554,6 +4553,8 @@ namespace Bloodraw
                     {
                         Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), connectedCollider, false);
                     }
+                    recoil = true;
+                    StartCoroutine(Recoil());
                 }
             }
             public IEnumerator Recoil()
@@ -4565,9 +4566,7 @@ namespace Bloodraw
             {
                 if (InputSystem.Held("activateDirect") && !gameObject.GetComponent<GripBehaviour>().isHolding && !recoil && dragTool.ActiveSingleSelected.gameObject == gameObject)
                 {
-                    recoil = true;
-                    StartCoroutine(Recoil());
-                    if (collision2D.gameObject.TryGetComponent<LimbBehaviour>(out LimbBehaviour limbBehaviour) && joined == false && collision2D.gameObject.transform.root != gameObject.transform.root)
+                    if (joined == false && collision2D.gameObject.transform.root != gameObject.transform.root)
                     {
                         joined = true;
                         if (hingeJoint == null)
@@ -4583,6 +4582,7 @@ namespace Bloodraw
                     }
                 }
             }
+
         }
 
 
