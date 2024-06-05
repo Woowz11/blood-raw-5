@@ -1,9 +1,9 @@
 {
   "Name": "Blood Raw V",
   "Author": "Woowz11 and PavkaLakar",
-  "Description": "<b>Soon...</b> <color=red>Test</color>",
+  "Description": "Current version isAlpha 1.7.6 [Public Test]\n Invite in discord server: https://discord.gg/JVRn9FRQ\n:partying_face: BLOOD RAW V IS REAL!!!!",
   "ModVersion": "Alpha 1.7",
-  "GameVersion": "1.26.6",
+  "GameVersion": "1.27",
   "ThumbnailPath": "IconMod.png",
   "EntryPoint": "Bloodraw.Bloodraw",
   "Tags": [
@@ -15,5 +15,5 @@
   ],
   "Active": true,
   "UGCIdentity": null,
-  "CreatorUGCIdentity": null
+  "CreatorUGCIdentity": "3254653992"
 }
