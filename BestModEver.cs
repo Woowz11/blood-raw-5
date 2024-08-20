@@ -3809,9 +3809,36 @@ namespace Bloodraw
                BloodEye.MakeNewBonesAngles(Instance);
            });
 
-                                 ModAPIRegister(
+            ModAPIRegister(
                "Man in yellow hazmat Suit",
-                "Drawn by <color=red>PavkaLakar/color> From <color=yellow>[<color=purple>Unfinished</color> Bettlescore]</color>",
+                "Drawn by <color=red>PavkaLakar</color> From <color=yellow>[<color=purple>Unfinished</color> Bettlescore]</color>",
+               "0_0human_hazmat",
+               "Human",
+               "Old Blood Eye",
+               "hah21",
+               (Instance) =>
+           {
+
+               var skin = ModAPI.LoadTexture("sprites/MNW_skin_0.png");
+               var flesh = ModAPI.LoadTexture("sprites/Tomato.png");
+               var bone = ModAPI.LoadTexture("sprites/Skala.png");
+
+               var person = Instance.GetOrAddComponent<PersonBehaviour>();
+
+               person.SetBodyTextures(skin, flesh, bone, 1);
+               BloodEye_RandomTexturesEntity_BLOODEYE x = null;
+               if (!Instance.TryGetComponent<BloodEye_RandomTexturesEntity_BLOODEYE>(out x))
+               {
+                   x = Instance.GetOrAddComponent<BloodEye_RandomTexturesEntity_BLOODEYE>();
+                   x.sprite = BloodEye.GetRandomSkinSprite(true, ModAPI.LoadSprite("sprites/hazmatmedic.png"));
+               }
+               BloodEye.SetHumanNewNeck(Instance);
+               BloodEye.MakeNewBonesAngles(Instance);
+           });
+
+            ModAPIRegister(
+               "",
+                "Drawn by <color=red>PavkaLakar</color> From <color=yellow>[<color=purple>Unfinished</color> Bettlescore]</color>",
                "0_0human_hazmat",
                "Human",
                "Old Blood Eye",
@@ -3836,6 +3863,7 @@ namespace Bloodraw
                BloodEye.MakeNewBonesAngles(Instance);
            });
         }
+        
 
         public class BloodEye_DisplayColor : MonoBehaviour
         {
